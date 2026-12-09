@@ -94,7 +94,7 @@ At first, we state the following technical lemma.
     \]
     and by the Portmanteau inequality (refer \cite[Theorem 2.1(iv)]{Billingsley1999} for details) with the fact that $\set{x \;:\; \abs{x} > u}$ is open,
     \[
-        \Pr{\abs{F - \E{F}} > u} \le \liminf_{r \to \infty} \Pr{\abs{F_r - E{F_r}} > u} \le 2\exp\ab(-\frac{u^2}{2(KnL^2 + Lu/3)}).
+        \Pr{\abs{F - \E{F}} > u} \le \liminf_{r \to \infty} \Pr{\abs{F_r - \E{F_r}} > u} \le 2\exp\ab(-\frac{u^2}{2(KnL^2 + Lu/3)}).
     \]
 
     To finish the proof, suppose that there are $h \le Kn$ additional independent random marks and replacing any one mark changes at most $L$ on $F$.
@@ -345,7 +345,7 @@ We need the following technical proposition about the transfer of a concentrated
 \begin{proposition} \label{prop:concentrated-mean-transfer}
     Let $\bbR_n$ and $\bbS_n$ be two probability laws and $F_n$ be a common real observable.
     Suppose that $\abs{c_n} = O(n)$ and $F_n/n - c_n/n \to 0$ in $\bbR_n$-probability.
-    Also assume that on events $A_n$ the density $\d\bbS_n/\d\bbR_n$ is bounded by a fixed constant and $\bbS_n(\overline{A_n}) \to 0$.
+    Also assume that on events $A_n$ the density $\d\bbS_n/\d\bbR_n$ is bounded by a fixed constant and $\bbS_n(A_n^c) \to 0$.
     If $F_n/n$ is uniformly integrable under both laws, then
     \[
         \E[\bbR_n]{F_n} = c_n + o(n), \qquad \E[\bbS_n]{F_n} = c_n + o(n).
@@ -358,7 +358,7 @@ We need the following technical proposition about the transfer of a concentrated
     \]
     and there exists $C > 0$ independent of $n$ such that
     \[
-        W_n = \frac{\d\bbS_n}{\d\bbR_n} \le C \quad \text{on } A_n, \qquad \bbS_n\ab(\overline{A_n}) \to 0.
+        W_n = \frac{\d\bbS_n}{\d\bbR_n} \le C \quad \text{on } A_n, \qquad \bbS_n\ab(A_n^c) \to 0.
     \]
     Then fix $\eps > 0$ and define the event
     \[
@@ -367,12 +367,12 @@ We need the following technical proposition about the transfer of a concentrated
     Hence
     \[
     \begin{aligned}
-        \bbS_n(\calE_n) &\le \bbS_n(\calE_n \cap A_n) + \bbS_n\ab(\overline{A_n}) \\
-        &= \E[\bbR_n]{W_n \id{\calE_n \cap A_n}} + \bbS_n\ab(\overline{A_n}) \\
-        &= C \bbR_n(\calE_n) + \bbS_n\ab(\overline{A_n}).
+        \bbS_n(\calE_n) &\le \bbS_n(\calE_n \cap A_n) + \bbS_n\ab(A_n^c) \\
+        &= \E[\bbR_n]{W_n \id{\calE_n \cap A_n}} + \bbS_n\ab(A_n^c) \\
+        &= C \bbR_n(\calE_n) + \bbS_n\ab(A_n^c).
     \end{aligned}
     \]
-    Since the terms $\bbR_n(\calE_n)$ and $\bbS_n(\overline{A_n})$ tend to $0$, $F_n/n - c_n/n \to 0$ in $\bbS_n$-probability as well.
+    Since the terms $\bbR_n(\calE_n)$ and $\bbS_n(A_n^c)$ tend to $0$, $F_n/n - c_n/n \to 0$ in $\bbS_n$-probability as well.
     By the uniform integrability of $F_n/n$, for either law $\bbT_n \in \set{\bbR_n, \bbS_n}$,
     \[
         \lim_{M \to \infty} \sup_{n} \E[\bbT_n]{\frac{\abs{F_n}}{n} \id{\abs{F_n}/n > M}} = 0.
@@ -464,7 +464,7 @@ Now we provide the upper bound of $\ell$ for the actual binomial planted law.
     \]
     Therefore
     \[
-        \bbQ_\cnt\ab(\overline{T_n}) \le \exp\ab(-n\ab(C \log(2C/\lambda) - C + \lambda/2))
+        \bbQ_\cnt\ab(\calT_n^c) \le \exp\ab(-n\ab(C \log(2C/\lambda) - C + \lambda/2))
     \]
     which is exponentially small.
     The similar argument also holds for $\bbQ_\gbl$.
@@ -700,7 +700,7 @@ We now provide the following concentration for overlaps.
     If $\calH$ fails, the coordinate must deviate from its mean by at least $n p_s \theta^2 \eta/(2q)$.
     Therefore
     \[
-        \bbT\ab(\calE_\eta \cap \overline{\calH}) \le 2 \e^{-c_* n p_s}, \quad c_* = \frac{(\theta^2 \eta/q)^2}{8\ab(1 + \theta^2 \eta/(6q))}.
+        \bbT\ab(\calE_\eta \cap \calH^c) \le 2 \e^{-c_* n p_s}, \quad c_* = \frac{(\theta^2 \eta/q)^2}{8\ab(1 + \theta^2 \eta/(6q))}.
     \]
     On the other side, for $\bbU$, every $S_{a, b}$ has mean $0$ and variance bound at most $n p_s$.
     By union bound,
@@ -709,7 +709,7 @@ We now provide the following concentration for overlaps.
     \]
     Putting two upper bounds together, there exists a constant $c_1 = c_1(q, \eta) > 0$ depending only on $q, \eta$ such that
     \[
-        \bbT\ab(\calE_\eta \cap \overline{\calH}) \le \e^{-c_1 n p_s}, \qquad \bbU\ab(\calH) \le \e^{-c_1 n p_s}.
+        \bbT\ab(\calE_\eta \cap \calH^c) \le \e^{-c_1 n p_s}, \qquad \bbU\ab(\calH) \le \e^{-c_1 n p_s}.
     \]
 
     Now we use all observation records and write the locations as $\calI = (I_1, \ldots, I_N)$ and two label arrays as $\vecB, \vecB'$.
@@ -745,7 +745,7 @@ We now provide the following concentration for overlaps.
     \]
     By \Cref{lem:planted-concentration}, there is a constant $c_2 > 0$ such that
     \[
-        \bbT\ab(\overline{\calD}) \le \bbT\ab(\ell > c_1 p_s n/4) + \bbT\ab(\ell' > c_1 p_s n/4) \le \e^{-c_2 n}
+        \bbT\ab(\calD^c) \le \bbT\ab(\ell > c_1 p_s n/4) + \bbT\ab(\ell' > c_1 p_s n/4) \le \e^{-c_2 n}
     \]
     together with union bound.
     On the other side,
@@ -755,10 +755,10 @@ We now provide the following concentration for overlaps.
         &\le \e^{c_1 p_s n/2} \bbU(\calH).
     \end{aligned}
     \]
-    Then by a simple observation $\calE_\eta \subseteq \ab(\calE_\eta \cap \overline{\calH}) \cup \overline{\calD} \cup (\calH \cap \calD)$,
+    Then by a simple observation $\calE_\eta \subseteq \ab(\calE_\eta \cap \calH^c) \cup \calD^c \cup (\calH \cap \calD)$,
     \[
     \begin{aligned}
-        \bbT(\calE_\eta) &\le \bbT\ab(\calE_\eta \cap \overline{\calH}) + \bbT\ab(\overline{\calD}) + \bbT\ab(\calH \cap \calD) \\
+        \bbT(\calE_\eta) &\le \bbT\ab(\calE_\eta \cap \calH^c) + \bbT\ab(\calD^c) + \bbT\ab(\calH \cap \calD) \\
         &\le \e^{-c_1 p_s n} + \e^{-c_2 n} + \e^{-c_1 p_s n/2} 
     \end{aligned}
     \]

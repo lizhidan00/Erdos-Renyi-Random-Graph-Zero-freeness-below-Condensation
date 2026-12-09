@@ -502,62 +502,50 @@ With all notations and terms well-defined, we state the following concentration 
     Taking $v = s + 1$ and averaging all latent assignments, we finally conclude \eqref{eq:truncation-weighted-edge-tail} and thus the whole lemma.
 \end{proof}
 
-\subsection{A fixed graph event and the three real truncation errors}
-
-We now assume $0<w<1$ and $d<d_\cond(q,w)$, with $t$ defined in \Cref{sec:preparation}.
-These assumptions give $dt^2<1$ and allow us to use \Cref{lem:strong-overlap-tail}.
-The construction below uses that overlap-tail estimate only under the single-replica planted graph law, and the concentration just proved under the local two-replica graph law.
-
-\begin{lemma}[A fixed truncation with three real error bounds]
-\label{lem:fixed-graph-truncation-real}
-    There are fixed constants $\alpha,C_{\rm e},\gamma>0$ such that the graph events
-    \begin{equation}\label{eq:fixed-graph-truncation-event}
-        \calE_n^0\defeq\set{R_G\le\e^{-\alpha n/2}},\qquad
-        \calE_n\defeq\calE_n^0\cap\set{M\le C_{\rm e}n}
+\subsection{Fixed graph truncations and real errors}
+In this part, we provide the graph event for truncations which plays a crucial role in the proof of zero-freeness in \Cref{sec:zero-freeness}.
+Throughout this part, we preserve the notations and assumptions stated above.
+\begin{lemma}[Fixed graph truncation and real errors] \label{lem:fixed-graph-truncation-real}
+    Assume that the parameter $w$ is real and thus so as $t$.
+    There are fixed constants $\alpha, C_{\e}, \gamma > 0$ such that the following holds.
+    Define graph events
+    \begin{equation} \label{eq:fixed-graph-truncation-event}
+        \calE_n^0 \defeq \set{R_G \le \e^{-\alpha n/2}} \qquad \text{and} \qquad \calE_n \defeq \calE_n^0 \cap \set{M \le C_{\e}n}.
+    \end{equation}.
+    Then for all sufficiently large $n$,
+    \begin{equation} \label{eq:three-real-truncation-errors}
+        \E[\bbP_n]{P \id{\calE_n^c}} + \E[\bbP_n]{H \id{\calE_n^c}} + \E[\bbP_n]{(P^2-H)\id{\calE_n}} \le \e^{-\gamma n}.
     \end{equation}
-    satisfy, for all sufficiently large $n$,
-    \begin{equation}\label{eq:three-real-truncation-errors}
-        \E[\bbP_n]{P\id{\calE_n^c}}
-        +\E[\bbP_n]{H\id{\calE_n^c}}
-        +\E[\bbP_n]{(P^2-H)\id{\calE_n}}
-        \le\e^{-\gamma n}.
-    \end{equation}
-    Here $R_G$ is computed at the fixed real parameter $t$ and with the fixed ball $B$; the events do not depend on a subsequent complex parameter.
 \end{lemma}
 \begin{proof}
-    Let $B_0=\set{\rho\in\Delta_{q^2}:\normF{\rho-\rho_0}\le r_B/2}$.
-    Then $\psi_B(\rho)\ge r_B/2$ on $B_0$ and, by \Cref{lem:strong-overlap-tail}, there is $c_{\rm ov}>0$ such that
-    \begin{equation}\label{eq:soft-overlap-single-mean}
-        \E[\bbQ_{n,t}]{R_G}
-        \le\e^{-r_Bn/2}
-           +\E[\bbQ_{n,t}]{\mu_{G,t}^{\otimes2}(\rho\notin B_0)}
-        \le\e^{-r_Bn/2}+\e^{-c_{\rm ov}n}.
+    Let $B_0 = \set{\rho \in \Delta_{q^2} \;:\; \normF{\rho - \rho_0} \le r_B/2}$.
+    Then $\psi_B(\rho) \ge r_B/2$ on $B_0$ and by \Cref{lem:strong-overlap-tail}, there is a constant $c_{\ov} > 0$ such that
+    \begin{equation} \label{eq:soft-overlap-single-mean}
+        \E[\bbQ_{n, t}]{R_G} \le \e^{-r_B n/2} + \E[\bbQ_{n, t}]{\mu_{G, t}^{\otimes 2}(\rho \notin B_0)} \le\ e^{-r_B n/2} + \e^{-c_{\ov} n}.
     \end{equation}
     Choose
     \[
-        \alpha=\frac14\min\set{r_B/2,c_{\rm ov},1},\qquad
-        \calT_n\defeq\set{R_G\le\e^{-\alpha n}}.
+        \alpha = \frac{1}{4} \min\;\set{\frac{r_B}{2}, c_\ov, 1}, \qquad \calT_n \defeq \set{R_G \le \e^{-\alpha n}}
     \]
-    Markov's inequality gives, for large $n$,
-    \begin{equation}\label{eq:single-planted-soft-tail}
-        \bbQ_{n,t}(\calT_n^c)
-        \le2\e^{-3\alpha n}\le\e^{-2\alpha n}.
+    and by Markov's inequality, for all sufficiently large $n$,
+    \begin{equation} \label{eq:single-planted-soft-tail}
+        \bbQ_{n, t}\ab(\calT_n^c) \le 2\e^{-3 \alpha n} \le \e^{-2 \alpha n}.
     \end{equation}
-    Since $\calT_n\subseteq\calE_n^0$, change of measure immediately yields
-    \begin{equation}\label{eq:lost-single-mass}
-        \E[\bbP_n]{P\id{(\calE_n^0)^c}}
-        \le a_n(t)\e^{-2\alpha n}.
+    Observe that $\calT_n \subseteq \calE_n^0$ by the assumption \eqref{eq:fixed-graph-truncation-event} and recall the derivation of $\bbQ_{n, t}$ with respect to $\bbP_n$.
+    \eqref{eq:single-planted-soft-tail} immediately gives
+    \begin{equation} \label{eq:lost-single-mass}
+        \E[\bbP_n]{P \id{\ab(\calE_n^0)^c}} \le a_n(t) \e^{-2 \alpha n}
     \end{equation}
+    for all sufficiently large $n$.
 
-    The main additional step is to bound the local two-replica mass lost on the same bad graphs.
-    On $\calT_n$, \eqref{eq:soft-overlap-basic-bounds} gives $H\ge(1-\e^{-\alpha n})P^2$.
-    Cauchy--Schwarz under $\bbP_n$, together with $\bbP_n(\calT_n)\le1$, therefore gives
-    \begin{equation}\label{eq:local-pair-positive-seed}
+    The key ingredient is to bound the local two-replica mass lost on the same bad graphs.
+    On $\calT_n$ by \eqref{eq:soft-overlap-basic-bounds}, $H \ge (1 - \e^{-\alpha n}) P^2$.
+    Under $\bbP_n$, Cauchy-Schwarz inequality together with the trivial fact $\bbP_n(\calT_n) \le 1$ provides
+    \begin{equation} \label{eq:local-pair-positive-seed}
     \begin{aligned}
-        \E[\bbP_n]{H\id{\calT_n}}
-        &\ge(1-\e^{-\alpha n})\E[\bbP_n]{P^2\id{\calT_n}}\\
-        &\ge(1-\e^{-\alpha n})\ab(\E[\bbP_n]{P\id{\calT_n}})^2\\
-        &\ge(1-\e^{-\alpha n})a_n(t)^2(1-\e^{-2\alpha n})^2.
+        \E[\bbP_n]{H\id{\calT_n}} &\ge \ab(1 - \e^{-\alpha n})\E[\bbP_n]{P^2 \id{\calT_n}} \\
+        &\ge \ab(1 - \e^{-\alpha n}) \ab(\E[\bbP_n]{P \id{\calT_n}})^2\\
+        &\ge \ab(1 - \e^{-\alpha n}) a_n(t)^2 (1 - \e^{-2\alpha n})^2.
     \end{aligned}
     \end{equation}
     Dividing by $b_{n,B}$ and using \eqref{eq:truncation-normalizers}, we obtain a constant $c_*>0$ with $\bbQ_{n,B}(\calT_n)\ge c_*$ for all large $n$.
