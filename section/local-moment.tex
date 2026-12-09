@@ -564,50 +564,41 @@ Throughout this part, we preserve the notations and assumptions stated above.
     \end{equation}
 
     Finally, to bound the last term, write $r_n \defeq \e^{-\alpha n/2}$.
-    On $\calE_n^0$, \eqref{eq:soft-overlap-basic-bounds} implies
+    Then on $\calE_n^0$, \eqref{eq:soft-overlap-basic-bounds} implies
     \[
-        P^2-H\le r_nP^2,\qquad H\ge(1-r_n)P^2.
+        P^2 - H \le r_n P^2, \qquad H \ge (1 - r_n) P^2.
     \]
-    Hence, for large $n$,
-    \begin{equation}\label{eq:surviving-noncentral-mass}
-        \E[\bbP_n]{(P^2-H)\id{\calE_n^0}}
-        \le\frac{r_n}{1-r_n}b_{n,B}
-        \le2b_{n,B}\e^{-\alpha n/2}.
+    Hence for all sufficiently large $n$,
+    \begin{equation} \label{eq:surviving-noncentral-mass}
+        \E[\bbP_n]{\ab(P^2 - H) \id{\calE_n^0}} \le \frac{r_n}{1 - r_n} b_{n,B} \le 2 b_{n, B} \cdot \e^{-\alpha n/2}.
     \end{equation}
-
-    Now fix
+    Therefore, we can fix
     \[
-        C_{\rm e}=K_{\rm e}(\e^2-1)+2,
-        \qquad \gamma=\frac14\min\set{\alpha,c_{\rm pair},1}.
+        C_{\e} \defeq K_{\e} \ab(\e^2 - 1) + 2, \qquad \text{and} \qquad \gamma \defeq \frac{1}{4} \min\set{\alpha, c_{\pair}, 1}.
     \]
-    By \eqref{eq:truncation-weighted-edge-tail} at $s=0$, intersecting $\calE_n^0$ with $\set{M\le C_{\rm e}n}$ adds at most $a_n(t)\e^{-2n}$ to the lost single mass and $b_{n,B}\e^{-2n}$ to the lost local pair mass.
-    It can only decrease the surviving noncentral mass.
-    Combining \eqref{eq:lost-single-mass}, \eqref{eq:lost-local-pair-mass} and \eqref{eq:surviving-noncentral-mass}, the sum in \eqref{eq:three-real-truncation-errors} is at most
+    and apply \eqref{eq:truncation-weighted-edge-tail} at $s = 0$ to obtain that intersecting $\calE_n^0$ with $\set{M \le C_{\e} n}$ adds at most $a_n(t) \e^{-2n}$ to the first term and $b_{n, B} \e^{-2n}$ to the second mass.
+    In addition, it can only decrease the last mass.
+    Then combining \eqref{eq:lost-single-mass}, \eqref{eq:lost-local-pair-mass} and \eqref{eq:surviving-noncentral-mass}, the L.H.S. of \eqref{eq:three-real-truncation-errors} is at most
     \[
-        a_n(t)(\e^{-2\alpha n}+\e^{-2n})
-        +b_{n,B}(\e^{-c_{\rm pair}n}+\e^{-2n}+2\e^{-\alpha n/2}).
+        a_n(t) \ab(\e^{-2 \alpha n} + \e^{-2n}) + b_{n, B} \ab(\e^{-c_{\pair} n} + \e^{-2n} + 2\e^{-\alpha n/2}).
     \]
-    The normalizers are bounded, and every exponent on this last line is at least $2\gamma$.
-    Absorbing its fixed prefactor for sufficiently large $n$ proves \eqref{eq:three-real-truncation-errors}.
+    The normalizers are bounded and every exponent is at least $2\gamma$.
+    Therefore for all sufficiently large $n$ we conclude \eqref{eq:three-real-truncation-errors}.
 \end{proof}
 
 \subsection{Complex perturbations and exponential truncation errors}
-
-\begin{proposition}[Uniform absolute truncation errors on a fixed disk]
-\label{prop:fixed-graph-complex-truncation}
-    Under the assumptions of \Cref{lem:fixed-graph-truncation-real}, let
+To extend \Cref{lem:fixed-graph-truncation-real} to a complex disk, we first provide the following technical proposition.
+\begin{proposition}[Uniform absolute truncation errors on a fixed disk] \label{prop:fixed-graph-complex-truncation}
+    Under the assumption of \Cref{lem:fixed-graph-truncation-real}, let
     \[
-        Y_n(z)\defeq P_G(z)\id{\calE_n}.
+        Y_n(z) \defeq P_G(z) \id{\calE_n}.
     \]
-    There are constants $h,c,C_1>0$, independent of $n$, such that the closed disk $D_h=\set{z:|z-t|\le h}$ lies in the local-moment domain and, for all sufficiently large $n$,
+    There are constants $h, c, C_1 > 0$ which are all independent of $n$ such that the closed disk $D_h = \set{z \;:\; \abs{z - t} \le h}$ lies in the local-moment domain and for all sufficiently large $n$,
     \begin{align}
-        \E[\bbP_n]{\sup_{z\in D_h}\abs{P_G(z)-Y_n(z)}}
-        &\le C_1\e^{-cn},\label{eq:complex-first-absolute-error}\\
-        \E[\bbP_n]{\sup_{z,z'\in D_h}
-                   \abs{Y_n(z)Y_n(z')-H_{G,B}(z,z')}}
-        &\le C_1\e^{-cn}.\label{eq:complex-pair-absolute-error}
+        \E[\bbP_n]{\sup_{z \in D_h} \abs{P_G(z) - Y_n(z)}} &\le C_1 \e^{-cn}, \label{eq:complex-first-absolute-error} \\
+        \E[\bbP_n]{\sup_{z, z' \in D_h} \abs{Y_n(z) Y_n(z') - H_{G, B}(z, z')}} &\le C_1 \e^{-cn}. \label{eq:complex-pair-absolute-error}
     \end{align}
-    In particular, each $Y_n$ is a random polynomial, and its first and second moments agree with those of $P_G$ and $H_{G,B}$, respectively, up to uniform exponentially small errors on this disk.
+    In particular, each $Y_n$ is a random polynomial and its first and second moments agree with those of $P_G$ and $H_{G, B}$ up to uniform exponentially small errors on this disk respectively.
 \end{proposition}
 \begin{proof}
     Positivity at the real anchor is essential to the comparison.
