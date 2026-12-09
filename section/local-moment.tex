@@ -551,11 +551,11 @@ Throughout this part, we preserve the notations and assumptions stated above.
     Dividing by $b_{n, B}$ and using \eqref{eq:truncation-normalizers}, we obtain a constant $c_* > 0$ such that $\bbQ_{n, B}(\calT_n) \ge c_*$.
 
     Let $c_\pair > 0$ be the concentration exponent in \Cref{lem:local-pair-concentration} for deviation $\alpha n/4$.
-    If $\E[\bbQ_{n, B}]{\log R_G} > -3\alpha n/4$, then on $\calT_n$ the downward deviation from this mean is greater than $\alpha n/4$.
-    The concentration bound would imply $\bbQ_{n,B}(\calT_n)\le\e^{-c_{\rm pair}n}$, contradicting the positive lower bound for all sufficiently large $n$.
+    If $\E[\bbQ_{n, B}]{\log R_G} > -3\alpha n/4$, then on $\calT_n$, the downward deviation from this mean is $> \alpha n/4$.
+    Then the concentration bound would imply $\bbQ_{n, B}(\calT) \le \e^{-c_{\pair} n}$, which leads to a contradiction to the above lower bound.
     Thus
     \[
-        \E[\bbQ_{n,B}]{\log R_G}\le-3\alpha n/4.
+        \E[\bbQ_{n, B}]{\log R_G} \le -3\alpha n/4.
     \]
     On $(\calE_n^0)^c$, the upward deviation is consequently greater than $\alpha n/4$.
     A second application of the same concentration bound gives
