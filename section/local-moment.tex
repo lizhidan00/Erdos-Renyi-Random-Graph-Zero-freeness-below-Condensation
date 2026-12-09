@@ -467,39 +467,31 @@ With all notations and terms well-defined, we state the following concentration 
     \end{equation}
     Pick a rounded uniform profile $\rho_*^{(n)}$ whose $m$ counts differ by at most $1$.
     For all sufficiently large $n$, it belongs to $B$ and $\norm{\rho_*^{(n)} - \rho_0}_1 \le m/n$.
-    Put $c_n=f_n(\rho_*^{(n)})$.
-    For any fixed $\eps>0$, choose
-    $0<\eta\le\min\set{r_B/2,\eps/(4qK_{\rm e}L)}$.
-    Since $\norm v_1\le q\normF v$ for $q\times q$ matrices,
-    \eqref{eq:local-pair-mean-Lipschitz} gives, for large $n$,
+    For simplicity, write $c_n = f_n(\rho_*^{(n)})$.
+    For any fixed $\eps > 0$, choose
     \[
-        \normF{\rho-\rho_0}\le\eta
-        \quad\Longrightarrow\quad
-        \abs{f_n(\rho)-c_n}
-        \le K_{\rm e}L(q\eta n+m)\le\eps n/2.
+        0 < \eta \le \min \set{\frac{r_B}{2}, \frac{\eps}{4q K_{\e} L}}.
     \]
-    Combining \eqref{eq:local-pair-profile-tail} and \eqref{eq:local-pair-conditional-concentration}, with $v=\eps n/2$, shows that
+    By \eqref{eq:local-pair-mean-Lipschitz} with the fact that $\norm{v}_1 \le q \normF{v}$, for all sufficiently large $n$,
     \[
-        \bbQ_{n,B}(\abs{F-c_n}>\eps n)
-        \le\e^{-c_0\eta^2n/2}
-          +2\exp\ab(-\frac{\eps^2n}{8(K_{\rm e}L^2+L\eps/6)}).
+        \normF{\rho - \rho_0} \le \eta \implies \abs{f_n(\rho) - c_n} \le K_{\e} L \ab(q \eta n + m) \le \eps n/2.
     \]
-    After reducing the exponent, this is at most $\e^{-c_\eps n}$ for large $n$.
-    Both $F$ and $c_n$ lie in $[-r_Bn,0]$, by \eqref{eq:soft-overlap-basic-bounds}.
+    Combining \eqref{eq:local-pair-profile-tail} and \eqref{eq:local-pair-conditional-concentration}, with $v = \eps n/2$, we can show that
+    \[
+        \bbQ_{n, B}\ab(\abs{F - c_n} > \eps n) \le \e^{-c_0 \eta^2 n/2} + 2 \exp\ab(-\frac{\eps^2 n}{8(K_{\e} L^2 + L \eps/6)}).
+    \]
+    Then there exists a constant $c_\eps > 0$ such that for all sufficiently large $n$, this upper bound is at most $\e^{-c_\eps n}$.
+    By \eqref{eq:soft-overlap-basic-bounds}, both $F$ and $c_n$ lie in the interval $[-r_B n,0]$.
     Hence
     \[
-        \abs{\E[\bbQ_{n,B}]{F}-c_n}
-        \le\E[\bbQ_{n,B}]{\abs{F-c_n}}
-        \le\eps n+r_Bn\e^{-c_\eps n}.
+        \abs{\E[\bbQ_{n, B}]{F} - c_n} \le \E[\bbQ_{n, B}]{\abs{F - c_n}} \le \eps n + r_B n \e^{-c_\eps n}.
     \]
-    Taking $n\to\infty$ and then $\eps\downarrow0$ proves that this difference is $o(n)$.
-    Applying the preceding concentration bound at $\eps=b/2$ now proves concentration about $\E[\bbQ_{n,B}]{F}$ at deviation $bn$.
+    Taking $n \to \infty$ and then $\eps \downarrow 0$ makes the R.H.S. at most $o(n)$.
+    Applying the preceding concentration bound at $\eps = b/2$ then proves concentration about $\E[\bbQ_{n, B}]{F}$ at deviation $bn$.
 
-    Finally, under the single-replica planted law, conditional on its latent assignment the edge probability is
+    Finally, recall that in \Cref{sec:statistical-physics-benchmark}, under the single-replica planted law $\bbQ_{n, t}$, conditional on its latent assignment, the edge probability is
     \[
-        \frac{(d/n)K_t(\sigma_i,\sigma_j)}
-             {1-d/n+(d/n)K_t(\sigma_i,\sigma_j)}
-        \le\frac{2dk_+}{n}\le\frac{2K_{\rm e}}n.
+        \frac{(d/n)K_t(\sigma(i), \sigma(j))}{1 - d/n + (d/n) K_t(\sigma(i), \sigma(j))} \le \frac{2dk_+}{n} \le \frac{2K_{\e}}n.
     \]
     Thus under either planted law, conditional on the relevant full assignment, the edge indicators are independent and their means sum to at most $K_{\rm e}n$.
     For $v\ge0$, their conditional moment generating function satisfies
