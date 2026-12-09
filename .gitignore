@@ -1,0 +1,26 @@
+# Local working files and build directories
+.DS_Store
+.vscode/
+/tmp/
+/output/
+
+# LaTeX intermediate files (the root manuscript PDF is tracked)
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.synctex(busy)
+*.run.xml
+*.bcf
+
+# Independent reference manuscript retained locally
+/(Ke Shi) potts-zerofree.tex
+/Zero-freeness and deterministic counting on Erdos-Renyi random graphs.pdf

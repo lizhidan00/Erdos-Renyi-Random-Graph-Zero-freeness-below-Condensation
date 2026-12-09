@@ -1,0 +1,525 @@
+% !TEX root = ../random-graph-condensation.tex
+\section{Approximate Counting by Polynomial Interpolation}
+\label{sec:polynomial-interpolation}
+
+We prove \Cref{thm:counting-condensation} using the local zero-freeness results of the preceding sections.
+Throughout, $q,d,w$ are fixed as in that theorem; write
+\[
+    t=\frac{w-1}{q-1+w},\qquad \xi=\frac{q-1+w}{q},\qquad
+    Z_G(q,w)=q^n\xi^mP_G(t),\quad n=|V(G)|,\ m=|E(G)|.
+\]
+When $w=1$ or $m=0$, the answer is exactly $q^n$, so the substantive case is $t<0$.
+Our method follows the logarithmic interpolation approach of \cite{Barvinok2016} and the connected induced-subgraph approach to coefficient computation in \cite{PatelRegts2017}.
+We supply the coefficient identities, the enumeration algorithm, the change of variable, and all error and bit-complexity estimates below.
+In particular, no bound on the maximum degree of the input graph is assumed.
+
+There are two distinct ingredients.
+The analytic argument provides a fixed zero-free neighborhood of the entire segment $[t,0]$ with probability tending to one.
+The combinatorial argument computes logarithmically many Taylor coefficients in polynomial time on a second event of probability tending to one.
+Explicit stopping budgets give polynomial running time on every input graph.
+Both events are independent of the requested accuracy.
+
+\subsection{Exact coefficients from small connected vertex sets}
+
+For a finite simple graph $H$, set $A_{ab}=q\id{a=b}-1$ and write, as formal power series at zero,
+\[
+    P_H(z)=1+\sum_{j\ge1}a_j(H)z^j,\qquad
+    \log P_H(z)=\sum_{j\ge1}\ell_j(H)z^j.
+\]
+The formal logarithm is defined because $P_H(0)=1$; this definition does not require any zero-free hypothesis.
+For an edge set $F\subseteq E(H)$, let $V(F)$ denote its incident vertices and put
+\[
+    b(F)=q^{-|V(F)|}\sum_{\sigma\in[q]^{V(F)}}
+                 \prod_{uv\in F}A_{\sigma(u)\sigma(v)},\qquad b(\varnothing)=1.
+\]
+Expanding the edge product gives $P_H(z)=\sum_{F\subseteq E(H)}b(F)z^{|F|}$.
+
+\begin{lemma}[Cancellation and connected support]\label{lem:interpolation-connected-support}
+    If $(V(F),F)$ has a vertex of degree one, then $b(F)=0$.
+    For $j\ge1$ define
+    \[
+        \omega_j(H)=\sum_{T\subseteq V(H)}(-1)^{|V(H)|-|T|}\ell_j(H[T]).
+    \]
+    This quantity is zero if $H$ is disconnected or $|V(H)|>j$, and
+    \begin{equation}\label{eq:interpolation-mobius-coefficients}
+        \ell_j(G)=\sum_{\substack{S\subseteq V(G),\ 1\le |S|\le j\\G[S]\text{ connected}}}
+                         \omega_j(G[S]).
+    \end{equation}
+    Moreover, $a_j(H)\in q^{-j}\mathbb Z$ and
+    $\ell_j(H)\in(j!q^j)^{-1}\mathbb Z$ for every $H$.
+\end{lemma}
+\begin{proof}
+    Averaging over the color at a leaf gives zero, since
+    $q^{-1}\sum_a A_{ab}=0$ for every $b$.
+    Thus every nonempty $F$ with $b(F)\ne0$ has minimum degree at least two, and consequently $|V(F)|\le |F|$.
+    Since $q^{|V(F)|}b(F)$ is an integer, the assertion about $a_j$ follows.
+
+    The formal expansion of the logarithm gives
+    \begin{equation}\label{eq:interpolation-log-tuples}
+        \ell_j(H)=\sum_{r=1}^j\frac{(-1)^{r+1}}r
+          \sum_{\substack{F_1,\ldots,F_r\subseteq E(H)\text{ nonempty}\\
+                          |F_1|+\cdots+|F_r|=j}}
+                          \prod_{i=1}^r b(F_i).
+    \end{equation}
+    The edge sets may repeat or intersect.
+    Every nonzero summand has total vertex support
+    $U=\bigcup_iV(F_i)$ of size at most $j$.
+    In the alternating sum defining $\omega_j(H)$, that summand is multiplied by
+    \[
+        \sum_{U\subseteq T\subseteq V(H)}(-1)^{|V(H)|-|T|}
+               =\id{U=V(H)}.
+    \]
+    This proves vanishing when $|V(H)|>j$.
+    Multiplicativity of $P_H$ over connected components implies additivity of $\ell_j(H)$ over components.
+    If $H$ is disconnected, choose a partition $V(H)=V_1\cup V_2$ into two nonempty sets with no edges between them.
+    Inserting
+    $\ell_j(H[T])=\ell_j(H[T\cap V_1])+\ell_j(H[T\cap V_2])$
+    into the definition of $\omega_j$ makes each term vanish by summing the signs over the other nonempty set.
+    Finally, subset inversion gives
+    $\ell_j(G)=\sum_{S\subseteq V(G)}\omega_j(G[S])$;
+    the empty term is zero, and the preceding vanishings give \eqref{eq:interpolation-mobius-coefficients}.
+    Each product in \eqref{eq:interpolation-log-tuples} has denominator dividing $q^j$, and each $r\le j$ divides $j!$, proving the last assertion.
+\end{proof}
+
+Let $N_s(G)$ be the number of connected induced vertex sets of size $s$.
+Fix an integer $B>2\mathrm e(d+1)$ and define the graph event
+\begin{equation}\label{eq:interpolation-enumeration-event}
+    \calA_n=\set{N_s(G)\le n^2B^s\text{ for every }1\le s\le n}.
+\end{equation}
+
+\begin{lemma}[Enumeration with a stopping budget]\label{lem:interpolation-coefficient-oracle}
+    For $G\sim\calG(n,d/n)$, $\Pr{\calA_n}=1-O_d(n^{-1})$.
+    There is a deterministic algorithm which, on any graph $G$ and integer $k\ge1$, either returns the exact rational numbers
+    $\ell_1(G),\ldots,\ell_k(G)$ or reports failure.
+    It never reports failure on $\calA_n$.
+    Its bit running time on every input is at most
+    \[
+        \operatorname{poly}_{q,B}(n,k)\,[B(q+1)]^k.
+    \]
+\end{lemma}
+\begin{proof}
+    For $2\le s\le n$, a connected graph on a specified $s$-set contains a spanning tree.
+    There are $s^{s-2}$ labeled trees: successively deleting the smallest labeled leaf and recording its neighbor gives a bijection with words of length $s-2$ on the $s$ labels, with the usual inverse obtained by attaching the smallest label absent from the remaining word.
+    A union bound therefore gives
+    \[
+        \E{N_s(G)}\le\binom ns s^{s-2}(d/n)^{s-1}
+                  \le n[\mathrm e(d+1)]^s.
+    \]
+    Since $N_1(G)=n$, Markov's inequality and a geometric sum show
+    \[
+        \Pr{\calA_n^c}\le\frac1n\sum_{s=2}^n
+                  \left(\frac{\mathrm e(d+1)}B\right)^s=O_d(n^{-1}).
+    \]
+
+    Enumerate the connected sets in increasing order of size, stopping at $\min\{k,n\}$.
+    Start with the singletons.
+    From each retained $(s-1)$-set, try every outside vertex having a neighbor in the set, and store the resulting sorted $s$-set in a deterministic balanced search tree to remove duplicates.
+    Every connected $s$-set occurs: deleting a leaf of one of its spanning trees leaves a connected $(s-1)$-set.
+    At size $s$, stop and report failure immediately if more than $n^2B^s$ distinct sets have been found.
+    There are at most $n^3B^{s-1}$ proposed extensions from a completed previous layer, with a polynomial cost in $n,k$ per proposal, including adjacency checks, comparisons and storage.
+    Thus even a layer at which the procedure stops costs only $\operatorname{poly}(n,k)B^k$.
+    On $\calA_n$ every layer completes.
+
+    For each retained set $S$ and each $T\subseteq S$, compute
+    $a_1(G[T]),\ldots,a_k(G[T])$ directly from the defining color sum.
+    For each of the $q^{|T|}$ assignments, multiply the at most $\binom{|T|}2$ linear edge factors, discarding powers above $k$ after each multiplication.
+    Sum the resulting integer coefficients and divide by $q^{|T|}$.
+    Obtain the logarithmic coefficients recursively from $P'=P(\log P)'$:
+    \begin{equation}\label{eq:interpolation-log-recurrence}
+        \ell_j(H)=a_j(H)-\frac1j\sum_{i=1}^{j-1}i\ell_i(H)a_{j-i}(H),
+        \qquad 1\le j\le k.
+    \end{equation}
+    Form the alternating sums $\omega_j(G[S])$ and then \eqref{eq:interpolation-mobius-coefficients}.
+    For one $S$, the number of color assignments over all its subsets is
+    $\sum_{T\subseteq S}q^{|T|}=(q+1)^{|S|}$.
+    There are at most $n^2\sum_{s\le k}B^s$ retained sets.
+    This gives the stated arithmetic-operation bound, with a polynomial factor for truncated polynomial multiplication and \eqref{eq:interpolation-log-recurrence}.
+
+    We also bound the sizes of the exact numbers being manipulated.
+    For $|V(H)|\le k$ and $1\le j\le k$,
+    \[
+        |a_j(H)|\le(qk^2)^j,\qquad
+        |\ell_j(H)|\le(2qk^2)^j.
+    \]
+    The second inequality follows from the formal logarithm and the at most
+    $\binom{j-1}{r-1}$ compositions of $j$ into $r$ positive parts.
+    By \Cref{lem:interpolation-connected-support}, a common denominator for all these coefficients is $D_k=k!q^k$.
+    An alternating sum has at most $2^k$ terms, and an accumulated answer has at most $n^2\sum_{s\le k}B^s$ such sums.
+    Consequently, their reduced numerators and denominators have
+    $O_{q,B}(k\log(k+1)+\log(n+1))$ bits.
+    The integer color sums obey the same bound, since $q^{|T|}\le q^k$.
+    In \eqref{eq:interpolation-log-recurrence}, each term of total degree $j$, including the division by $j$, has denominator dividing $j!q^j$, so the partial sums retain this denominator bound.
+    Reducing each rational after an operation keeps intermediate bit lengths within a constant multiple of this bound; elementary integer arithmetic and the Euclidean algorithm therefore introduce only a polynomial factor.
+    This proves the bit bound, including for inputs on which enumeration stops.
+\end{proof}
+
+\subsection{A zero-free neighborhood of the whole parameter segment}
+
+The local theorems at negative real parameters must be supplemented by a disk at the product point $z=0$.
+The following proof uses the full polynomial and requires no condensation assumption.
+
+\begin{lemma}[Zero-freeness at the product point]\label{lem:interpolation-product-point}
+    Fix $q\ge2$ and $d>0$, and set
+    \[
+        a=\frac1{4q(1+dq)}.
+    \]
+    For $G\sim\calG(n,d/n)$,
+    \[
+        \Pr{P_G(z)\ne0\text{ for every }|z|\le a/2}\longrightarrow1.
+    \]
+\end{lemma}
+\begin{proof}
+    We first establish a second-moment bound on $|z|\le a$.
+    Write $h=q^2$, let $J$ be the $q\times q$ all-ones matrix, and put
+    \[
+        Q_z=z(A\otimes J)+\bar z(J\otimes A)+|z|^2(A\otimes A).
+    \]
+    Let $U_1,\ldots,U_n$ be independent uniform elements of $[q]^2$, and set
+    $X_n=\sum_i(e_{U_i}-h^{-1}\mathbf1)$.
+    Independence of the graph edges gives the exact identity
+    \[
+        \E{|P_G(z)|^2}=\E{\prod_{i<j}\left(1+\frac dn(Q_z)_{U_iU_j}\right)}.
+    \]
+    We have $Q_z\mathbf1=0$.
+    On the row, column and interaction subspaces orthogonal to $\mathbf1$, its eigenvalues are respectively $hz,h\bar z,h|z|^2$.
+    Hence, for real $v$ and $|z|\le a<1$,
+    $\Re(v^\top Q_zv)\le ha\|v\|_2^2$.
+    Also $|(Q_z)_{uv}|\le M_0\defeq2a(q-1)+a^2(q-1)^2$.
+    Using $|1+u|\le\exp(\Re u+|u|^2/2)$, and separating the diagonal when summing over $i<j$, gives
+    \begin{equation}\label{eq:interpolation-origin-moment}
+        \E{|P_G(z)|^2}
+        \le \exp(dM_0/2+d^2M_0^2/4)
+               \E{\exp(c\|X_n\|_2^2/n)},
+        \qquad c=\frac{dha}{2}<\frac18.
+    \end{equation}
+    Indeed, $\sum_{i,j}(Q_z)_{U_iU_j}=X_n^\top Q_zX_n$, the removed diagonal contributes at most $nM_0$, and the quadratic error contributes at most $d^2M_0^2/4$.
+
+    For completeness, for every $0\le c<1$ a Gaussian integration proves
+    \begin{equation}\label{eq:interpolation-Gaussian-Hoeffding}
+        \E{\exp(c\|X_n\|_2^2/n)}\le(1-c)^{-h/2}.
+    \end{equation}
+    Let $g$ be a standard Gaussian vector in $\mathbb R^h$.
+    Conditional on $g$, the centered variable $g_{U_i}-h^{-1}\sum_u g_u$ has range at most $\sqrt2\|g\|_2$.
+    A centered random variable $Y$ of range length $b$ satisfies
+    $\log\E{\e^{rY}}\le r^2b^2/8$:
+    the second derivative of its log moment generating function is a variance under an exponential tilt, at most $b^2/4$, and one integrates twice from zero.
+    Thus the Gaussian identity and independence give
+    \[
+    \begin{aligned}
+        \E{\e^{c\|X_n\|_2^2/n}}
+        &=\E[g]{\left(\E[U]{\exp\big(\sqrt{2c/n}(g_U-\bar g)\big)}\right)^n}\\
+        &\le\E[g]{\e^{c\|g\|_2^2/2}}=(1-c)^{-h/2},
+        \qquad \bar g=h^{-1}\sum_u g_u.
+    \end{aligned}
+    \]
+    Here all integrands are nonnegative, so the exchanges of expectations are justified by Tonelli's theorem.
+    Equations \eqref{eq:interpolation-origin-moment}--\eqref{eq:interpolation-Gaussian-Hoeffding} give a uniform second-moment bound on the closed disk.
+    The area mean-value inequality on a slightly larger compact disk bounds the expected squared supremum on each smaller disk.
+    Markov's inequality on a countable exhaustion and Montel's theorem therefore give tightness in the space of holomorphic functions on $D_a=\{z:|z|<a\}$ with locally uniform convergence, exactly as in the compactness argument of \Cref{lem:holomorphic-cycle-convergence}.
+
+    Let $C_\iota$, $\iota\ge3$, be independent Poisson variables of means
+    $\mu_\iota=d^\iota/(2\iota)$, and define
+    \[
+        W_0(z)=\exp\left(\sum_{\iota\ge3}C_\iota
+                         \log(1+(q-1)z^\iota)\right).
+    \]
+    Since $da<1$ and $\kappa=(q-1)a^3<1$,
+    \[
+        \E{\sum_{\iota\ge3}C_\iota
+             \sup_{|z|\le a}|\log(1+(q-1)z^\iota)|}
+        \le\frac{q-1}{1-\kappa}\sum_{\iota\ge3}\frac{(da)^\iota}{2\iota}<\infty.
+    \]
+    The logarithms are their power series at zero.
+    Thus their random sum converges absolutely and uniformly almost surely; $W_0$ is holomorphic and nowhere zero on $D_a$.
+
+    We identify every subsequential limit by its Taylor coefficients.
+    Fix $k\ge3$.
+    With probability $1-O_k(n^{-1})$, $G$ has no subgraph of minimum degree at least two with at most $2k$ edges and strictly more edges than vertices.
+    To see this, there are finitely many possible isomorphism types; a type with $v$ vertices and $e\ge v+1$ edges has expected number of embeddings at most $n^v(d/n)^e=O_k(n^{-1})$.
+    On this event every nonzero edge-set contribution of degree at most $k$ is a disjoint union of cycles, by the leaf cancellation in \Cref{lem:interpolation-connected-support}.
+    Moreover, distinct cycles of lengths at most $k$ cannot share a vertex: their union would have minimum degree at least two, at most $2k$ edges, and positive excess.
+    The weight of a cycle of length $\iota$ is
+    $q^{-\iota}\operatorname{tr}(A^\iota)=q-1$, since $A/q=I-J/q$ is a projection of rank $q-1$.
+    Consequently, writing $X_\iota(G)$ for its cycle counts,
+    \[
+        P_G(z)\equiv\prod_{\iota=3}^k(1+(q-1)z^\iota)^{X_\iota(G)}
+                  \pmod {z^{k+1}}
+    \]
+    on that event.
+    The ordinary cycle-count convergence proved in \Cref{lem:SSC-cycle-laws} therefore gives joint convergence of every fixed finite list of Taylor coefficients to those of $W_0$.
+    That ordinary count statement uses only the graph law, so it applies here without any assumption on $t$ or $d_\cond$.
+    The first two coefficients vanish identically.
+
+    Taylor coefficient evaluations are continuous in the locally uniform topology, by Cauchy's integral formula.
+    Every subsequential holomorphic limit therefore has the same finite coefficient laws as $W_0$.
+    Taylor polynomials at zero converge locally uniformly on $D_a$; applying any bounded continuous functional to these polynomials and then taking their degree to infinity shows that these finite coefficient laws determine the full law.
+    Tightness now implies $P_G\dlimit W_0$ on $D_a$.
+    The minimum of $|W_0|$ on $|z|\le a/2$ is strictly positive almost surely.
+    This minimum is a continuous functional, so the closed-set inequality for convergence in distribution yields
+    $\limsup_n\Pr{\min_{|z|\le a/2}|P_G(z)|=0}=0$.
+    This proves the lemma.
+\end{proof}
+
+\begin{lemma}[A fixed zero-free tube]\label{lem:interpolation-zero-free-tube}
+    Under the assumptions of \Cref{thm:counting-condensation}, with $w<1$, there exists a rational $\rho>0$ such that the events
+    \begin{equation}\label{eq:interpolation-tube-event}
+        \calZ_n=\set{P_G(z)\ne0\text{ whenever }\operatorname{dist}(z,[t,0])\le\rho}
+    \end{equation}
+    satisfy $\Pr{\calZ_n}\to1$ for $G\sim\calG(n,d/n)$.
+\end{lemma}
+\begin{proof}
+    First we verify that every strictly intermediate parameter remains below condensation.
+    For $s=\theta t$, $0<\theta<1$, put
+    $w_s=(1+(q-1)s)/(1-s)$.
+    Given $\pi\in\scrP_{\vecu}$, let $\pi_\theta$ be the law of
+    $\vecu+\theta(\mu-\vecu)$ for $\mu\sim\pi$.
+    The vertex factors in the Bethe functional at $(s,\pi)$ agree with those at $(t,\pi_\theta)$.
+    For independent $\mu_1,\mu_2\sim\pi$, put
+    \[
+        X=qt\inner{\mu_1-\vecu}{\mu_2-\vecu},\qquad
+        g(b)=\E{\Lambda(1+bX)},\quad 0\le b\le1.
+    \]
+    The physical range $-1/(q-1)\le t<0$ implies $1+X\ge0$, and $\E{X}=0$.
+    Convexity and Jensen's inequality imply that $g$ is convex, nonnegative and $g(0)=0$, hence nondecreasing on $[0,1]$.
+    The two edge terms are $g(\theta)$ and $g(\theta^2)$, respectively.
+    Thus, for every density $r\ge0$,
+    \[
+        \calB_{r,s}(\pi)\le\calB_{r,t}(\pi_\theta).
+    \]
+    For each $r<d_\cond(q,w)$ the right side is at most zero.
+    Taking the supremum over $\pi$ and using the definition of the threshold proves
+    $d_\cond(q,w_s)\ge d_\cond(q,w)$.
+    This argument also applies when $w=0$, with $\Lambda(0)=0$.
+
+    Choose $d<d'<d_\cond(q,w)$ once and for all.
+    At every $s\in[t,0)$ corresponding to positive temperature, \Cref{thm:local-zero-freeness} supplies a fixed closed disk centered at $s$ on which $P_G$ is zero-free with probability tending to one.
+    If $w=0$, use \Cref{thm:proper-coloring-zero-free} at $s=t$.
+    At $s=0$, use \Cref{lem:interpolation-product-point}.
+    Write these disk radii as $r_s>0$.
+    The open disks of radii $r_s/2$ cover the compact segment $[t,0]$; retain a finite subcover, centered at $s_1,\ldots,s_J$.
+    Choose a rational $0<\rho<\frac14\min_j r_{s_j}$.
+    If $\operatorname{dist}(z,[t,0])\le\rho$, take a closest point $x$ on the segment and a half-radius disk containing $x$.
+    Then $|z-s_j|<r_{s_j}/2+\rho<r_{s_j}$, so the whole tube lies in the union of the original closed disks.
+    Their finitely many zero-free events have intersection of probability $1-o(1)$, proving the claim.
+    No joint limit theorem across different local disks is needed.
+\end{proof}
+
+\subsection{A rational change of variable and logarithmic interpolation}
+
+We give an explicit polynomial that maps a disk of radius greater than one into the tube.
+All its coefficients are rational, so subsequent computations can be exact.
+
+\begin{lemma}[Polynomial map into a tube]\label{lem:interpolation-polynomial-map}
+    Given rational $t<0$ and $\rho>0$, there are a rational $R>1$ and a polynomial $\psi\in\mathbb Q[z]$ of fixed degree $M$ such that
+    \[
+        \psi(0)=0,\quad \psi(1)=t,\quad \psi([0,1])=[t,0],\quad
+        \operatorname{dist}(\psi(z),[t,0])\le\rho/2\quad(|z|\le R).
+    \]
+    The parameters and coefficients can be constructed by finitely many rational operations and comparisons from $t,\rho$.
+\end{lemma}
+\begin{proof}
+    Choose an integer $L\ge\max\{1,16|t|/\rho\}$, and put
+    \[
+        \alpha=1-2^{-L},\qquad R=\frac{1+\alpha}{2\alpha}>1,\qquad
+        H(z)=\sum_{j\ge1}\frac{\alpha^jz^j}{j}=-\log(1-\alpha z).
+    \]
+    On $|z|\le R$, $\Re(1-\alpha z)>0$, so this is the branch with $H(0)=0$.
+    Since $1-\alpha R=2^{-L-1}$ and $1+\alpha R<2$, and $H(1)=L\log2$, we have
+    \[
+        -\frac1L\le\Re\frac{H(z)}{H(1)}\le1+\frac1L,
+        \qquad
+        \left|\Im\frac{H(z)}{H(1)}\right|\le\frac{\pi}{2L\log2}.
+    \]
+    Projecting the real part to $[0,1]$ gives
+    $\operatorname{dist}(H(z)/H(1),[0,1])\le4/L$.
+    Also, the positive power-series coefficients imply
+    $|H(z)|\le H(R)=(L+1)\log2\le2H(1)$.
+
+    Define
+    \[
+        H_M(z)=\sum_{j=1}^M\frac{\alpha^jz^j}{j},\qquad
+        E_M=\frac{(\alpha R)^{M+1}}{(M+1)(1-\alpha R)}.
+    \]
+    Choose $M\ge1$ large enough that $24|t|E_M\le\rho$.
+    This is an effective rational test that eventually succeeds because $\alpha R<1$.
+    Uniformly on the closed disk, $|H-H_M|\le E_M$, and $H_M(1)\ge\alpha\ge1/2$.
+    Therefore
+    \[
+        \left|\frac{H_M(z)}{H_M(1)}-\frac{H(z)}{H(1)}\right|
+        \le\frac{E_M}{H_M(1)}
+             +\frac{|H(z)|E_M}{H_M(1)H(1)}\le6E_M.
+    \]
+    Set $\psi(z)=tH_M(z)/H_M(1)$.
+    The positive coefficients of $H_M$ make $H_M(x)/H_M(1)$ increase from zero to one on $[0,1]$.
+    Finally,
+    \[
+        \operatorname{dist}(\psi(z),[t,0])
+        \le |t|(4/L+6E_M)\le\rho/2.
+    \]
+    This proves all assertions.
+\end{proof}
+
+\begin{lemma}[The logarithmic tail]\label{lem:interpolation-log-tail}
+    Let $Q$ be a polynomial with $Q(0)=1$, degree at most $D$, and no zeros in $|z|\le R$, where $R>1$.
+    Let $f=\log Q$ be the analytic branch on this disk with $f(0)=0$, and let $f_{\le k}$ be its Taylor polynomial through degree $k$.
+    Then
+    \begin{equation}\label{eq:interpolation-tail-bound}
+        |f(1)-f_{\le k}(1)|\le\frac{D}{(k+1)(R-1)R^k},\qquad k\ge0.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Factor $Q(z)=\prod_{\nu=1}^{\deg Q}(1-z/r_\nu)$, with roots repeated according to multiplicity.
+    Each $|r_\nu|>R$, and the logarithm vanishing at zero is
+    $f(z)=-\sum_\nu\sum_{j\ge1}z^j/(jr_\nu^j)$.
+    Summing the absolute tails at $z=1$ gives
+    \[
+        |f(1)-f_{\le k}(1)|
+        \le\frac{D}{k+1}\sum_{j=k+1}^\infty R^{-j}
+        =\frac{D}{(k+1)(R-1)R^k}.
+    \]
+    The same formula covers constant $Q$, with an empty root sum.
+\end{proof}
+
+\begin{lemma}[Rational approximation to the exponential]\label{lem:interpolation-rational-exponential}
+    Given rational $x$ and $0<\eps<1$, a positive rational $T$ with
+    $|\log T-x|\le\eps/4$ can be computed using a number of bit operations polynomial in
+    $1+|x|$, $\bit(x)$ and $\bit(\eps)$.
+\end{lemma}
+\begin{proof}
+    Set $\nu=\max\{1,\lceil2|x|\rceil\}$ and $y=x/\nu$, so $|y|\le1/2$.
+    Choose the smallest integer $N\ge0$ such that $2^N\ge16\nu/\eps$, and compute exactly
+    \[
+        S_N=\sum_{j=0}^N\frac{y^j}{j!},\qquad T=S_N^\nu.
+    \]
+    The exponential series gives
+    $|S_N-\e^y|\le\sum_{j>N}2^{-j}/j!\le2^{-N}$.
+    Since $\e^y>1/2$, the relative error is at most $2^{1-N}\le\eps/(8\nu)<1/2$.
+    Thus $S_N>0$, and $|\log(1+u)|\le2|u|$ for real $|u|\le1/2$ yields
+    \[
+        |\log T-x|\le\nu\,2^{2-N}\le\eps/4.
+    \]
+    If $y=b/c$ in reduced form, a common denominator for $S_N$ is $N!c^N$.
+    Its numerator and denominator have $O(N(\bit(y)+\log(N+1)))$ bits; this also bounds intermediate sums up to a polynomial factor.
+    Exact powering by the positive integer $\nu$ produces at most $\nu$ times as many bits and can be performed by repeated squaring.
+    Finally $\nu=O(1+|x|)$ and $N=O(\log((1+|x|)/\eps))$, proving the bound.
+\end{proof}
+
+\subsection{The algorithm, its error, and its running time}
+
+\begin{proof}[Proof of \Cref{thm:counting-condensation}]
+    The empty graph on no vertices has partition function $1$ and is handled directly.
+    For $n\ge1$, if $w=1$ or $m=0$, output $q^n$ exactly.
+    Assume henceforth $w<1$ and $m>0$.
+    Fix the rational $\rho$ from \Cref{lem:interpolation-zero-free-tube}, an integer $B>2\mathrm e(d+1)$, and the rational $R>1$ and polynomial $\psi$ of degree $M$ from \Cref{lem:interpolation-polynomial-map}.
+    These are constants depending only on the fixed model parameters.
+    Let $L_\eps=\bit(\eps)$.
+    If $w>0$, write $w=u/v$ with coprime positive integers $u,v$, and put $C_0=q+v+3$; if $w=0$, put $C_0=q+3$.
+
+    On input $G$ and rational $0<\eps<1$, perform the following deterministic operations.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Set $D_*=M\max\{1,n^2\}$ and choose the least integer $k\ge1$ such that
+        \begin{equation}\label{eq:interpolation-cutoff-choice}
+            R^k\ge\frac{4D_*}{(R-1)\eps}.
+        \end{equation}
+        Repeated multiplication and exact rational comparisons suffice.
+        \item Run the coefficient algorithm of \Cref{lem:interpolation-coefficient-oracle} with cutoff $k$.
+        If it reports failure, output $0$ and stop.
+        Otherwise form, using exact rational truncated polynomial arithmetic,
+        \begin{equation}\label{eq:interpolation-composed-jet}
+            F_k(z)=\left[\sum_{j=1}^k\ell_j(G)\psi(z)^j\right]_{\le k},
+            \qquad x=F_k(1),
+        \end{equation}
+        where $[\cdot]_{\le k}$ discards all terms of degree greater than $k$.
+        \item If $|x|>C_0(n+m+1)$, output $0$ and stop.
+        Otherwise compute the positive rational $T$ of \Cref{lem:interpolation-rational-exponential}, so that $|\log T-x|\le\eps/4$, and output
+        \begin{equation}\label{eq:interpolation-output}
+            \widehat Z_G(q,w,\eps)=q^n\xi^m T.
+        \end{equation}
+    \end{enumerate}
+    The value $0$ in a stopping case is simply an arbitrary output; the correctness guarantee will exclude both stopping cases.
+    In particular, the algorithm does not need to decide whether the graph is in a zero-free event.
+
+    \emph{Accuracy on a single event for all tolerances.}
+    Let
+    \[
+        \calE_n=\calA_n\cap\calZ_n,
+    \]
+    with the two events defined in \eqref{eq:interpolation-enumeration-event} and \eqref{eq:interpolation-tube-event}.
+    Their probabilities imply $\Pr{\calE_n}\to1$ under the original graph law.
+    Fix any graph in $\calE_n$ and any rational $\eps\in(0,1)$.
+    The coefficient algorithm completes for this $k$, since $\calA_n$ controls all sizes, and its output is exact.
+    The polynomial $Q(z)=P_G(\psi(z))$ has $Q(0)=1$, degree at most $Mm\le D_*$, and no zeros in $|z|\le R$ by the mapping lemma and $\calZ_n$.
+    Since $\psi(0)=0$, formal composition shows that $F_k$ is precisely the degree-$k$ Taylor polynomial of the logarithm of $Q$ vanishing at zero.
+    The coefficients are real, and $Q$ is positive on $[0,1]$: it is real and nonzero there and $Q(0)=1$.
+    Thus this logarithm at $1$ is the real number $\log P_G(t)$.
+    The tail estimate and \eqref{eq:interpolation-cutoff-choice} give
+    \begin{equation}\label{eq:interpolation-analytic-error}
+        |x-\log P_G(t)|\le\eps/4.
+    \end{equation}
+
+    We verify that the output-size test cannot stop on this graph.
+    When $w>0$, every configuration has weight between $w^m$ and $1$, so
+    \[
+        q^nw^m\le Z_G(q,w)\le q^n,\qquad
+        (w/\xi)^m\le P_G(t)\le\xi^{-m}.
+    \]
+    Since $w\ge1/v$ and $1/2\le\xi\le1$, this yields
+    $|\log P_G(t)|\le(v+1)m$.
+    When $w=0$, positivity of $P_G(t)$ implies that the integer $Z_G(q,0)$ is at least one.
+    Consequently
+    \[
+        1\le Z_G(q,0)\le q^n,\qquad
+        |\log P_G(t)|\le n\log q+m\log(1/\xi)\le qn+m.
+    \]
+    In both cases \eqref{eq:interpolation-analytic-error} implies
+    $|x|<C_0(n+m+1)$.
+    The algorithm therefore reaches \eqref{eq:interpolation-output}, and
+    \[
+        \left|\log\frac{\widehat Z_G(q,w,\eps)}{Z_G(q,w)}\right|
+        =|\log T-\log P_G(t)|
+        \le\eps/4+\eps/4\le\eps.
+    \]
+    This proves the claimed multiplicative bounds.
+    The argument applies to every tolerance on the same graph event: no union bound over accuracies, and no accuracy-dependent probabilistic event, is used.
+
+    \emph{Bit running time on every graph.}
+    Since $R>1$ and $M$ are fixed, \eqref{eq:interpolation-cutoff-choice} gives
+    \[
+        k=O_{q,d,w}\big(1+\log(n/\eps)\big).
+    \]
+    Computing $k$ takes polynomially many bit operations in $k+\log n+L_\eps$: the rational powers of the fixed $R$ have $O(k)$ bits.
+    By \Cref{lem:interpolation-coefficient-oracle}, the coefficient computation, including a possible stop, costs
+    $\operatorname{poly}_{q,B}(n,k)[B(q+1)]^k$ bit operations.
+    The number of connected sets retained is capped even on an atypical graph.
+    If $k>n$, only sizes through $n$ are needed, and the same bounds remain valid.
+
+    Successive multiplication by the fixed polynomial $\psi$, with truncation after degree $k$, computes \eqref{eq:interpolation-composed-jet} in a polynomial number of rational operations in $k$.
+    To see explicitly that these operations have polynomial bit cost, choose a fixed integer $b_0$ that clears the denominators of all coefficients of $\psi$, and a fixed constant $b_1\ge1$ bounding their absolute sum.
+    Every coefficient of $\psi^j$ has denominator dividing $b_0^j$ and magnitude at most $b_1^j$.
+    The coefficient bounds in \Cref{lem:interpolation-coefficient-oracle}, together with at most $n^2\sum_{s\le k}B^s$ retained sets, show that all numbers in \eqref{eq:interpolation-composed-jet} have a common denominator dividing
+    $k!q^kb_0^k$ and numerator bit length
+    $O_{q,B,\psi}(k\log(k+1)+\log(n+1))$.
+    The same bound, up to a polynomial factor, holds during the computation and for $x$.
+
+    The test in step~(3) is essential to bound the output size on arbitrary graphs.
+    If the test succeeds, $|x|\le C_0(n+m+1)=O_{q,w}(n^2)$, whether or not the graph is in $\calE_n$.
+    The exponential algorithm therefore has polynomial bit running time in $n,k,L_\eps$.
+    More explicitly, its integer exponent is $\nu=O(n^2)$ and its series cutoff is $N=O(1+\log(n/\eps))$; its output has polynomial bit length in $n,k,L_\eps$.
+    Multiplication by $q^n\xi^m$ is exact and costs only polynomially many further bit operations, because $q$ and $\xi$ are fixed rationals and $m\le n^2$.
+    If either test fails, the algorithm stops sooner.
+    Thus the bound on every graph is
+    \[
+        \operatorname{poly}_{q,d,w}(n,k,L_\eps)\,[B(q+1)]^k
+        \le\left(\frac{n+\bit(\eps)}{\eps}\right)^{C(q,d,w)}
+    \]
+    after increasing the constant exponent.
+    This completes the proof.
+\end{proof}
+
+\begin{remark}[Parameter dependence]
+    The theorem fixes $q,d,w$ before the input graph and tolerance are given.
+    The rational tube width, the map and the enumeration budget can therefore be fixed in the description of the algorithm.
+    The proof does not assert a uniform algorithm extracting a quantitative tube width from a numerical estimate of the distance to the condensation threshold.
+    All probabilistic inputs used above require the strict inequality $d<d_\cond(q,w)$.
+    In particular, the interpolation argument makes no additional assertion at the condensation boundary.
+\end{remark}

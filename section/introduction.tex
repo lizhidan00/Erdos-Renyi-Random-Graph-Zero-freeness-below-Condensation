@@ -1,0 +1,26 @@
+% !TEX root = ../random-graph-condensation.tex
+\section{Introduction} \label{sec:introduction}
+
+Given a graph $G = (V, E)$, a color number $q \ge 2$ and a real number $w \in [0, 1]$, 
+\[
+    Z_G(q, w) \defeq \sum_{\sigma \in [q]^V} w^{H_G(\sigma)} \qquad \text{where} \qquad H_G(\sigma) \defeq \sum_{\set{u, v} \in E} \id{\sigma(u) = \sigma(v)}.
+\]
+
+\subsection{Algorithmic result}
+\begin{theorem} \label{thm:counting-condensation}
+    Fix an integer $q \ge 2$, $d > 0$ and a rational $w \in [0, 1]$ with $q \ge 3$ if $w = 0$.
+    Suppose that $d < d_\cond(q, w)$.
+    There is a deterministic algorithm $\sfA$ and a constant $C = C(q, d, w)$ with running time at most
+    \[
+        \ab(\frac{n + \bit(\eps)}{\eps})^C
+    \]
+    bit operations, on every $n$-vertex input graph and a rational tolerance $\eps \in (0, 1)$, where $\bit(\eps)$ is the number of bits to encode $\eps$.
+    There are events $\calE_n$ with
+    \[
+        \Pr[G \sim \calG(n, d/n)]{G \in \calE_n} \to 1
+    \]
+    such that on $\calE_n$, simultaneously for every such $\eps$, $\sfA$ outputs a rational $\widehat Z_G(q, w, \eps)$ such that
+    \[
+        \e^{-\eps} Z_G(q, w) \le \widehat Z_G(q, w, \eps) \le \e^\eps Z_G(q, w).
+    \]
+\end{theorem}

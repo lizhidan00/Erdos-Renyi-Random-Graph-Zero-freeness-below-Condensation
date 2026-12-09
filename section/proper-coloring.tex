@@ -1,0 +1,607 @@
+% !TEX root = ../random-graph-condensation.tex
+\section{At Zero Temperature: The Proper-coloring Endpoint} \label{sec:proper-coloring}
+
+Fix $q\ge3$ and $0<d<d_\cond(q,0)$, and put
+\[
+    t_*=-\frac1{q-1},\qquad b_*=1-t_*=\frac q{q-1}.
+\]
+At $t_*$ the diagonal entries of $K_{t_*}$ vanish, and
+\begin{equation}\label{eq:coloring-endpoint-normalization}
+    Z_G(q,0)=q^n\ab(\frac{q-1}{q})^{|E(G)|}P_G(t_*).
+\end{equation}
+In particular, $P_G(t_*)$ can be zero on a finite graph.
+We will construct the truncation at one fixed positive-temperature parameter and extend its polynomial moment estimates to a disk containing $t_*$.
+All graph laws in this section are $\bbP_n=\calG(n,d/n)$ unless explicitly tilted.
+
+\begin{theorem}[Local zero-freeness at the coloring endpoint]
+\label{thm:proper-coloring-zero-free}
+    There are a constant $h_*>0$ and graph events $\calE_n^*$, independent of the complex parameter, such that
+    \[
+        \bbP_n\ab(\calE_n^*\ \text{and}\
+             P_G(z)\ne0\text{ for every }|z-t_*|\le h_*)\longrightarrow1.
+    \]
+    Consequently, $G$ is $q$-colorable with probability tending to one.
+    There is also a constant $r_*>0$ such that, with probability tending to one,
+    $Z_G(q,\zeta)\ne0$ for every complex $|\zeta|\le r_*$.
+    All radii are independent of $n$.
+\end{theorem}
+
+\subsection{A uniform margin below condensation}
+
+At $t=t_*$ we use the same Bethe functional as in \Cref{sec:statistical-physics-benchmark}, with $\Lambda(0)=0$.
+All its factors are nonnegative and bounded; the Poisson series remains convergent.
+Thus the variational definition of $d_\cond(q,0)$ is well defined, consistently with \cite[Theorem~1.2]{COKPZ18}.
+The following argument gives the margin needed for positive-temperature anchors without assuming continuity of the threshold.
+
+\begin{lemma}[Softening and the quadratic stability margin]
+\label{lem:coloring-threshold-margin}
+    For $0<w<1$, $d_\cond(q,w)\ge d_\cond(q,0)$, and
+    \[
+        d_\cond(q,0)\le(q-1)^2.
+    \]
+    Fix $d<d'<d_\cond(q,0)$.
+    At every $s\in(t_*,0)$, let $w_s=(1+(q-1)s)/(1-s)$.
+    For the noisy likelihood $\ell$ with observation rate $u\in[0,1]$,
+    \begin{equation}\label{eq:coloring-uniform-noise-mean}
+        \limsup_{n\to\infty}\frac1n\E[\bbQ_{n,s}]{\ell}
+        \le K_*u^2,\qquad
+        K_*\defeq\frac{dq\e^{d'}}{d'-d}+\frac{\log q}{2}.
+    \end{equation}
+    The expectation includes the planted observations, and $K_*$ does not depend on $s$.
+\end{lemma}
+\begin{proof}
+    For $s=\theta t_*$ with $0<\theta<1$, let $\pi_\theta$ be the law of
+    $\vecu+\theta(\mu-\vecu)$ when $\mu\sim\pi\in\scrP_{\vecu}$.
+    The vertex factors at $(s,\pi)$ agree exactly with those at $(t_*,\pi_\theta)$.
+    For two independent messages put
+    \[
+        X=qt_*\inner{\mu_1-\vecu}{\mu_2-\vecu},\qquad
+        g(a)=\E{\Lambda(1+aX)},\quad 0\le a\le1.
+    \]
+    We have $1+X\ge0$ and $\E{X}=0$.
+    By convexity of $\Lambda$, $g$ is convex; also $g(0)=0$ and $g(a)\ge0$ by Jensen's inequality.
+    Hence $g$ is nondecreasing on $[0,1]$.
+    The edge terms at $(s,\pi)$ and $(t_*,\pi_\theta)$ are respectively $g(\theta)$ and $g(\theta^2)$, so for every density $r\ge0$,
+    \begin{equation}\label{eq:coloring-Bethe-softening}
+        \calB_{r,s}(\pi)\le\calB_{r,t_*}(\pi_\theta).
+    \end{equation}
+    For every $r<d_\cond(q,0)$ the right side is at most zero.
+    Taking the supremum over $\pi$ proves the threshold comparison, and in particular $d'<d_\cond(q,w_s)$.
+
+    We prove the stated upper bound on the endpoint threshold directly.
+    Let $A$ be uniform on $[q]$ and let $\nu_\tau$ be the law of
+    $\vecu+\tau(e_A-\vecu)$, where $e_A$ is the corresponding coordinate vector and $0<\tau<1$.
+    Write $B_{ab}=q\id{a=b}-1$.
+    With independent uniform $A_1,\ldots,A_k$, the vertex factor is
+    \[
+        V_k=\frac1q\sum_a\prod_{i=1}^k(1+t_*\tau B_{aA_i})
+        =1+t_*^2\tau^2\sum_{i<j}B_{A_iA_j}+O_K(\tau^3)
+        \qquad(k\le K).
+    \]
+    The linear term vanishes because $\sum_aB_{ab}=0$, and
+    $q^{-1}\sum_aB_{ab}B_{ac}=B_{bc}$ gives the quadratic term.
+    Distinct pair terms are orthogonal, even if they share one index, and
+    \[
+        \E{\ab(\sum_{i<j}B_{A_iA_j})^2}=(q-1)\binom k2.
+    \]
+    Since $\E{V_k}=1$, the expansion
+    $\Lambda(1+x)-x=x^2/2+O(x^3)$ yields
+    \[
+        f_k\defeq\E{\Lambda(V_k)}
+        =\frac{q-1}{2}t_*^4\tau^4\binom k2+O_K(\tau^5),\qquad k\le K.
+    \]
+    All remainders are uniform for this finite set of $k$.
+    The edge factor is $1+t_*\tau^2B_{A_1A_2}$, and consequently
+    \[
+        \E{\Lambda(E_{1,2})}
+          =\frac{q-1}{2}t_*^2\tau^4+O(\tau^6).
+    \]
+    Fix $r>t_*^{-2}$ and $D\sim\Poisson(r)$.
+    Each $f_k$ is nonnegative by Jensen's inequality, so discarding $D>K$ gives
+    \[
+        \calB_{r,t_*}(\nu_\tau)
+        \ge\frac{q-1}{2}\tau^4
+           \ab(t_*^4\E{\binom D2\id{D\le K}}-\frac{rt_*^2}{2})
+           +O_K(\tau^5).
+    \]
+    As $K\to\infty$ the expression in parentheses tends to
+    $rt_*^2(rt_*^2-1)/2>0$.
+    First fix such a sufficiently large $K$ and then take $\tau$ small.
+    This gives a positive Bethe value and proves $d_\cond(q,0)\le t_*^{-2}$.
+    In particular, our strict density assumption implies $dt_*^2<1$.
+
+    Finally, at each fixed positive-temperature $s$, the already proved variational and ensemble-transfer bounds
+    (\Cref{lem:space-property,lem:noisy-variational-functional,thm:free-energy-transfer}) give
+    \[
+        \limsup_n\frac1n\E{\ell}
+        \le\ab(\frac{L_0(s)^2}{4\kappa(s)}+\frac{\log q}{2})u^2.
+    \]
+    Here $L_0(s)=dqs^2$, and the constant in the variational bound is
+    \[
+        \kappa(s)=\frac{d(d'-d)\e^{-d'}q^2s^4}
+                    {4(1+(q-1)s^2)(q-1)}.
+    \]
+    The factors $s^4$ cancel:
+    \[
+        \frac{L_0(s)^2}{4\kappa(s)}
+        =\frac{d(q-1)(1+(q-1)s^2)\e^{d'}}{d'-d}
+        \le\frac{dq\e^{d'}}{d'-d}.
+    \]
+    This proves \eqref{eq:coloring-uniform-noise-mean}.
+    The estimate is uniform in its constant; the finite-$n$ threshold may depend on the fixed $s$ and $u$.
+\end{proof}
+
+\subsection{Local moments and concentration near the endpoint}
+
+\begin{lemma}[Endpoint polynomial moments]\label{lem:coloring-endpoint-moments}
+    There are an open disk $U_*$ centered at $t_*$ and a fixed open Frobenius ball $B$ about $\rho_0$, with closure in the interior of the simplex, on which all conclusions
+    \eqref{eq:ER-local-moment-limits} and \eqref{eq:ER-cycle-mixed-moments} hold.
+    The profile bound \eqref{eq:ER-weighted-type-bound} holds with constants uniform on compact subsets of $U_*^2$.
+\end{lemma}
+\begin{proof}
+    We verify that the proof of \Cref{lem:Erdos-Renyi-local-moments} applies at this endpoint.
+    Its finite-profile expansion takes logarithms of the graph-averaged factors
+    $1+(d/n)Q_{uv}$, which are uniformly close to $1$ for bounded $Q$.
+    It never takes the logarithm of an individual $K_z(a,b)$.
+    Thus zero diagonal entries at $t_*$ cause no singularity in that expansion.
+    The first-moment domination uses only $\Re z<0$, and this holds on a small disk about $t_*$.
+    For the pair moment the three quadratic coefficients in
+    \eqref{eq:ER-local-rate-expansion} are
+    \[
+        1-dz,\qquad 1-dz',\qquad 1-dzz'.
+    \]
+    Their real parts are strictly positive at $(t_*,t_*)$, by $dt_*^2<1$.
+    Choose $U_*$ so that these real parts have a common positive lower bound and $d|zz'|<1$ on its closure.
+    Absorbing the cubic entropy remainder then gives the same fixed ball $B$ and uniform quadratic profile bound as in \eqref{eq:ER-local-quadratic-gap}.
+    The Stirling bounds, Gaussian tail integral, and Gaussian determinant computation in Steps~3--4 of that proof therefore apply unchanged, giving the first two asserted moment limits and the profile bound.
+    For the mixed cycle moments, the forced-edge calculation divides only by the background factors $1+(d/n)xA_{ab}$, which remain bounded away from zero.
+    Each forced edge contributes the bounded polynomial $K_x(a,b)$; it is never divided out.
+    The cycle trace is still $1+(q-1)x^\iota$, and intersecting cycle lists still contribute $O(n^{-1})$.
+    This proves the mixed-moment limit by Step~5 of the same proof.
+    These arguments concern polynomial moments only and do not define a Gibbs law at a graph with $P_G(t_*)=0$.
+\end{proof}
+
+Fix this $B$, and let its radius be $r_B>0$.
+Choose $\eps_0>0$ so small that
+\[
+    \eps_0\le\min\set{1/4,1/(2(q-1))},\qquad
+    \set{z:|z-t_*|\le2\eps_0}\subset U_*.
+\]
+For $0<\eps\le\eps_0$, put
+\begin{equation}\label{eq:coloring-soft-anchor}
+    s_\eps=t_*+\eps,\qquad L_\eps=1+\log(1/\eps),\qquad
+    P_\eps=P_G(s_\eps),\qquad H_\eps=H_{G,B}(s_\eps,s_\eps).
+\end{equation}
+Every such anchor has strictly positive weights.
+Define $R_{G,\eps}$ by \eqref{eq:soft-overlap-truncation} at $s_\eps$, and let
+\[
+    \frac{\d\bbQ_{n,\eps}}{\d\bbP_n}
+       =\frac{P_\eps}{a_n(s_\eps)},\qquad
+    \frac{\d\bbQ_{n,B,\eps}}{\d\bbP_n}
+       =\frac{H_\eps}{b_{n,\eps}},\qquad b_{n,\eps}=\E{H_\eps}.
+\]
+By \Cref{lem:coloring-endpoint-moments}, these normalizers are bounded above and away from zero uniformly in $0<\eps\le\eps_0$ for all sufficiently large $n$.
+
+\begin{lemma}[Uniform dependence of the concentration exponent]
+\label{lem:coloring-logarithmic-concentration}
+    There are constants $c,C>0$, independent of $\eps$, such that for each fixed $0<\eps\le\eps_0$ and $0<\beta\le1$, and all sufficiently large $n$,
+    \begin{equation}\label{eq:coloring-uniform-concentration}
+        \Pr{|X-\E{X}|>\beta n}
+        \le C\exp\ab(-\frac{c\beta^2 n}{L_\eps^2}).
+    \end{equation}
+    This holds for $X=\ell$ under the single-replica planted law with any fixed observation rate in $[0,1]$, and for $X=\log R_{G,\eps}$ under $\bbQ_{n,B,\eps}$.
+    For every fixed $\eta>0$, there is also $c_\eta>0$, independent of $\eps$, such that
+    \begin{equation}\label{eq:coloring-uniform-overlap-tail}
+        \E[\bbQ_{n,\eps}]{\mu_{G,s_\eps}^{\otimes2}
+             (\normF{\rho-\rho_0}>\eta)}
+        \le\exp\ab(-\frac{c_\eta n}{L_\eps^2})
+    \end{equation}
+    for all sufficiently large $n$ depending on the fixed $\eps,\eta$.
+\end{lemma}
+\begin{proof}
+    We make the parameter dependence in the concentration proofs explicit.
+    The minimum and maximum edge weights are
+    \[
+        k_-=(q-1)\eps,\qquad k_+=b_*-\eps\le b_*.
+    \]
+    Thus the change in either observable under one edge edit is at most $C_0L_\eps$, with $C_0$ depending only on $q$.
+    For $\log R_{G,\eps}$ this follows from the cost $2\log(k_+/k_-)$; for $\ell$ it follows by subtracting the two log partition functions.
+    An observation edit has cost bounded in terms of $q$ alone, since its weights lie in $[1/2,(q+1)/2]$.
+    Conditional on the full latent assignment or pair assignment, the edge probabilities are at most $C_1/n$ and their sum is at most $C_1n$, uniformly in $\eps$.
+    Observation counts have total mean at most $n$.
+    Therefore \Cref{lem:sparse-product-concentration} gives, conditional on the latent assignment $u$,
+    \begin{equation}\label{eq:coloring-conditional-concentration}
+        \Pr{|X-\E{X\mid u}|>v\mid u}
+        \le2\exp\ab(-\frac{v^2}{C_2(nL_\eps^2+L_\eps v)}).
+    \end{equation}
+
+    We next control the latent profile $p$.
+    In the single-replica case its density relative to uniform spins is proportional to
+    \[
+        \exp\ab(\frac{dqs_\eps n}{2}\norm{p-\vecu}_2^2+O(1)),
+    \]
+    with a uniform $O(1)$ term and normalizer bounded below.
+    Since $s_\eps<0$, this density is uniformly bounded above.
+    Multinomial concentration gives a bound $C\exp(-c a^2n)$ for a profile deviation exceeding $a$, and $\E{\norm{p-\vecu}_1}\le Cn^{-1/2}$.
+    In the pair case, the uniform bound from \Cref{lem:coloring-endpoint-moments} gives
+    \[
+        \Pr{p=p'}\le Cn^{-(q^2-1)/2}
+                         \exp(-cn\normF{p'-\rho_0}^2),\qquad p'\in B.
+    \]
+    Summing it over lattice cells, as in Step~3 of \Cref{lem:Erdos-Renyi-local-moments}, gives $\E{\norm{p-\rho_0}_1}\le Cn^{-1/2}$.
+    For each fixed $a>0$, counting at most $(n+1)^{q^2}$ profiles also gives
+    $\Pr{\norm{p-\rho_0}_1>a}\le\exp(-c a^2n)$ for all sufficiently large $n$.
+    The constants in these bounds do not depend on $\eps$.
+
+    The conditional mean $m_n(p)=\E{X\mid u}$ depends only on the profile, by vertex-permutation symmetry.
+    If two latent assignments differ at $h$ vertices, coupling their conditional edges by common uniform random variables produces at most $C_3h$ differing edges in expectation.
+    In the observation case, using the same observation positions adds at most $C_3h$ differing marks in expectation.
+    Hence
+    \[
+        |m_n(p)-m_n(p')|\le C_4L_\eps n\norm{p-p'}_1.
+    \]
+    Let $p_n^0$ be a feasible rounded uniform profile and put $c_n=m_n(p_n^0)$.
+    The profile mean bounds imply $|\E{X}-c_n|\le C_5L_\eps\sqrt n$.
+    For fixed $\eps,\beta$ this is at most $\beta n/4$ for large $n$.
+    On a profile ball of radius $\beta/(8C_4L_\eps)$ the same coupling bound gives $|m_n(p)-c_n|\le\beta n/4$ for large $n$.
+    Its complement has probability at most $C\exp(-c\beta^2n/L_\eps^2)$.
+    Applying \eqref{eq:coloring-conditional-concentration} at $v=\beta n/2$ and using $\beta\le1\le L_\eps$ proves \eqref{eq:coloring-uniform-concentration}.
+
+    For the overlap bound we spell out the choice of the observation rate.
+    In the two-replica observation experiment used in \Cref{lem:strong-overlap-tail}, the same locations are used for both replicas, with independent label noises.
+    The channel is $C=\frac12\bfI+\frac1{2q}\one\one^\top$.
+    It maps the overlap to $C^\top\rho C$ and satisfies
+    $\normF{C^\top(\rho-\rho_0)C}\ge\normF{\rho-\rho_0}/4$.
+    At observation rate $u$, the counts $N_v$ are independent $\Poisson(u)$ variables, so the probability that a vertex is observed exactly once is $p_u=u\e^{-u}$.
+    Testing the empirical noisy pair counts at these vertices, with threshold $np_u\eta/(8q)$, gives an observable event $\mathcal H$ and $c_0=c_0(q,\eta)>0$ such that
+    \[
+        \bbT(\{\normF{\rho-\rho_0}>\eta\}\cap\mathcal H^c)
+             \le\e^{-c_0p_un},\qquad
+        \bbU(\mathcal H)\le\e^{-c_0p_un}.
+    \]
+    Here $\bbT$ is the planted two-replica experiment, and $\bbU$ keeps its graph and location laws but uses independent uniform labels.
+    To justify the count bound, write
+    \[
+        S_{ab}=\sum_v J_v\ab(\id{B_v=a,B'_v=b}-q^{-2}),\qquad
+        J_v=\id{N_v=1}.
+    \]
+    The test is $\mathcal H=\{\max_{a,b}|S_{ab}|\ge np_u\eta/(8q)\}$.
+    Conditional on $G,\sigma,\tau$, these vertex contributions are independent, each lies in an interval of length $1$, and each has variance at most $\E{J_v}=p_u$.
+    Their conditional mean sums to $np_u[(C^\top\rho C)_{ab}-q^{-2}]$.
+    Under $\bbU$, the same variance bound holds conditional on $G$, and the mean is zero.
+    Exposing the vertices gives a martingale with increments bounded by $1$ and variance sum at most $np_u$.
+    Applying \Cref{lem:Freedman-inequality} and taking a union bound over the $q^2$ coordinates proves the displayed test bounds.
+    Their constants depend on $q,\eta$ only.
+
+    Choose a fixed $0<u\le1$ with $K_*u^2\le c_0p_u/32$.
+    This choice is independent of $\eps$ by \eqref{eq:coloring-uniform-noise-mean}.
+    For each fixed $\eps$ and large $n$, both log likelihoods have mean at most $c_0p_un/16$.
+    Let $\mathcal D=\{\ell,\ell'\le c_0p_un/4\}$.
+    Applying \eqref{eq:coloring-uniform-concentration} at deviation $\beta_0n$, where $\beta_0=\min\{c_0p_u/8,1\}$, gives
+    \[
+        \bbT(\mathcal D^c)\le C\exp(-c_6n/L_\eps^2).
+    \]
+    After integrating out the two hidden replicas, the observable density is exactly
+    $\d\bbT_{\rm obs}/\d\bbU=\exp(\ell+\ell')$.
+    It is at most $\exp(c_0p_un/2)$ on $\mathcal D$.
+    Therefore
+    \[
+    \begin{aligned}
+        \bbT(\normF{\rho-\rho_0}>\eta)
+        &\le\bbT(\{\normF{\rho-\rho_0}>\eta\}\cap\mathcal H^c)
+             +\bbT(\mathcal D^c)+\bbT(\mathcal H\cap\mathcal D)\\
+        &\le\e^{-c_0p_un}+C\e^{-c_6n/L_\eps^2}
+                         +\e^{-c_0p_un/2}.
+    \end{aligned}
+    \]
+    Reducing a constant and taking $n$ large proves \eqref{eq:coloring-uniform-overlap-tail}.
+\end{proof}
+
+\subsection{A fixed truncation whose errors survive the endpoint limit}
+
+\begin{lemma}[Quantitative truncation at a positive-temperature anchor]
+\label{lem:coloring-quantitative-truncation}
+    There are constants $a_0,c_*,C_{\rm e}>0$, independent of $\eps$, such that, with
+    \[
+        \alpha_\eps=\frac{a_0}{L_\eps^2},\qquad
+        \gamma_\eps=\frac{c_*}{L_\eps^6},\qquad
+        \calE_{n,\eps}=\set{R_{G,\eps}\le\e^{-\alpha_\eps n/2},\
+                            |E(G)|\le C_{\rm e}n},
+    \]
+    for every fixed $0<\eps\le\eps_0$ and all sufficiently large $n$,
+    \begin{equation}\label{eq:coloring-three-real-errors}
+        \E{P_\eps\id{\calE_{n,\eps}^c}}
+        +\E{H_\eps\id{\calE_{n,\eps}^c}}
+        +\E{(P_\eps^2-H_\eps)\id{\calE_{n,\eps}}}
+        \le\e^{-\gamma_\eps n}.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    On the overlap ball of radius $r_B/2$, the soft distance $\psi_B$ is at least $r_B/2$.
+    Applying \eqref{eq:coloring-uniform-overlap-tail} gives a constant $c_{\rm ov}>0$ independent of $\eps$ with
+    \[
+        \E[\bbQ_{n,\eps}]{R_{G,\eps}}
+        \le\e^{-r_Bn/2}+\e^{-c_{\rm ov}n/L_\eps^2}.
+    \]
+    Choose $0<a_0\le\frac14\min\{r_B/2,c_{\rm ov},1\}$ and define
+    $\mathcal T_{n,\eps}=\{R_{G,\eps}\le\e^{-\alpha_\eps n}\}$.
+    Markov's inequality gives
+    \[
+        \bbQ_{n,\eps}(\mathcal T_{n,\eps}^c)
+        \le2\e^{-3\alpha_\eps n}\le\e^{-2\alpha_\eps n}
+    \]
+    for large $n$.
+    Thus the lost single mass on $\{R_{G,\eps}>\e^{-\alpha_\eps n/2}\}$ is at most
+    $a_n(s_\eps)\e^{-2\alpha_\eps n}$.
+
+    On $\mathcal T_{n,\eps}$, $H_\eps\ge(1-\e^{-\alpha_\eps n})P_\eps^2$.
+    Cauchy--Schwarz consequently gives
+    \[
+        \bbQ_{n,B,\eps}(\mathcal T_{n,\eps})
+        \ge\frac{(1-\e^{-\alpha_\eps n})a_n(s_\eps)^2
+                          (1-\e^{-2\alpha_\eps n})^2}{b_{n,\eps}}.
+    \]
+    The uniform normalizer bounds make this at least a constant $c_1>0$, for large $n$.
+    Apply \eqref{eq:coloring-uniform-concentration} to $F=\log R_{G,\eps}$ at deviation $\alpha_\eps n/4$.
+    Its upper bound is
+    \[
+        C\exp\ab(-\frac{c a_0^2 n}{16L_\eps^6}).
+    \]
+    If $\E[\bbQ_{n,B,\eps}]{F}>-3\alpha_\eps n/4$, this same bound would apply to $\mathcal T_{n,\eps}$, contradicting the positive lower bound for large $n$.
+    Hence the mean is at most $-3\alpha_\eps n/4$, and a second application gives
+    \[
+        \bbQ_{n,B,\eps}(R_{G,\eps}>\e^{-\alpha_\eps n/2})
+        \le C\exp(-c_2n/L_\eps^6)
+    \]
+    with $c_2>0$ independent of $\eps$.
+    Multiplying by $b_{n,\eps}$ bounds the lost central-pair mass.
+    On the retained soft event,
+    \[
+        P_\eps^2-H_\eps
+        \le\frac{\e^{-\alpha_\eps n/2}}{1-\e^{-\alpha_\eps n/2}}H_\eps,
+    \]
+    so its expectation is at most $2b_{n,\eps}\e^{-\alpha_\eps n/2}$ for large $n$.
+
+    It remains to impose a uniform edge cap.
+    Set $K_{\rm e}=db_*^2$ and $C_{\rm e}=K_{\rm e}(\e^2-1)+2$.
+    Under either planted law, conditional on the latent assignment the sum of the independent edge probabilities is at most $K_{\rm e}n$ for $n\ge2d$.
+    Consequently, for $0\le v\le1$ and $M=|E(G)|$,
+    \begin{equation}\label{eq:coloring-weighted-edge-tail}
+        \E[\nu_n]{\e^{vM}\id{M>C_{\rm e}n}}
+        \le\exp\ab([K_{\rm e}(\e^{v+1}-1)-C_{\rm e}]n)
+        \le\e^{-2n},
+    \end{equation}
+    where $\nu_n$ is either $\bbQ_{n,\eps}$ or $\bbQ_{n,B,\eps}$.
+    This follows by multiplying the conditional Bernoulli generating functions and using $\id{M>C_{\rm e}n}\le\e^{M-C_{\rm e}n}$.
+    At $v=0$ the added losses are at most $a_n(s_\eps)\e^{-2n}$ and $b_{n,\eps}\e^{-2n}$, respectively; the surviving noncentral mass can only decrease.
+    All normalizers are uniformly bounded.
+    Choosing, for example, $0<c_*<\frac14\min\{a_0/2,c_2,1\}$ absorbs the fixed prefactors for large $n$ and proves \eqref{eq:coloring-three-real-errors}.
+\end{proof}
+
+We now choose a single $\eps>0$ and keep it fixed for the rest of the proof.
+First choose
+\[
+    |t_*|<r<\min\{1,d^{-1/2},(q-1)^{-1/3}\}.
+\]
+This is possible because $q\ge3$ and $dt_*^2<1$.
+Then take $0<\eps\le\eps_0$ sufficiently small that
+\begin{equation}\label{eq:coloring-endpoint-radius-budget}
+    |t_*|+\eps<r,\qquad
+    4\eps\le1,\qquad
+    4\eps C_{\rm e}\le\frac{\gamma_\eps}{2}
+                       =\frac{c_*}{2L_\eps^6}.
+\end{equation}
+The last choice is possible since $\eps(1+\log(1/\eps))^6\to0$.
+Define
+\[
+    D_* =\set{z:|z-t_*|\le\eps},\quad
+    \Omega_* =\set{z:|z-t_*|<\eps},\quad
+    \calE_n^*=\calE_{n,\eps},\quad
+    Y_n^*(z)=P_G(z)\id{\calE_n^*}.
+\]
+The parameter $\eps$ and the graph event are chosen before taking $n\to\infty$.
+
+\begin{proposition}[Absolute truncation errors across zero temperature]
+\label{prop:coloring-complex-truncation}
+    For some fixed $c,C>0$ and all sufficiently large $n$,
+    \begin{align}
+        \E{\sup_{z\in D_*}|P_G(z)-Y_n^*(z)|}&\le C\e^{-cn},
+            \label{eq:coloring-first-absolute-error}\\
+        \E{\sup_{z,z'\in D_*}|Y_n^*(z)Y_n^*(z')-H_{G,B}(z,z')|}
+            &\le C\e^{-cn}.\label{eq:coloring-pair-absolute-error}
+    \end{align}
+    The first, pair, and mixed cycle moments of $Y_n^*$ therefore have the limits in \Cref{lem:coloring-endpoint-moments}, uniformly on $D_*$.
+    In particular, $\sup_{n\ge n_0}\sup_{z\in D_*}\E{|Y_n^*(z)|^2}<\infty$.
+\end{proposition}
+\begin{proof}
+    For $z\in D_*$, diagonal and off-diagonal edge factors satisfy different bounds:
+    \[
+    \begin{aligned}
+        |K_z(a,a)|&=(q-1)|z-t_*|\le(q-1)\eps=K_{s_\eps}(a,a),\\
+        \frac{|K_z(a,b)|}{K_{s_\eps}(a,b)}
+            &=\frac{|1-z|}{b_*-\eps}
+              \le1+\frac{2\eps}{b_*-\eps}\le\e^{2\eps}
+                 \quad(a\ne b).
+    \end{aligned}
+    \]
+    In the last inequality $b_*-\eps>1$.
+    Hence, writing $\lambda=2\eps$, comparison of each configuration weight gives
+    \begin{equation}\label{eq:coloring-edge-domination}
+    \begin{aligned}
+        \sup_{D_*}|P_G|&\le\e^{\lambda M}P_\eps,\\
+        \sup_{D_*^2}|H_{G,B}|&\le\e^{2\lambda M}H_\eps,\\
+        \sup_{D_*^2}|P_G(z)P_G(z')-H_{G,B}(z,z')|
+            &\le\e^{2\lambda M}(P_\eps^2-H_\eps).
+    \end{aligned}
+    \end{equation}
+    The third line compares precisely the spin pairs outside the fixed ball $B$.
+    This is a bound by a positive-temperature weight, even when $z=t_*$ or $\Re z<t_*$.
+
+    Split the lost first mass at $M=C_{\rm e}n$.
+    Equations \eqref{eq:coloring-three-real-errors} and \eqref{eq:coloring-weighted-edge-tail} give
+    \[
+        \E{\sup_{D_*}|P_G-Y_n^*|}
+        \le\e^{\lambda C_{\rm e}n-\gamma_\eps n}
+             +a_n(s_\eps)\e^{-2n}
+        \le\e^{-\gamma_\eps n/2}+a_n(s_\eps)\e^{-2n}.
+    \]
+    For the pair error use the exact identity
+    \[
+        Y_n^*(z)Y_n^*(z')-H_{G,B}(z,z')
+        =\id{\calE_n^*}(P_G(z)P_G(z')-H_{G,B}(z,z'))
+          -\id{(\calE_n^*)^c}H_{G,B}(z,z').
+    \]
+    The first term is always under the edge cap, while the second can be split at that cap.
+    Thus its expected supremum is at most
+    \[
+    \begin{aligned}
+        &\e^{2\lambda C_{\rm e}n}
+          \ab(\E{(P_\eps^2-H_\eps)\id{\calE_n^*}}
+                    +\E{H_\eps\id{(\calE_n^*)^c}})
+          +b_{n,\eps}\e^{-2n}\\
+        &\hspace{25mm}\le\e^{-\gamma_\eps n/2}+b_{n,\eps}\e^{-2n}.
+    \end{aligned}
+    \]
+    Here $2\lambda\le1$ permits the weighted tail bound, and
+    $2\lambda C_{\rm e}\le\gamma_\eps/2$ pays for the capped comparison.
+    Bounded normalizers prove the two asserted absolute errors.
+    The first and pair moments follow from \Cref{lem:coloring-endpoint-moments}.
+    Any fixed product of factorial cycle counts is bounded by $n^k$ for a fixed $k$, so multiplying \eqref{eq:coloring-first-absolute-error} by $n^k$ proves the mixed-moment transfer as well.
+    Finally, $Y_n^*$ has real coefficients and $D_*$ is conjugation invariant.
+    Set $z'=\overline z$ in its pair moment to obtain the uniform second absolute-moment bound.
+\end{proof}
+
+\subsection{Small-subgraph conditioning and the endpoint analytic limit}
+
+We finish the proof without assuming in advance that the graph is colorable or that $\calE_n^*$ is typical.
+On an auxiliary space, take independent $C_\iota\sim\Poisson(\mu_\iota)$ and define
+\begin{equation}\label{eq:coloring-cycle-limit}
+\begin{aligned}
+    W_*(z)=a(z)\exp\Bigg\{&\sum_{\iota\ge3}(C_\iota-\mu_\iota)\delta_\iota(z)\\
+            &+\sum_{\iota\ge3}C_\iota
+               [\log(1+\delta_\iota(z))-\delta_\iota(z)]\Bigg\}.
+\end{aligned}
+\end{equation}
+The constants in \eqref{eq:coloring-endpoint-radius-budget} give $\vartheta=dr^2<1$ and $\kappa=(q-1)r^3<1$.
+As in the direct estimates \eqref{eq:cycle-series-absolute-bounds}, the expected sums of absolute supremum norms on $D_*$ are bounded by
+\[
+    (q-1)\sum_{\iota\ge3}\frac{(\sqrt d\,r)^\iota}{\sqrt{2\iota}},\qquad
+    \frac{(q-1)^2}{4(1-\kappa)}\sum_{\iota\ge3}\frac{\vartheta^\iota}{\iota},
+\]
+respectively.
+Both are finite.
+Tonelli's theorem therefore proves absolute uniform convergence almost surely.
+Thus $W_*$ is a nowhere-zero holomorphic function on $\Omega_*$, and is strictly positive at real points of $D_*$.
+Its finite products $W_{*,L}$, defined by \eqref{eq:finite-compensated-cycle-product}, satisfy for each real $x\in D_*$
+\begin{equation}\label{eq:coloring-cycle-L2-tail}
+    \E{|W_*(x)-W_{*,L}(x)|^2}
+      =a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big)\longrightarrow0,
+\end{equation}
+where $S_L(x)=\sum_{\iota=3}^L\mu_\iota\delta_\iota(x)^2$.
+Indeed, the independent Poisson generating functions give the martingale mean $a(x)$ and second moment $a(x)^2\e^{S_L(x)}$, exactly as in \eqref{eq:cycle-product-L2}.
+
+\begin{lemma}[The fixed event is typical and the polynomial limit holds]
+\label{lem:coloring-functional-limit}
+    We have $\bbP_n(\calE_n^*)\to1$ and
+    \[
+        Y_n^*\dlimit W_*,\qquad P_G\dlimit W_*
+        \quad\text{in }\operatorname{Hol}(\Omega_*).
+    \]
+\end{lemma}
+\begin{proof}
+    Use only the real interval $J=(t_*,t_*+\eps)$ for small-subgraph conditioning.
+    At each $x\in J$, all edge weights are strictly positive, so $Y_n^*(x)\ge0$.
+    By \Cref{prop:coloring-complex-truncation}, its mean tends to $a(x)>0$, its second moment tends to $a(x)^2\e^{S_\infty(x)}$, and its mixed factorial cycle moments have exactly the limits used in \Cref{lem:SSC-cycle-laws,lem:SSC-real-joint-limit}.
+    For clarity, those proofs require only these moments and nonnegativity, rather than a particular definition of the truncation event.
+    Under density $Y_n^*(x)/\E{Y_n^*(x)}$, the finite cycle vector tends to independent Poisson variables of means $\mu_\iota(1+\delta_\iota(x))$.
+    For $M_{n,L}^*(x)=\E{Y_n^*(x)\mid X_3,\ldots,X_L}$, the finite-count-cell formula and the $L^2$ projection identity proved there give
+    \[
+        \limsup_n\E{|Y_n^*(x)-M_{n,L}^*(x)|^2}
+        \le a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big).
+    \]
+    On any fixed list of real points the conditional means use the same count vector and converge jointly to $W_{*,L}$ evaluated at those points.
+    Letting first $n\to\infty$ and then $L\to\infty$, using \eqref{eq:coloring-cycle-L2-tail}, proves
+    \begin{equation}\label{eq:coloring-real-joint-limit}
+        (Y_n^*(x_1),\ldots,Y_n^*(x_k))
+        \dlimit(W_*(x_1),\ldots,W_*(x_k)),\qquad x_j\in J.
+    \end{equation}
+
+    At the fixed point $x_0=t_*+\eps/2$, $P_G(x_0)>0$ on every graph.
+    Hence $\{Y_n^*(x_0)=0\}=(\calE_n^*)^c$.
+    The limit $W_*(x_0)$ is strictly positive, so the closed-set inequality for convergence in distribution gives
+    \[
+        \limsup_n\bbP_n((\calE_n^*)^c)
+        \le\Pr{W_*(x_0)=0}=0.
+    \]
+    This step uses a positive-temperature evaluation; it does not assume $P_G(t_*)>0$.
+
+    The second absolute-moment bound in \Cref{prop:coloring-complex-truncation} gives tightness in $\operatorname{Hol}(\Omega_*)$ by the area-average and compactness proof of \Cref{lem:holomorphic-cycle-convergence}.
+    In detail, for $K\Subset\Omega_*$ and $a>0$ with $K^a\subset\Omega_*$,
+    \[
+        \E{\sup_K|Y_n^*|^2}
+        \le\frac1{\pi a^2}\int_{K^a}\E{|Y_n^*(z)|^2}\,\d A(z)\le C_K.
+    \]
+    Markov's inequality on a countable compact exhaustion, followed by the Cauchy derivative bounds and diagonal compactness established there, proves tightness.
+
+    Let $V$ be any subsequential holomorphic limit.
+    Its finite real-evaluation laws on $J$ equal those of $W_*$ by \eqref{eq:coloring-real-joint-limit}.
+    We explain why evaluations on this one-sided interval determine the full law, including at $t_*$.
+    Set $x_m=t_*+\eps/(m+2)$.
+    For any $f\in\operatorname{Hol}(\Omega_*)$, its Taylor coefficients at $t_*$ are recovered measurably by
+    \[
+    \begin{aligned}
+        c_0(f)&=\lim_{m\to\infty}f(x_m),\\
+        c_j(f)&=\lim_{m\to\infty}
+             \frac{f(x_m)-\sum_{k=0}^{j-1}c_k(f)(x_m-t_*)^k}
+                  {(x_m-t_*)^j},\qquad j\ge1.
+    \end{aligned}
+    \]
+    Equality of all finite evaluation laws implies equality of the countable sequence laws, hence of every finite coefficient-vector law.
+    Taylor polynomials converge locally uniformly on the centered disk $\Omega_*$.
+    Bounded convergence for every bounded continuous functional of these polynomials therefore gives $\Law(V)=\Law(W_*)$.
+    Tightness and uniqueness of every subsequential limit prove $Y_n^*\dlimit W_*$.
+    Finally, $Y_n^*=P_G$ on $\calE_n^*$, whose probability tends to one, so the same limit holds for $P_G$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:proper-coloring-zero-free}]
+    Take $h_*=\eps/2$ and $K=\{z:|z-t_*|\le h_*\}$.
+    For continuous functions on $K$,
+    \[
+        \abs{\min_K|f|-\min_K|g|}\le\sup_K|f-g|.
+    \]
+    Thus \Cref{lem:coloring-functional-limit} gives
+    $\min_K|Y_n^*|\dlimit\min_K|W_*|$.
+    The limiting minimum is strictly positive almost surely by compactness of $K$ and nonvanishing of $W_*$.
+    The closed-set inequality at $0$ yields
+    \[
+        \bbP_n(\min_K|Y_n^*|=0)\longrightarrow0.
+    \]
+    Since $Y_n^*$ is identically zero off $\calE_n^*$, the complementary event is precisely
+    $\calE_n^*\cap\{P_G\ne0\text{ on }K\}$.
+    This proves the first assertion.
+    In particular $P_G(t_*)>0$ there by its nonnegative configuration sum, and \eqref{eq:coloring-endpoint-normalization} gives a proper coloring.
+
+    To express the result in the original activity, use the algebraic identities
+    \[
+        t(\zeta)=\frac{\zeta-1}{q-1+\zeta},\qquad
+        t(\zeta)-t_*=
+             \frac{q\zeta}{(q-1)(q-1+\zeta)},\qquad
+        Z_G(q,\zeta)=q^n\ab(\frac{q-1+\zeta}{q})^{M}P_G(t(\zeta)).
+    \]
+    They hold for complex $\zeta\ne-(q-1)$ by direct multiplication of edge factors.
+    Choose
+    \[
+        r_* =\min\set{\frac{q-1}{2},\frac{h_*(q-1)^2}{2q}}>0.
+    \]
+    For $|\zeta|\le r_*$, the prefactor is nonzero and
+    $|t(\zeta)-t_*|\le2q|\zeta|/(q-1)^2\le h_*$.
+    Nonvanishing of $P_G$ on $K$ proves the final assertion.
+\end{proof}
+
+\begin{remark}[Order of choices and scope]
+    The ball $B$, the uniform concentration constants, and the edge cap are fixed first.
+    A single positive-temperature anchor is then chosen using \eqref{eq:coloring-endpoint-radius-budget}, and only afterwards is $n$ sent to infinity.
+    No Gibbs law is evaluated at zero temperature before colorability is obtained.
+    The conclusion assumes $d<d_\cond(q,0)$; it does not include the condensation boundary or assert an exponential bound on the unweighted failure probability.
+    The restriction $q\ge3$ is essential to this proof: at $q=2$, the odd-cycle factor $1+(q-1)t_*^\iota$ vanishes, so the strictly positive cycle limit used above is unavailable.
+\end{remark}

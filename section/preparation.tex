@@ -1,0 +1,104 @@
+\section{Preparations and Setup} \label{sec:preparation}
+
+Before the very beginning of our analysis, we make some preparations in this section for clearness and simplicity of this work.
+
+\subsection{Notations and preliminaries}
+Let $\mathbb C$ be all complex numbers, $\mathbb R$ be all real numbers, $\mathbb R_{> 0}$ be all positive real numbers and $\mathbb N$ be all natural numbers.
+For a natural number $n \in \mathbb N$, denote by $[n]$ the set $\set{1, \ldots, n}$.
+We use $\e$ to denote the natural logarithm base and $\log_a$ the denote the logarithm function with base $a > 0$.
+When $a = \e$, we simply use $\log$ to denote the natural logarithm function.
+
+\subsubsection*{Linear algebra}
+We put some notations for linear algebra here.
+Given a vector $\vecx \in \mathbb R^d$, we use $\vecx_i$ or $\vecx(i)$ to denote the value at the $i$-th coordinate of $\vecx$.
+Similarly, for a matrix $A \in \mathbb R^{d \times d}$, we use $A_{a, b}$ or $A(a, b)$ to extract the value at the coordinate $(a, b)$ in $A$.
+Let $\vecx^\top$ and $A^\top$ be the transpose of $\vecx$ and $A$ respectively.
+We use $\one_d$ to denote the all-one vector of dimension $d$ and $\bfI_d$ to denote the $d$-dimensional identity matrix.
+Then the context is clear, we drop the script.
+
+We also introduce \emph{norms}.
+For a vector $\vecx \in \mathbb R^d$, define the $p$-norm of $\vecx$ by
+\[
+    \norm{\vecx}_p \defeq \ab(\sum_{i = 1}^d \vecx_i^p)^{1/p}.
+\]
+For a matrix $A \in \mathbb R^{d \times d}$, the \emph{Frobenius norm} of $A$ is defined as
+\[
+    \normF{A} \defeq \sqrt{\sum_{a = 1}^n \sum_{b = 1}^n A_{a, b}^2}.
+\]
+
+\subsubsection*{Probability theory}
+We use standard notations in probability theory.
+The Dirac notation $\delta_{\vecx}$ is used to denote the point-mass probability measure at $\vecx$.
+For a random variable $X$, we use $\Law(X)$ to denote its law.
+Given a probability measure $\mu$ over the state space $\Omega$, for an event $\calE$, we view it as a subset of $\Omega$ and use $\overline \calE = \Omega \setminus \calE$ to denote its complement.
+The indicator function of $\calE$ is denoted by $\id{\calE}$.
+
+For two probability measures $\mu$ and $\nu$ over the same space $\Omega$, we say $\mu$ is \emph{absolutely continuous} with respect to $\nu$ if almost surely, the Radon-Nikodym derivative $\frac{\d\mu}{\d\nu}$ is well defined.
+For convenience, we also view $\frac{\d\mu}{\d\nu}$ as the density function.
+
+To explore the concentration of random variables, the Freedman's inequality for martingales \cite{Freedman75} is employed.
+Here we introduce the following form by Tropp \cite{Tropp11}.
+\begin{lemma}[Freedman's inequality] \label{lem:Freedman-inequality}
+    Let $\set{(Z_i, \calF_i)}$ be a martingale with bounded increments, that is to say,
+    \[
+        \abs{Z_i - Z_{i - 1}} \le B \qquad \text{almost surely}.
+    \]
+    Set
+    \[
+        V_n \defeq \sum_{i = 1}^n \E{(Z_i - Z_{i - 1})^2 \mid \calF_{i - 1}}.
+    \]
+    Then for every $t, v > 0$, it holds that
+    \[
+        \Pr{\abs{Z_n - Z_0} \ge t, V_n \le v} \le 2\exp\ab(-\frac{t^2}{2(v + Bt/3)}).
+    \]
+\end{lemma}
+
+\subsubsection*{Information theory}
+For two probability measure on $\Omega$, the \emph{Kullback--Leibler divergence} between $\mu$ and $\nu$ is defined as
+\[
+    \KL{\mu}{\nu} \defeq \int_\Omega \log \frac{\d\mu(x)}{\d\nu(x)} \d\mu(x).
+\]
+Another important quantity is the \emph{mutual information}.
+Let $(X, Y)$ be a pair of random variables over the space $\Omega_X \times \Omega_Y$.
+The mutual information is defined as
+\[
+    \sfI(X; Y) = \KL{\Law(X, Y)}{\Law(X) \otimes \Law(Y)}.
+\]
+
+\subsection{Set parameters and reformulation}
+For analysis, we set related parameters:
+\[
+    t \defeq -\frac{1 - w}{q - (1 - w)}, \qquad \xi \defeq \frac{q - (1 - w)}{q}, \qquad K_z(a, b) \defeq 1 + z(q \id{a = b} - 1).
+\]
+To analyze the behavior of $\calZ_G(q, w)$, we introduce the following polynomial:
+\[
+    P_G(z) \defeq q^{-\abs V} \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} K_z(\sigma(u), \sigma(v)).
+\]
+Therefore, the corresponding Gibbs distribution is defined as
+\[
+    \forall \sigma \in [q]^V, \quad \mu(\sigma) = \mu_{G, t}(\sigma) \defeq \frac{q^{-\abs V} \prod_{\set{u, v} \in E} K_z(\sigma(u), \sigma(v))}{P_G(z)}.
+\]
+\begin{proposition} \label{prop:partition-function-reformulation}
+    For the polynomial $P_G(z)$, it holds that $\deg(P_G) \le \abs E$, $P_G(0) = 1$ and
+    \[
+        Z_G(q, w) = q^{\abs V} \xi^{\abs E} P_G(t).
+    \]
+\end{proposition}
+\begin{proof}
+    It is trivial to see by definition, $P_G$ is a polynomial of $z$ with degree at most $\abs E$ and $P_G(0) = 1$.
+    To show the identity, direct calculation gives that
+    \[
+    \begin{aligned}
+        q^{\abs V} \xi^{\abs E} P_G(t) &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \xi K_z(\sigma(u), \sigma(v)) \\
+        &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \frac{q - (1 - w)}{q} \ab(1 - \frac{1 - w}{q - (1 - w)} \ab(q \id{\sigma(u) = \sigma(v)} - 1)) \\
+        &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \ab(1 - (1 - w) \id{\sigma(u) = \sigma(v)}) \\
+        &= \sum_{\sigma \in [q]^V} w^{H_G(\sigma)}
+    \end{aligned}
+    \]
+    by the identity $1 - (1 - w) \id{\calE} = w^{\id{\calE}}$.
+\end{proof}
+
+\subsubsection*{Notification}
+We put here the assumption that throughout \Cref{sec:statistical-physics-benchmark} to \Cref{sec:zero-freeness}, we only consider $w \in (0, 1)$.
+The case $w = 1$ is trivial: the algorithm only needs to output the exact quantity $Z_G(q, 1) = q^{\abs V}$.
+For the proper-coloring model (the case $w = 0$), we handle it in \Cref{sec:proper-coloring}.

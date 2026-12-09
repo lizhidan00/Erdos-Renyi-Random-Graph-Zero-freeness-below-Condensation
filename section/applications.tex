@@ -1,0 +1,479 @@
+% !TEX root = ../random-graph-condensation.tex
+\section{Applications: Ising Antiferromagnets and the Viana--Bray Model}
+\label{sec:applications}
+
+The coefficient and interpolation methods of \Cref{sec:polynomial-interpolation} also apply to two-state systems with signed interactions.
+Here the required zero-freeness follows directly from second moments of the full partition function.
+We prove this for the zero-field Ising antiferromagnet and for the simple-graph version of the Viana--Bray diluted spin glass \cite{VianaBray1985,GuerraToninelli2004}.
+All graph laws below are $\calG(n,d/n)$; in the spin glass, the present edges carry independent uniform signs.
+In particular, the ensemble has no loops or parallel edges, and its cycle expansion starts at length three.
+
+\subsection{Models and application theorem}
+
+For a finite simple graph $G=(V,E)$ and a fixed sign assignment $J\in\{-1,1\}^E$, define
+\begin{equation}\label{eq:applications-signed-polynomial}
+    \mathcal I_{G,J}(z)=2^{-|V|}\sum_{\sigma\in\{-1,1\}^V}
+                          \prod_{uv\in E}(1+zJ_{uv}\sigma_u\sigma_v).
+\end{equation}
+Write $n=|V|$ and $m=|E|$.
+When $J\equiv1$, this is exactly $P_G(z)$ at $q=2$, and the normalization in \Cref{prop:partition-function-reformulation} reads
+\begin{equation}\label{eq:applications-Ising-normalization}
+    Z_G(2,w)=2^n\left(\frac{1+w}{2}\right)^m
+             \mathcal I_{G,1}\left(\frac{w-1}{w+1}\right),\qquad w\ne-1.
+\end{equation}
+The usual antiferromagnetic Hamiltonian convention satisfies, for real $\beta\ge0$,
+\[
+    \sum_\sigma\exp\left(-\beta\sum_{uv\in E}\sigma_u\sigma_v\right)
+       =\e^{\beta m}Z_G(2,\e^{-2\beta}).
+\]
+For general signs, define the zero-field spin-glass partition function by
+\begin{equation}\label{eq:applications-VB-normalization}
+\begin{aligned}
+    Z_{G,J}^{\mathrm{VB}}(\beta)
+       &=\sum_{\sigma\in\{-1,1\}^V}
+                    \exp\left(\beta\sum_{uv\in E}J_{uv}\sigma_u\sigma_v\right)\\
+       &=2^n(\cosh\beta)^m\mathcal I_{G,J}(\tanh\beta),
+                       \qquad \cosh\beta\ne0.
+\end{aligned}
+\end{equation}
+The second identity follows edge by edge from
+$\e^{\beta a}=\cosh\beta(1+a\tanh\beta)$ for $a\in\{-1,1\}$.
+
+\begin{theorem}[Two-state applications]\label{thm:applications-Ising-VB}
+    Fix $d>0$ and let $G\sim\calG(n,d/n)$.
+    \begin{enumerate}[label=\textup{(\roman*)}]
+        \item Fix $w_*\in(0,1)$ and put $s=(1-w_*)/(1+w_*)$.
+        If $ds^2<1$, there is a fixed $\rho>0$ such that, with probability tending to one,
+        \[
+            Z_G(2,w)\ne0\qquad
+            \text{whenever }\operatorname{dist}(w,[w_*,1])\le\rho.
+        \]
+        There is a deterministic algorithm giving an $\e^{\pm\eps}$ multiplicative approximation to $Z_G(2,w)$ for rational $w\in[w_*,1]$ and rational $\eps\in(0,1)$.
+        Its bit running time on every input graph is at most
+        \[
+            \left(\frac{n+\bit(w)+\bit(\eps)}{\eps}\right)^{C(d,w_*)}.
+        \]
+        One event of probability tending to one guarantees correctness simultaneously for every such $w,\eps$.
+        \item Give the edges of $G$ independent uniform signs $J$.
+        Fix $\beta_*>0$ with $d\tanh^2\beta_*<1$.
+        There are fixed $r>\tanh\beta_*$ and $\rho>0$ such that, with probability tending to one over $(G,J)$,
+        \[
+        \begin{aligned}
+            \mathcal I_{G,J}(z)&\ne0&&(|z|\le r),\\
+            Z_{G,J}^{\mathrm{VB}}(\beta)&\ne0&&
+                 (\operatorname{dist}(\beta,[-\beta_*,\beta_*])\le\rho).
+        \end{aligned}
+        \]
+        There is a deterministic algorithm giving an $\e^{\pm\eps}$ multiplicative approximation to $Z_{G,J}^{\mathrm{VB}}(\beta)$ for rational $\beta\in[-\beta_*,\beta_*]$ and rational $\eps\in(0,1)$.
+        Its bit running time on every signed input graph is at most
+        \[
+            \left(\frac{n+\bit(\beta)+\bit(\eps)}{\eps}\right)^{C(d,\beta_*)}.
+        \]
+        One event of probability tending to one guarantees correctness simultaneously for every such $\beta,\eps$.
+    \end{enumerate}
+    Both algorithms output rational numbers. The displayed running-time bounds concern $n\ge1$; the empty graph is evaluated exactly.
+\end{theorem}
+
+For $d\le1$, each inequality holds at every fixed positive-temperature endpoint in its stated range.
+For $d>1$, the Ising condition is equivalently
+$w_*>(\sqrt d-1)/(\sqrt d+1)$.
+The theorem concerns strict inequalities and finite $\beta_*$; it makes no assertion at the critical boundary or at the two-state zero-temperature endpoint.
+The probabilities in part~\textup{(ii)} concern the random signed instance, whereas the algorithm is deterministic after this instance has been given.
+
+\subsection{Untruncated complex second moments}
+
+\begin{lemma}[A Rademacher quadratic moment]\label{lem:applications-Rademacher}
+    If $S$ is the sum of $n$ independent uniform signs, then for $0\le\lambda<1$,
+    \[
+        \E{\exp(\lambda S^2/(2n))}\le(1-\lambda)^{-1/2}.
+    \]
+\end{lemma}
+\begin{proof}
+    For an independent standard normal $g$, Gaussian integration and independence give
+    \[
+        \E{\e^{\lambda S^2/(2n)}}
+        =\E[g]{\big(\cosh(g\sqrt{\lambda/n})\big)^n}
+        \le\E[g]{\e^{\lambda g^2/2}}=(1-\lambda)^{-1/2}.
+    \]
+    The inequality $\cosh x\le\e^{x^2/2}$ follows by integrating
+    $(\log\cosh x)'=\tanh x\le x$ for $x\ge0$ and using symmetry.
+    Tonelli's theorem justifies exchanging the nonnegative integrands.
+\end{proof}
+
+\begin{lemma}[Two second-moment bounds]\label{lem:applications-second-moments}
+    Put $(x)_+=\max\{x,0\}$ and
+    $\Lambda(z)=d(|z|^2+2(\Re z)_+)$.
+    For every fixed $T<\infty$ there is $C=C(d,T)<\infty$ such that
+    \begin{equation}\label{eq:applications-Ising-second-moment}
+        \E[G]{|\mathcal I_{G,1}(z)|^2}
+                  \le C(1-\Lambda(z))^{-1/2}
+        \quad (|z|\le T,\ \Lambda(z)<1).
+    \end{equation}
+    With independent uniform edge signs,
+    \begin{equation}\label{eq:applications-VB-second-moment}
+        \E[G,J]{|\mathcal I_{G,J}(z)|^2}
+                  \le(1-d|z|^2)^{-1/2}
+        \quad(d|z|^2<1).
+    \end{equation}
+    These bounds hold for every $n\ge d$.
+\end{lemma}
+\begin{proof}
+    Take independent uniform spin configurations $\sigma,\tau$, put
+    $\eta_v=\sigma_v\tau_v$, and write $S_\xi=\sum_v\xi_v$ for
+    $\xi\in\{\sigma,\tau,\eta\}$.
+    Each $S_\xi$ marginally is a sum of independent uniform signs; we do not assume that the three sums are jointly independent.
+    Averaging over the graph gives
+    \[
+        \E[G]{|\mathcal I_{G,1}(z)|^2}
+        =\E[\sigma,\tau]{\prod_{u<v}
+              \left(1+\frac dn
+                  (z\sigma_u\sigma_v+\bar z\tau_u\tau_v+|z|^2\eta_u\eta_v)\right)}.
+    \]
+    For $|z|\le T$, the expression in parentheses after $d/n$ has magnitude at most $2T+T^2$.
+    The inequality $|1+u|\le\exp(\Re u+|u|^2/2)$ bounds the sum of quadratic errors by $d^2(2T+T^2)^2/4$.
+    Using $\sum_{u<v}\xi_u\xi_v=(S_\xi^2-n)/2$ and absorbing the bounded diagonal terms yields
+    \[
+        \E[G]{|\mathcal I_{G,1}(z)|^2}
+        \le C\E[\sigma,\tau]{\exp\left\{\frac1{2n}
+                   \big(aS_\sigma^2+aS_\tau^2+bS_\eta^2\big)\right\}},
+        \quad a=d(\Re z)_+,\quad b=d|z|^2.
+    \]
+    If $\Lambda=2a+b>0$, generalized H\"older with weights
+    $a/\Lambda,a/\Lambda,b/\Lambda$ bounds the last expectation by
+    \[
+        \prod_{\xi\in\{\sigma,\tau,\eta\}}
+          \left(\E{\e^{\Lambda S_\xi^2/(2n)}}\right)^{\theta_\xi}
+        \le(1-\Lambda)^{-1/2},
+        \qquad (\theta_\sigma,\theta_\tau,\theta_\eta)=(a,a,b)/\Lambda.
+    \]
+    Terms of weight zero are omitted. At $\Lambda=0$, $z=0$ and the bound is immediate.
+    This proves \eqref{eq:applications-Ising-second-moment}.
+
+    In the signed model, averaging over each sign removes the single-replica terms, giving
+    \[
+        \E[G,J]{|\mathcal I_{G,J}(z)|^2}
+        =\E[\eta]{\prod_{u<v}\left(1+\frac dn|z|^2\eta_u\eta_v\right)}.
+    \]
+    All factors are positive when $d|z|^2<1$.
+    Apply $1+x\le\e^x$ and then \Cref{lem:applications-Rademacher}:
+    \[
+        \E[G,J]{|\mathcal I_{G,J}(z)|^2}
+        \le\e^{-d|z|^2/2}\E[\eta]{\exp(d|z|^2S_\eta^2/(2n))}
+        \le(1-d|z|^2)^{-1/2}.
+    \]
+\end{proof}
+
+\subsection{Cycle limits and zero-freeness}
+
+We first record the analytic implication in a form that applies to a connected domain, not only to a disk centered at zero.
+
+\begin{lemma}[Analytic identification by Taylor coefficients]\label{lem:applications-analytic-transfer}
+    Let $U\subset\mathbb C$ be a connected open set containing zero, let $F_n$ be random holomorphic functions on $U$, and suppose
+    \[
+        \sup_n\sup_{z\in K}\E{|F_n(z)|^2}<\infty
+             \quad\text{for every compact }K\subset U.
+    \]
+    Suppose $W$ is a random holomorphic function on $U$, almost surely nowhere zero, and every fixed finite list of Taylor coefficients of $F_n$ at zero converges jointly in law to the corresponding list for $W$.
+    Then $F_n\dlimit W$ in $\operatorname{Hol}(U)$, and for every compact $K\subset U$,
+    \[
+        \Pr{F_n(z)\ne0\text{ for every }z\in K}\longrightarrow1.
+    \]
+\end{lemma}
+\begin{proof}
+    The area mean-value inequality bounds the expected squared supremum on a compact set by the integral of the pointwise second moment on a slightly larger compact neighborhood.
+    On a countable exhaustion of $U$, Markov's inequality therefore gives uniform supremum bounds outside a set of arbitrarily small probability.
+    Cauchy's derivative bounds, Arzel\`a--Ascoli and a diagonal extraction make the resulting bounded family compact in the locally uniform topology, as in \Cref{lem:holomorphic-cycle-convergence}.
+    This proves tightness. The space $\operatorname{Hol}(U)$ is Polish: it is a closed subspace of the space of continuous functions with uniform convergence on compact sets, a complete separable metric space on an open subset of $\mathbb C$.
+    Any subsequential limit $V$ has the prescribed finite Taylor coefficient laws, by the continuity of Cauchy's integral formula.
+
+    We explain why these laws determine the distribution on all of $U$.
+    Along a fixed polygonal path in $U$ from zero to a point $z$, choose finitely many overlapping disks with closures in $U$ and with each successive center inside the preceding disk.
+    If $(c_j)$ are the Taylor coefficients at one center and $h$ is the displacement to the next, the new coefficients are the convergent sums
+    \[
+        c'_j=\sum_{r\ge j}\binom rj c_r h^{r-j}.
+    \]
+    Thus evaluation at $z$ is a measurable function of the complete coefficient sequence at zero, by finitely many such operations.
+    Finite-dimensional coefficient laws determine the law of that sequence.
+    A countable dense set of evaluations generates the Borel sigma-field of the locally uniform topology: supremum norms on an exhaustion by compact neighborhoods can be computed on countable dense subsets of those neighborhoods.
+    Hence $V$ and $W$ have the same law. Tightness proves $F_n\dlimit W$.
+    Finally $f\mapsto\min_K|f|$ is continuous, its value at $W$ is positive almost surely, and the closed-set inequality for convergence in distribution applied to $\{0\}$ proves the last assertion.
+\end{proof}
+
+For an edge set $F$, write $J(F)=\prod_{e\in F}J_e$.
+Averaging each spin independently in \eqref{eq:applications-signed-polynomial} gives the exact expansion
+\begin{equation}\label{eq:applications-even-subgraphs}
+    \mathcal I_{G,J}(z)=\sum_{\substack{F\subseteq E(G)\\
+                             \deg_F(v)\text{ even for every }v}}J(F)z^{|F|}.
+\end{equation}
+In particular, nonempty supports have minimum degree at least two.
+For each fixed $k\ge3$, with probability $1-O_k(n^{-1})$ the underlying graph has no subgraph of minimum degree at least two with at most $2k$ edges and positive excess.
+Indeed, each of the finitely many types with $v$ vertices and $e>v$ edges has expected number of embeddings $O(n^{v-e})$.
+On this event all cycles of length at most $k$ are vertex-disjoint, and all nonzero supports of at most $k$ edges are unions of such cycles.
+Thus
+\begin{equation}\label{eq:applications-fixed-jets}
+    \mathcal I_{G,J}(z)\equiv
+       \prod_{\substack{C\text{ a cycle of }G\\3\le |C|\le k}}
+                  (1+J(C)z^{|C|})\pmod {z^{k+1}}.
+\end{equation}
+The ordinary Poisson convergence of cycle counts, proved in \Cref{lem:SSC-cycle-laws}, uses only the original graph law and requires no condensation assumption.
+
+\begin{proof}[Proof of the zero-freeness assertions of \Cref{thm:applications-Ising-VB}]
+    \emph{Antiferromagnet.}
+    Consider the convex open domain
+    \[
+        U_{\mathrm{AF}}=\set{z:|z|<1,\ d(|z|^2+2(\Re z)_+)<1}.
+    \]
+    It contains $[-s,0]$ whenever $s<1$ and $ds^2<1$.
+    The second-moment bound \eqref{eq:applications-Ising-second-moment} is uniform on each compact subset.
+    Set $\mu_\iota=d^\iota/(2\iota)$ and let $C_\iota$, $\iota\ge3$, be independent $\Poisson(\mu_\iota)$ variables.
+    Using $A_d$ from \eqref{eq:local-moment-parameters}, define
+    \begin{equation}\label{eq:applications-Ising-cycle-limit}
+        W_{\mathrm{AF}}(z)=\exp\left\{
+            A_d(z)+\sum_{\iota\ge3}(C_\iota-\mu_\iota)z^\iota
+              +\sum_{\iota\ge3}C_\iota[\log(1+z^\iota)-z^\iota]\right\}.
+    \end{equation}
+    The logarithm in $A_d$ is defined throughout this domain, since
+    $\Re(1-dz)>1/2$ there; the other logarithms are their power series at zero.
+    For a compact $K\subset U_{\mathrm{AF}}$, choose
+    $\sup_K|z|<R<\min\{1,d^{-1/2}\}$.
+    The expected sums of absolute supremum norms of the two random series are bounded respectively by
+    \[
+        \sum_{\iota\ge3}\sqrt{\mu_\iota}R^\iota<\infty,
+        \qquad
+        \frac1{2(1-R^3)}\sum_{\iota\ge3}\mu_\iota R^{2\iota}<\infty.
+    \]
+    A countable exhaustion and Tonelli's theorem give almost sure absolute local uniform convergence.
+    Hence \eqref{eq:applications-Ising-cycle-limit} is holomorphic and nowhere zero on $U_{\mathrm{AF}}$.
+    On an exceptional null set, define it to be $1$.
+
+    Near zero,
+    $A_d(z)=\sum_{\iota\ge3}\mu_\iota z^\iota$.
+    Consequently the Taylor coefficients of $W_{\mathrm{AF}}$ through degree $k$ equal those of
+    $\prod_{\iota=3}^k(1+z^\iota)^{C_\iota}$.
+    This is a statement about finite Taylor coefficients; it does not assume convergence of the uncompensated product on the whole domain.
+    Combining \eqref{eq:applications-fixed-jets} with ordinary cycle-count convergence verifies the Taylor hypothesis of \Cref{lem:applications-analytic-transfer}.
+    Thus $\mathcal I_{G,1}\dlimit W_{\mathrm{AF}}$ on $U_{\mathrm{AF}}$.
+    A closed tube of sufficiently small fixed width around $[-s,0]$ is compactly contained in that domain and is zero-free with probability tending to one.
+    The map $w\mapsto(w-1)/(w+1)$ is holomorphic near $[w_*,1]$ and maps that interval onto $[-s,0]$.
+    By continuity and compactness, a fixed closed neighborhood of $[w_*,1]$ avoids $-1$ and maps into this tube.
+    Equation \eqref{eq:applications-Ising-normalization} proves part~\textup{(i)}.
+
+    \emph{Spin glass.}
+    Put $r_d=\min\{1,d^{-1/2}\}$ and $U_{\mathrm{VB}}=\{z:|z|<r_d\}$.
+    The bound \eqref{eq:applications-VB-second-moment} is uniform on its compact subsets.
+    For each fixed finite list of cycle lengths, let $X_\iota^\pm$ count cycles with sign product $\pm1$.
+    On the event used in \eqref{eq:applications-fixed-jets}, these cycles are edge-disjoint, so, conditional on the graph, their sign products are independent uniform signs.
+    Combining ordinary cycle-count convergence with this independent marking shows
+    \[
+        (X_\iota^+,X_\iota^-)_{3\le\iota\le k}
+            \dlimit (C_\iota^+,C_\iota^-)_{3\le\iota\le k},
+        \qquad C_\iota^\pm\sim\Poisson(\mu_\iota/2),
+    \]
+    with all limiting variables independent.
+    More explicitly, for any bounded function of the marked counts, average first over the independent marks; the result is a bounded function of the unmarked counts, with an error $O_k(n^{-1})$ from the exceptional graph event.
+    Its limit is the marked Poisson law, whose generating function for one length is
+    $\exp(\mu_\iota((u+v)/2-1))
+      =\exp((\mu_\iota/2)(u-1))\exp((\mu_\iota/2)(v-1))$.
+
+    Define, with the two terms for each length grouped together,
+    \begin{equation}\label{eq:applications-VB-cycle-limit}
+        W_{\mathrm{VB}}(z)=\exp\left\{\sum_{\iota\ge3}
+                 [C_\iota^+\log(1+z^\iota)+C_\iota^-\log(1-z^\iota)]\right\}.
+    \end{equation}
+    For $R<r_d$, expand the summand as
+    \[
+        (C_\iota^+-C_\iota^-)z^\iota
+          +C_\iota^+[\log(1+z^\iota)-z^\iota]
+          +C_\iota^-[\log(1-z^\iota)+z^\iota].
+    \]
+    Since $\E{C_\iota^+-C_\iota^-}=0$, its variance is $\mu_\iota$, and
+    $\E{C_\iota^++C_\iota^-}=\mu_\iota$, the expected sum of absolute supremum norms on $|z|\le R$ is at most
+    \[
+        \sum_{\iota\ge3}\left(
+            \sqrt{\mu_\iota}R^\iota+
+                    \frac{\mu_\iota R^{2\iota}}{2(1-R^3)}\right)<\infty.
+    \]
+    Thus the grouped series converges absolutely locally uniformly almost surely and defines a nowhere-zero holomorphic function after exponentiation.
+    Its Taylor coefficients through degree $k$ equal those of
+    $\prod_{\iota=3}^k(1+z^\iota)^{C_\iota^+}(1-z^\iota)^{C_\iota^-}$.
+    Equations \eqref{eq:applications-fixed-jets} and \eqref{eq:applications-VB-second-moment} now give
+    $\mathcal I_{G,J}\dlimit W_{\mathrm{VB}}$ on $U_{\mathrm{VB}}$ by \Cref{lem:applications-analytic-transfer}.
+    Choose any fixed $\tanh\beta_*<r<r_d$.
+    The disk $|z|\le r$ is therefore zero-free with probability tending to one.
+    On $[-\beta_*,\beta_*]$, $\cosh\beta\ge1$ and $|\tanh\beta|\le\tanh\beta_*<r$.
+    Continuity and compactness supply a fixed closed neighborhood on which $\cosh\beta\ne0$ and $|\tanh\beta|<r$.
+    Equation \eqref{eq:applications-VB-normalization} proves part~\textup{(ii)}.
+\end{proof}
+
+\subsection{Deterministic counting for all targets in the interval}
+
+\begin{lemma}[The signed coefficient algorithm]\label{lem:applications-signed-oracle}
+    Fix $B>2\mathrm e(d+1)$ to be an integer, and let $\calA_n$ be the underlying graph event in \eqref{eq:interpolation-enumeration-event}.
+    For every signed simple graph $(G,J)$ and every $k\ge1$, the first $k$ coefficients
+    \[
+        \log\mathcal I_{G,J}(z)=\sum_{j\ge1}\ell_j(G,J)z^j
+    \]
+    can be computed exactly, or failure reported, in
+    $\operatorname{poly}_{B}(n,k)(3B)^k$ bit operations.
+    On $\calA_n$ the algorithm succeeds for every $k$ and every sign assignment.
+\end{lemma}
+\begin{proof}
+    Retain the edge signs when taking an induced subgraph.
+    The proof of \Cref{lem:interpolation-connected-support} applies: leaf averaging still vanishes, every nonzero edge support has at most as many vertices as edges, and the polynomial is multiplicative over connected components.
+    Hence the same subset inversion computes $\ell_j(G,J)$ from connected induced sets of size at most $j$.
+    Each color-sum edge factor now has linear coefficient $J_{uv}\sigma_u\sigma_v\in\{-1,1\}$.
+    Enumerating the $2^{|T|}$ assignments for each $T\subseteq S$ therefore has exactly the same cost and coefficient bounds as in \Cref{lem:interpolation-coefficient-oracle} with $q=2$.
+    The total number of assignments per $S$ is $3^{|S|}$, and the logarithmic recursion \eqref{eq:interpolation-log-recurrence} is unchanged.
+    In fact, \eqref{eq:applications-even-subgraphs} makes the polynomial coefficients integers, so the degree-$j$ logarithmic coefficient has denominator dividing $j!$; the weaker denominator bound used previously also suffices.
+    The same enumeration budget depends only on $G$, controls the cost of a failure layer, and gives the claimed bit bound for every sign assignment.
+\end{proof}
+
+For later use, on every signed graph and for every real $|u|\le a<1$,
+\begin{equation}\label{eq:applications-real-size-bound}
+    (1-a)^m\le\mathcal I_{G,J}(u)\le(1+a)^m,
+    \qquad |\log\mathcal I_{G,J}(u)|\le\frac{m}{1-a}.
+\end{equation}
+These inequalities follow term by term from the positive edge factors in the spin sum.
+Fix an integer $C_a>1/(1-a)+3$.
+Whenever a Taylor approximation $x$ has additive log error at most $1$, the test
+$|x|\le C_a(n+m+1)$ succeeds.
+Imposing this test before exponentiating also bounds the output length on graphs outside the zero-free event.
+The constant $C_a$ depends on the fixed interval, not on the denominator of an input target.
+
+\begin{proof}[Proof of the counting assertions of \Cref{thm:applications-Ising-VB}]
+    If $m=0$, output $2^n$ exactly. We henceforth suppose $m>0$.
+    All uses of \Cref{lem:applications-signed-oracle} return $0$ immediately if its enumeration budget is exceeded.
+
+    \emph{Ising antiferromagnet.}
+    Choose a fixed rational $a$ with
+    $s<a<\min\{1,d^{-1/2}\}$.
+    The already proved convergence on $U_{\mathrm{AF}}$ gives a fixed rational $h>0$ for which
+    \[
+        \calF_n^{\mathrm{AF}}=
+        \set{\mathcal I_{G,1}\text{ is zero-free when }
+                         \operatorname{dist}(z,[-a,0])\le h}
+    \]
+    has probability tending to one.
+    Apply \Cref{lem:interpolation-polynomial-map} to $t=-a$ and $\rho=h$.
+    Write its polynomial as $-a\phi(z)$, where $\phi\in\mathbb Q[z]$,
+    $\phi(0)=0$, $\phi(1)=1$, and its degree $M$ and disk radius $R>1$ are fixed.
+    For a rational input $w\in[w_*,1]$, put
+    \[
+        u=\frac{w-1}{w+1},\qquad \xi_w=\frac{1+w}{2},\qquad
+        \psi_w(z)=u\phi(z).
+    \]
+    If $w=1$, output $2^n$ exactly.
+    Otherwise $0<-u/a<1$.
+    Scaling the image of $-a\phi$ by $-u/a$ shows that $\psi_w$ maps $|z|\le R$ into the closed $h/2$-neighborhood of $[-a,0]$, uniformly for all these targets.
+    Indeed, scaling sends $[-a,0]$ into itself and multiplies distances to the scaled segment by at most one.
+
+    Choose the least integer $k\ge1$ such that
+    \[
+        R^k\ge\frac{4M\max\{1,n^2\}}{(R-1)\eps}.
+    \]
+    Compute $\ell_1(G,1),\ldots,\ell_k(G,1)$ with the signed coefficient algorithm, and compute exactly
+    \[
+        x=\left[\sum_{j=1}^k\ell_j(G,1)\psi_w(z)^j\right]_{\le k}\Big|_{z=1}.
+    \]
+    If $|x|>C_a(n+m+1)$, output $0$.
+    Otherwise use \Cref{lem:interpolation-rational-exponential} to produce a positive rational $T$ with $|\log T-x|\le\eps/4$, and output
+    $\widehat Z=2^n\xi_w^mT$.
+    On $\calA_n\cap\calF_n^{\mathrm{AF}}$ the coefficient computation succeeds.
+    The polynomial $\mathcal I_{G,1}(\psi_w(z))$ has degree at most $Mm$, is zero-free in $|z|\le R$, and is positive on the real interval $[0,1]$.
+    The logarithmic tail bound gives
+    $|x-\log\mathcal I_{G,1}(u)|\le\eps/4$.
+    Equation \eqref{eq:applications-real-size-bound} excludes the output-size stop, and exact normalization gives
+    \[
+        \left|\log\frac{\widehat Z}{Z_G(2,w)}\right|\le\eps/2.
+    \]
+    The event and all constants are the same for every target and tolerance.
+
+    \emph{Viana--Bray spin glass.}
+    Choose fixed rational constants
+    \[
+        \tanh\beta_*<\tau<r<\min\{1,d^{-1/2}\},\qquad
+        0<\Delta<\tau-\tanh\beta_*.
+    \]
+    Let $\calF_n^{\mathrm{VB}}$ be the event that $\mathcal I_{G,J}$ has no zeros on $|z|\le r$; it has probability tending to one by the zero-freeness proof.
+    The elementary functions of a rational input $\beta$ need not be rational.
+    We handle this by approximating a single exponential and keeping the normalization exactly consistent with that approximation.
+    Set
+    \[
+        \eta=\min\{1/2,\Delta,\eps/(4m)\}.
+    \]
+    By \Cref{lem:interpolation-rational-exponential}, compute a positive rational $U$ with
+    $|\log U-\beta|\le\eta/4$.
+    Define the following two numbers by exact rational arithmetic:
+    \begin{equation}\label{eq:applications-effective-temperature}
+        \widetilde t=\frac{U^2-1}{U^2+1},\qquad
+        \widetilde c=\frac{U+U^{-1}}2.
+    \end{equation}
+    In the proof only, put $\widetilde\beta=\log U$.
+    Then $\widetilde t=\tanh\widetilde\beta$ and $\widetilde c=\cosh\widetilde\beta$ exactly.
+    The derivative of $\tanh$ has absolute value at most one on the real axis, so
+    \[
+        |\widetilde t|\le\tanh\beta_*+\eta/4<\tau.
+    \]
+    No logarithm, hyperbolic tangent or hyperbolic cosine needs to be evaluated numerically by the algorithm.
+
+    Put $R=r/\tau>1$ and choose the least $k\ge1$ such that
+    \[
+        R^k\ge\frac{8\max\{1,n^2\}}{(R-1)\eps}.
+    \]
+    Use the coefficient algorithm and evaluate the rational number
+    $x=\sum_{j=1}^k\ell_j(G,J)\widetilde t^{\,j}$ exactly.
+    If $|x|>C_\tau(n+m+1)$, output $0$.
+    Otherwise use \Cref{lem:interpolation-rational-exponential} with tolerance $\eps/2$ to compute a positive rational $T$ satisfying $|\log T-x|\le\eps/8$, and output
+    \begin{equation}\label{eq:applications-VB-output}
+        \widehat Z=2^n\widetilde c^{\,m}T.
+    \end{equation}
+    On $\calA_n\cap\calF_n^{\mathrm{VB}}$, the polynomial
+    $Q(z)=\mathcal I_{G,J}(\widetilde t z)$ has degree at most $m$, satisfies $Q(0)=1$, and has no zeros on $|z|\le R$.
+    It is positive on $[0,1]$, since $|\widetilde t|<1$.
+    Thus \Cref{lem:interpolation-log-tail} gives
+    \[
+        |x-\log\mathcal I_{G,J}(\widetilde t)|\le\eps/8.
+    \]
+    The size bound \eqref{eq:applications-real-size-bound} excludes the stop, and \eqref{eq:applications-VB-normalization} at $\widetilde\beta$ shows
+    \[
+        \left|\log\frac{\widehat Z}{Z_{G,J}^{\mathrm{VB}}(\widetilde\beta)}\right|
+                   \le\eps/4.
+    \]
+    Finally, put $H_J(\sigma)=\sum_{uv\in E}J_{uv}\sigma_u\sigma_v\in[-m,m]$.
+    For every real $b$, differentiation of the finite positive partition sum gives
+    \[
+        \left|\frac{\mathrm d}{\mathrm db}\log Z_{G,J}^{\mathrm{VB}}(b)\right|
+           =\left|\frac{\sum_\sigma H_J(\sigma)\e^{bH_J(\sigma)}}
+                           {\sum_\sigma\e^{bH_J(\sigma)}}\right|\le m.
+    \]
+    Therefore the temperature perturbation, including its normalization effect, contributes at most
+    \[
+        |\log Z_{G,J}^{\mathrm{VB}}(\widetilde\beta)
+                   -\log Z_{G,J}^{\mathrm{VB}}(\beta)|
+        \le m\eta/4\le\eps/16.
+    \]
+    The total logarithmic error is at most $5\eps/16<\eps$.
+    The good signed-graph event does not depend on the target or tolerance, so the assertion holds for all of them simultaneously.
+
+    \emph{Bit complexity and the stopping budgets.}
+    In both cases $k=O(1+\log(n/\eps))$, with constants fixed by the corresponding interval and $d$.
+    The coefficient algorithm always takes at most $\operatorname{poly}_B(n,k)(3B)^k$ bit operations, including on a failed enumeration.
+    In the Ising case, if $L_w=\bit(w)$, the coefficients of $\psi_w$ have $O(1+L_w)$ bits.
+    The exact truncated composition consequently increases the bit lengths in the proof of \Cref{thm:counting-condensation} by at most $O(kL_w)$; the normalization $\xi_w^m$ has $O(mL_w)$ bits.
+    Its polynomial degree and its zero-free radius are independent of the target.
+
+    In the spin-glass case, $|\beta|\le\beta_*$ is uniformly bounded, and
+    $\log(1/\eta)=O(1+\log(n/\eps))$.
+    The construction of $U$ in \Cref{lem:interpolation-rational-exponential} uses a bounded integer power and a Taylor cutoff $N=O(1+\log(n/\eps))$.
+    With $L_\beta=\bit(\beta)$, its output has
+    $O_{\beta_*}(N(L_\beta+\log(N+1)))$ bits.
+    Thus the exact numbers in \eqref{eq:applications-effective-temperature} have polynomial bit length, evaluation of $x$ adds at most $O(k\bit(U))$ bits to the coefficient bounds, and $\widetilde c^m$ has $O(m\bit(U))$ bits.
+    The constants $\tau,r,\Delta$ are fixed rationals.
+
+    On arbitrary input graphs, the final exponential is attempted only when $|x|=O(n+m+1)=O(n^2)$.
+    Its running time and output bit length are polynomial by \Cref{lem:interpolation-rational-exponential}.
+    All remaining operations are exact rational operations on numbers of the bounded lengths above.
+    These estimates give the two stated worst-case bit running times after increasing their constant exponents.
+    Finally, $\Pr{\calA_n}\to1$ under the underlying graph law, independently of the assigned signs, and each zero-free event has probability tending to one under its stated input law.
+    Their intersections prove the required high-probability guarantees.
+\end{proof}

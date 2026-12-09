@@ -1,0 +1,442 @@
+% Zhidan Li's macros for LaTeX
+% \usepackage{macros}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros}[2026/07/22 Modernized research macros]
+
+% core mathematics
+\RequirePackage{mathtools}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{thm-restate}
+
+% enable all styles of math fonts in a formula
+\newcommand\hmmax{0}
+\newcommand\bmmax{0}
+
+% for \mathbbm (indicator)
+\RequirePackage{bbm}
+% for \mathscr
+\RequirePackage{mathrsfs}
+% modern command definitions and tests
+\RequirePackage{etoolbox}
+\RequirePackage{iftex}
+\RequirePackage{xparse}
+
+% \RequirePackage{titling}
+
+% Keep the existing public command while avoiding the unrequired bbold font.
+\NewDocumentCommand{\newmathbb}{m}{\mathbbm{#1}}
+
+% enumeration
+\RequirePackage{enumitem}
+
+% graphics
+\RequirePackage{graphicx}
+
+% colors
+\RequirePackage{xcolor}
+
+% every font size
+\RequirePackage{anyfontsize}
+
+% algorithm configurations
+\RequirePackage[linesnumbered, boxed, ruled, vlined]{algorithm2e}
+\RequirePackage{algcompatible}
+% \RequirePackage{algorithm}
+% \RequirePackage{algpseudocodex}
+% \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+% \renewcommand{\algorithmicensure}{\textbf{Output:}}
+% \newcommand{\Input}[1]{\hspace*{\algorithmicindent}\textbf{Input:} #1}
+% \renewcommand{\Output}[1]{\hspace*{\algorithmicindent}\textbf{Output:} #1}
+
+\RequirePackage{microtype}
+
+%% Fonts and Environments Configurations
+
+% font options
+\newcommand{\zd@fontoption}{}
+\newcommand{\zd@setfontoption}[1]{
+    \ifdefempty{\zd@fontoption}{
+        \renewcommand{\zd@fontoption}{#1}
+    }{
+        \PackageWarning{macros}{Multiple font options requested; using #1 instead of \zd@fontoption}%
+        \renewcommand{\zd@fontoption}{#1}
+    }
+}
+
+% language options
+\newif\if@chinese
+
+\DeclareOption{Baskerville}{\zd@setfontoption{Baskerville}}
+\DeclareOption{Charter}{\zd@setfontoption{Charter}}
+\DeclareOption{Concrete}{\zd@setfontoption{Concrete}}
+\DeclareOption{Euler}{\zd@setfontoption{Euler}}
+\DeclareOption{Fourier}{\zd@setfontoption{Fourier}}
+\DeclareOption{Garamond}{\zd@setfontoption{Garamond}}
+\DeclareOption{Kepler}{\zd@setfontoption{Kepler}}
+\DeclareOption{Libertine}{\zd@setfontoption{Libertine}}
+\DeclareOption{Palatino}{\zd@setfontoption{Palatino}}
+\DeclareOption{Times}{\zd@setfontoption{Times}}
+\DeclareOption{OldTimes}{\zd@setfontoption{OldTimes}}
+\DeclareOption{Chinese}{\@chinesetrue}
+
+\ProcessOptions*
+
+\newcommand{\zd@loadfontencoding}[1]{\RequirePackage[#1]{fontenc}}
+\newcommand{\zd@loadfontsupport}{
+    \RequirePackage{textcomp}
+    \RequirePackage[varqu, varl]{inconsolata}
+    \RequirePackage{bm}
+}
+\newcommand{\zd@loadmathalpha}[1]{
+    \RequirePackage[#1]{mathalpha}
+}
+
+\newcommand{\zd@loadfont@Baskerville}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage{baskervillef}
+    \RequirePackage[baskerville]{newtxmath}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{bb = ams, cal = stixplain, scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Charter}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage[bitstream-charter, cal]{mathdesign}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Concrete}{
+    % \RequirePackage[T1]{fontenc}
+    % \RequirePackage{beton}
+    % \RequirePackage{MnSymbol}
+    \zd@loadfontencoding{OT1}
+    \RequirePackage{concmath}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Euler}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage[type1, tt = false, mono = false]{libertine}
+    \RequirePackage{eulervm}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Fourier}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage{fourier}
+    \RequirePackage{plex-serif, plex-sans, plex-mono}
+    % \RequirePackage[sfdefault]{plex-sans}  % for beamer
+    \zd@loadfontsupport
+    \zd@loadmathalpha{cal = cm, scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Garamond}{
+    \zd@loadfontencoding{T1}
+    % \RequirePackage[vvarbb,cmintegrals,cmbraces]{newtxmath}
+    % \RequirePackage{ebgaramond-maths}
+    \RequirePackage[vvarbb, amsthm, ebgaramond, smallerops]{newtx}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Kepler}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage{kpfonts}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{bb = ams, scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Libertine}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage[type1, tt = false, mono = false]{libertine}
+    \RequirePackage[libertine]{newtxmath}
+    % \usepackage{libertinust1math}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{bb = ams, scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Palatino}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage{newpxtext}
+    \RequirePackage{newpxmath}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@Times}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage[largesc]{newtxtext}
+    \RequirePackage{newtxmath}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{bb = ams, scr = rsfso}
+}
+
+\newcommand{\zd@loadfont@OldTimes}{
+    \zd@loadfontencoding{T1}
+    \RequirePackage{times}
+    \zd@loadfontsupport
+    \zd@loadmathalpha{bb = ams, scr = rsfso}
+}
+
+\ifdefempty{\zd@fontoption}{
+    \RequirePackage{bm}
+}{
+    \csname zd@loadfont@\zd@fontoption\endcsname
+}
+
+% Chinese language
+\if@chinese
+    \ifPDFTeX
+        \PackageError{macros}{The Chinese option requires XeLaTeX or LuaLaTeX}{
+            Compile with xelatex or lualatex, or remove the Chinese option.
+        }
+    \else
+        \PassOptionsToPackage{no-math}{fontspec}
+        \RequirePackage[UTF8, fontset = fandol]{ctex}
+    \fi
+\fi
+
+% modern math helpers
+\RequirePackage{derivative}
+\RequirePackage{fixdif}
+\RequirePackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.legacy}
+\usephysicsmodule{ab.braket}
+\usephysicsmodule{nabla.legacy}
+\usephysicsmodule{op.legacy}
+% fix some commands while using the package ``physics2''
+\renewcommand{\abs}[1]{\ab|#1|}
+\renewcommand{\norm}[1]{\ab\|#1\|}
+
+% tikz package
+\RequirePackage{tikz}
+\usetikzlibrary{math}
+\usetikzlibrary{positioning}
+
+% figures
+\RequirePackage{caption}
+\RequirePackage{float}
+% Modern replacement for the obsolete subfigure package.
+\RequirePackage{subcaption}
+
+% clever space
+\RequirePackage{xspace}
+
+% todo lists
+\RequirePackage[textwidth = 2cm]{todonotes}
+
+% remarks
+\declaretheoremstyle[headfont = {\color{red} \normalfont \itshape}, bodyfont = {\color{blue} \normalfont \rmfamily}]{myremark}
+% Zhidan's remarks
+\declaretheorem[style = myremark, name = {Zhidan's Remark}, numberwithin = section]{zdremark}
+
+% \allowdisplaybreaks
+
+% cite & links; keep hyperref late and cleveref last.
+\RequirePackage[pdfencoding = auto, pagebackref, colorlinks = true, linkcolor = blue]{hyperref}
+\RequirePackage[capitalize, noabbrev]{cleveref}
+
+
+% families of theorems
+\RequirePackage{thmtools}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem*{myclaim}{Claim}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheorem{question}[theorem]{Question}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% reference (numbered)
+\RequirePackage[numbers]{natbib}
+% reference (no number)
+% \RequirePackage{natbib}
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{claim}{Claim}{Claims}
+\crefname{condition}{Condition}{Conditions}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{example}{Example}{Examples}
+\crefname{exercise}{Exercise}{Exercises}
+\crefname{fact}{Fact}{Facts}
+\crefname{observation}{Observation}{Observations}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{question}{Question}{Questions}
+\crefname{problem}{Problem}{Problems}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{section}{Section}{Sections}
+
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+% families of theorems
+
+%% Fonts and Environments Configurations
+
+% todo notes
+\NewDocumentCommand{\zdtodo}{m}{\todo[color = blue!40, size = \tiny]{\textbf{Zhidan Li:} #1}}
+
+\NewDocumentCommand{\EG}{}{\emph{e.g.}\xspace}
+\NewDocumentCommand{\IE}{}{\emph{i.e.}\xspace}
+
+\NewDocumentCommand{\ALERT}{m}{{\color{red}#1}}
+\NewDocumentCommand{\WARNING}{m}{{\color{yellow}#1}}
+
+\newcommand{\symbolwidth}{\phantom{{} = {}}}
+
+% letters and vectors
+\ExplSyntaxOn
+\clist_const:Nn \c_zd_uppercase_letters_clist{
+    A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z
+}
+\clist_const:Nn \c_zd_lowercase_letters_clist{
+    a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z
+}
+
+\cs_new_protected:Npn \zd_define_math_letter_commands:nn #1#2{
+    \clist_map_inline:Nn \c_zd_uppercase_letters_clist{
+        \cs_new_protected:cpn{#1 ##1}{\ensuremath{#2{##1}}}
+    }
+}
+\cs_new_protected:Npn \zd_define_vector_commands:N #1{
+    \clist_map_inline:Nn #1{
+        \cs_new_protected:cpn{vec ##1}{\ensuremath{\boldsymbol{##1}}}
+    }
+}
+
+\zd_define_math_letter_commands:nn{bb}{\mathbb}
+\zd_define_math_letter_commands:nn{bf}{\mathbf}
+\zd_define_math_letter_commands:nn{cal}{\mathcal}
+\zd_define_math_letter_commands:nn{frak}{\mathfrak}
+\zd_define_math_letter_commands:nn{scr}{\mathscr}
+\zd_define_math_letter_commands:nn{sf}{\mathsf}
+\zd_define_vector_commands:N \c_zd_uppercase_letters_clist
+\zd_define_vector_commands:N \c_zd_lowercase_letters_clist
+\ExplSyntaxOff
+
+% names
+\NewDocumentCommand{\Erdos}{}{Erd\H{o}s\xspace}
+\NewDocumentCommand{\Godel}{}{G\"{o}del\xspace}
+\NewDocumentCommand{\Ito}{}{It\^{o}\xspace}
+\NewDocumentCommand{\Karonski}{}{Karo\'{n}ski\xspace}
+\NewDocumentCommand{\Kotecky}{}{Koteck\'{y}\xspace}
+\NewDocumentCommand{\Laszlo}{}{L\'{a}szl\'{o}\xspace}
+\NewDocumentCommand{\Lovasz}{}{Lov\'{a}sz\xspace}
+\NewDocumentCommand{\Luczak}{}{{\L}uczak\xspace}
+\NewDocumentCommand{\Michal}{}{Micha\l\xspace}
+\NewDocumentCommand{\Poincare}{}{Poincar\'{e}\xspace}
+\NewDocumentCommand{\Turan}{}{Tur\'{a}n}
+\NewDocumentCommand{\Renyi}{}{R\'{e}nyi\xspace}
+\NewDocumentCommand{\Rucinski}{}{Ruci\'{n}ski\xspace}
+
+% complexity class
+\NewDocumentCommand{\ComplexityClass}{m}{\ensuremath{\mathbf{#1}}}
+\RenewDocumentCommand{\P}{}{\ComplexityClass{P}}
+\NewDocumentCommand{\NP}{}{\ComplexityClass{NP}}
+\NewDocumentCommand{\RP}{}{\ComplexityClass{RP}}
+\NewDocumentCommand{\PTAS}{}{\ComplexityClass{PTAS}}
+\NewDocumentCommand{\PRAS}{}{\ComplexityClass{PRAS}}
+\NewDocumentCommand{\FPTAS}{}{\ComplexityClass{FPTAS}}
+\NewDocumentCommand{\FPAUS}{}{\ComplexityClass{FPAUS}}
+\NewDocumentCommand{\FPRAS}{}{\ComplexityClass{FPRAS}}
+\NewDocumentCommand{\numberP}{}{\ensuremath{\#\mathbf{P}}}
+\NewDocumentCommand{\numberBIS}{}{\ensuremath{\#\mathbf{BIS}}}
+
+%% mathematical notations and symbols
+
+% divergences
+\newcommand{\Div}[3]{\ensuremath{\mathcal{D}}_{#1}\left(#2\;\middle\|\;#3\right)}
+% \newcommand{\TV}[2]{\Div{\mathrm{TV}}{#1}{#2}}
+\newcommand{\TV}[2]{\norm{#1 - #2}_{\mathrm{TV}}}
+\newcommand{\KL}[2]{\Div{\mathrm{KL}}{#1}{#2}}
+
+% probability theory and information theory
+\NewDocumentCommand{\E}{O{}m}{
+    \ensuremath{\mathbf{E}\ifblank{#1}{}{_{#1}}\left[#2\right]}
+}
+\NewDocumentCommand{\Var}{O{}m}{
+    \ensuremath{\mathbf{Var}\ifblank{#1}{}{_{#1}}\left(#2\right)}
+}
+\NewDocumentCommand{\Cov}{O{}m}{
+    \ensuremath{\mathbf{Cov}\ifblank{#1}{}{_{#1}}\left(#2\right)}
+}
+\NewDocumentCommand{\Ent}{O{}m}{
+    \ensuremath{\mathbf{Ent}\ifblank{#1}{}{_{#1}}\left[#2\right]}
+}
+\RenewDocumentCommand{\Pr}{O{}m}{
+    \ensuremath{\mathbf{Pr}\ifblank{#1}{}{_{#1}}\left(#2\right)}
+}
+
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\diag}[1]{\ensuremath{\mathrm{diag}}\left(#1\right)}
+\newcommand{\dist}{\ensuremath{\mathrm{dist}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}[1]{\newmathbb{1}\left[#1\right]}
+\newcommand{\inner}[2]{\left\langle #1, #2\right\rangle}
+\newcommand{\poly}[1]{\ensuremath{\mathrm{poly}}\left(#1\right)}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\supp}[1]{\ensuremath{\mathrm{supp}}\left(#1\right)}
+\newcommand{\vol}[1]{\ensuremath{\mathrm{vol}}\left(#1\right)}
+
+\renewcommand{\mid}{\;\middle\vert\;}
+\renewcommand{\mod}{\operatorname{mod}}
+
+% define norms
+\newcommand{\normF}[1]{\norm{#1}_{\mathrm{F}}}
+\newcommand{\normOP}[1]{\norm{#1}_{\mathrm{OP}}}
+\newcommand{\norminfty}[1]{\norm{#1}_{\infty}}
+\newcommand{\normsup}[1]{\norm{#1}_{\mathrm{sup}}}
+
+% functional inequality
+\newcommand{\Gap}[1]{\lambda_{\mathrm{gap}}\left(#1\right)} % spectral gap
+\newcommand{\LS}[1]{\alpha_{\mathrm{LS}}\left(#1\right)} % logarthimic Sobolev constant
+\newcommand{\MLS}[1]{\rho_{\mathrm{LS}}\left(#1\right)} % modified logarithmic Sobolev constant
+
+% random walks on simplicial complex
+\newcommand{\pu}{\mathtt{P}^{\uparrow}}
+\newcommand{\pd}{\mathtt{P}^{\downarrow}}
+\newcommand{\pud}{\mathtt{P}^{\Delta}}
+\newcommand{\pdu}{\mathtt{P}^{\nabla}}
+\newcommand{\pudnl}{\mathtt{P}^{\wedge}}
+\newcommand{\pdunl}{\mathtt{P}^{\vee}}
+
+% Stirling numbers
+\newcommand{\genstirlingI}[3]{\genfrac{[}{]}{0pt}{#1}{#2}{#3}}
+\newcommand{\genstirlingII}[3]{\genfrac{\{}{\}}{0pt}{#1}{#2}{#3}}
+\newcommand{\stirlingI}[2]{\genstirlingI{}{#1}{#2}}
+\newcommand{\dstirlingI}[2]{\genstirlingI{0}{#1}{#2}}
+\newcommand{\tstirlingI}[2]{\genstirlingI{1}{#1}{#2}}
+\newcommand{\stirlingII}[2]{\genstirlingII{}{#1}{#2}}
+\newcommand{\dstirlingII}[2]{\genstirlingII{0}{#1}{#2}}
+\newcommand{\tstirlingII}[2]{\genstirlingII{1}{#1}{#2}}
+
+%% mathematical notations and symbols
+
+\endinput

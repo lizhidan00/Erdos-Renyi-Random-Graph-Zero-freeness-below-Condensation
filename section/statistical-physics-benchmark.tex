@@ -1,0 +1,444 @@
+\section{Benchmarks from Statistical Physics: Bethe Free Energy and Planted Models} \label{sec:statistical-physics-benchmark}
+
+In this section, we recall the benchmarks from statistical physics for general Potts antiferromagnets on \Erdos-\Renyi random graphs $\calG(n, d/n)$ by the \emph{cavity method} in \cite{COEJKK18,COKPZ18}.
+
+\subsection{The Poisson Bethe functional}
+Let $\vecu = (1/q, \ldots, 1/q) \in \mathbb R^q$, and $\scrP_{\vecu}$ be the probability laws on the probability simplex $\Delta_q$ with mean $\vecu$.
+Moreover, let $\Lambda(x) = x\log x$ on $[0, \infty)$ with convention $\Lambda(0) = 0$.
+For every $\pi \in \scrP_{\vecu}$, we independently sample $\mu_i \sim \pi$ for $i = 1, 2, \ldots$ and sample $D \sim \Poisson(d)$.
+Define
+\[
+\begin{aligned}
+    g_a(\mu) &= \sum_{b \in [q]} K_t(a, b) \mu(b) = 1 + qt(\mu(a) - 1/q), \\
+    V_k &= q^{-1} \sum_{a \in [q]} \prod_{i = 1}^k g_a(\mu_i), \\
+    E_{i, j} &= \sum_{a, b \in [q]} \mu_i(a) K_t(a, b) \mu_j(b) = 1 + qt \inner{\mu_1 - \vecu}{\mu_2 - \vecu}.
+\end{aligned}
+\]
+Furthermore, define the \emph{Poisson Bethe functional} $\calB_{d, t}(\pi)$ as
+\[
+    \calB_{d, t}(\pi) \defeq F_\pi(d) - \frac{d}{2} \E{\Lambda(E_{1, 2})}, \qquad \text{where} \qquad F_\pi(d) = \E{\Lambda(V_D)}.
+\]
+It is clear to see $\calB_{d, t}(\pi)$ vanishes at the point $\pi = \delta_{\vecu}$.
+The critical point of the \emph{condensation} threshold is given in \cite{COEJKK18,COKPZ18} from $\calB_{d, t}(\pi)$ as
+\[
+    d_\cond(q, w) \defeq \inf \set{d > 0 \;\colon\; \sup_{\pi \in \scrP_{\vecu}} \calB_{d, t}(\pi) > 0}.
+\]
+Both of \cite{COEJKK18,COKPZ18} have shown that $d_\cond(q, w) t^2 \le 1$ when $t \neq 0$.
+
+We state here the following properties of set parameters and functionals.
+\begin{proposition} \label{prop:Bethe-property}
+    For $t \neq 0$ and $\pi \neq \delta_{\vecu}$, the function $F_\pi(d)$ is strictly convex on $[0, \infty)$ and $F_\pi(d)/d$ is strictly increasing for $d > 0$.
+    Consequently, if $d < d' < d_\cond(q, w)$, then
+    \[
+        \forall \pi \neq \delta_{\vecu}, \quad \calB_{d, t}(\pi) < 0.
+    \]
+\end{proposition}
+\begin{proof}
+    Pick $A$ uniformly from $[q]$.
+    Conditional on $A = a$, let $Y_i \in \Delta_q$ be independently with density $g_a$ relative to $\pi$.
+    The law of $Y_i$ is legal since conditional on $A = a$, every $g_a(\mu) \ge 0$ and
+    \[
+        \int_{\Delta_q} g_a(\mu) \pi(\d{\mu}) = 1 + qt\ab(\frac{1}{q} - \frac{1}{q}) = 1.
+    \]
+    Additionally, every $Y_i$ has marginal $\pi$ and the density of $(Y_1, \ldots, Y_k)$ relative $\pi^{\otimes k}$ is $V_k$.
+    Therefore, for $f_k = \E{\Lambda(V_k)}$, the following identity holds:
+    \[
+        f_k = \KL{\Law(Y_1, \ldots, Y_k)}{\pi^{\otimes k}} = k \sfI(A; Y_1) - \sfI(A; Y_1, \ldots, Y_k).
+    \]
+    Therefore, $0 \le f_k \le k \log q$.
+    The first difference is $f_{k+1}-f_k=\sfI(Y_{k+1};Y_1,\ldots,Y_k)$.
+    Hence,
+    \[
+        f_{k + 2} - 2f_{k + 1} + f_k = \sfI(Y_{k + 2}; Y_{k + 1} \;|\; Y_1, \ldots, Y_k) \ge 0.
+    \]
+    Now we turn to the function $F_\pi(d)$.
+    Taking the second derivation of it, we obtain that
+    \[
+    \begin{aligned}
+        F_\pi''(d) &= \E{f_{D + 2} - 2f_{D + 1} + f_D}  \\
+        &= \sum_{k = 0}^\infty \Pr{D = k} \ab(f_{k + 2} - 2f_{k + 1} + f_k) \\
+        &\ge \Pr{D = 0} (f_2 - 2f_1 + f_0).
+    \end{aligned}
+    \]
+    By definition, $f_0 = f_1 = 0$ and therefore $F_\pi''(d) \ge \e^{-d} f_2$.
+    When $\pi \neq \delta_{\vecu}$, we calculate
+    \[
+        V_2 = 1 + qt^2 \inner{\mu_1 - \vecu}{\mu_2 - \vecu}.
+    \]
+    Then its covariance matrix is non-zero and
+    \[
+        \E{\inner{\mu_1 - \vecu}{\mu_2 - \vecu}^2} = \tr(\Cov{\pi}^2) > 0.
+    \]
+    By strict convexity of $\Lambda$ and $\E{V_2} = 1$, we obtain that $f_2 > 0$ and thus $F_\pi(d)$ is strictly convex.
+    To show $F_\pi(d)/d$ is strictly increasing on $(0, \infty)$, for $t \neq 0$ and $\pi \neq \delta_{\vecu}$, take $0 < d < d'$.
+    Then by strict convexity of $F_\pi(d)$,
+    \[
+        F_\pi(d) < \ab(1 - \frac{d}{d'}) F_\pi(0) + \frac{d}{d'} F_\pi(d').
+    \]
+    Since $F_\pi(0) = 0$, it directly gives that
+    \[
+        \frac{F_\pi(d)}{d} < \frac{F_\pi(d')}{d'}.
+    \]
+    For the last argument, for $0 < d < d' < d_\cond(q, w)$,
+    \[
+        \frac{\calB_{d, t}(\pi)}{d} = \frac{F_\pi(d)}{d} - \frac{1}{2} \E{\Lambda(E_{1, 2})} < \frac{\calB_{d', t}(\pi)}{d'} \le 0.
+    \]
+    At $d=0$, $\calB_{0,t}(\pi)=0$; the asserted strict negativity concerns $d>0$.
+    Thus we conclude the complete proposition.
+\end{proof}
+
+Now we focus on the space $\scrP_{\vecu}$.
+The following lemma shows compactness of $\scrP_{\vecu}$ and thus provides variational gaps of Bethe functionals for non-uniform laws on $\scrP_{\vecu}$.
+\begin{lemma} \label{lem:space-property}
+    Fix $t \neq 0$ and $0 < d < d' < d_\cond(q, w)$.
+    The space $\scrP_{\vecu}$ is compact under the weak topology and for each $r \ge 0$, the maps $\pi \mapsto F_\pi(r)$ and $\pi \mapsto \calB_{r, t}(\pi)$ is continuous.
+    Put $v(\pi) = \E[\pi]{\norm{\mu - \vecu}_2^2}$ and
+    \[
+        \kappa \defeq \frac{d(d' - d)\e^{-d'} q^2 t^4}{4\ab(1 + (q - 1)t^2)(q - 1)} > 0.
+    \]
+    Then $\calB_{d, t}(\pi) \le -\kappa v(\pi)^2$ for every $\pi \in \scrP_{\vecu}$.
+    In particular, for every non-empty weakly closed set $K \subseteq \scrP_{\vecu}$ with $\delta_{\vecu} \notin K$, $\sup_{\pi \in K} \calB_{d, t}(\pi) < 0$.
+\end{lemma}
+\begin{proof}
+    For compactness, observe that $\Delta_q$ is compact.
+    Therefore $\scrP(\Delta_q)$, which denotes the space of all Borel probability measures on $\Delta_q$, is weakly compact.
+    On the other hand, each coordinate map $\mu \mapsto \mu(a)$ is continuous.
+    Therefore $\scrP_{\vecu}$ is closed under the weak topology.
+    Hence we conclude that $\scrP_{\vecu}$ is compact.
+
+    For fixed $k$, weak convergence of $\pi$ implies the weak convergence of $\pi^{\otimes k}$.
+    Therefore the integral $f_k = \E{\Lambda(V_k)}$ is continuous.
+    By the fact that $0 < g_a(\mu) < 2$, it holds that $V_k \le 2^k$ and therefore $\abs{\Lambda(V_k)} \le (k + 1)2^k$.
+    Recall that
+    \[
+        F_\pi(r) = \sum_{k = 0}^\infty \e^{-r} \frac{r^k}{k!} \E[\pi^{\otimes k}]{\Lambda(V_k)}.
+    \]
+    Since
+    \[
+        \sum_{k = 0}^\infty \e^{-r} \frac{r^k}{k!} (k + 1) 2^k = (1 + 2r) \e^r < \infty,
+    \]
+    $F_\pi(r)$ converges uniformly in $\pi$ and therefore the two functionals $F_\pi(r)$ and $\calB_{r, t}(\pi)$ are continuous.
+    
+    To show the variational gap, set $M = 1 + (q - 1)t^2$ and $\Sigma = \Cov{\pi}$.
+    Apply Taylor's theorem together with $V_2 \le M, \E{V_2} = 1$ and $\Lambda''(x) \ge 1/M$ on $(0, M]$, and we obtain
+    \[
+        f_2 \ge \frac{\E{(V_2 - 1)^2}}{2M} = \frac{q^2 t^4}{2M} \tr(\Sigma^2) \ge \frac{q^2 t^4 v(\pi)^2}{2M(q - 1)}.
+    \]
+    By \Cref{prop:Bethe-property}, $F_\pi''(r) \ge \e^{-r} f_2$ and $F_\pi(0) = 0$.
+    Thus for $0 < r \le d'$,
+    \[
+        \ab(\frac{F_\pi(r)}{r})' = \frac{1}{r^2} \int_0^r x F_\pi''(x) \d{x} \ge \frac{\e^{-d'} f_2}{2}.
+    \]
+    Integrating from $d$ to $d'$, it holds that
+    \[
+        \frac{\calB_{d', t}(\pi)}{d'} - \frac{\calB_{d, t}(\pi)}{d} = \frac{F_\pi(d')}{d'} - \frac{F_\pi(d)}{d} \ge \frac{(d' - d) \e^{-d'}}{2} f_2.
+    \]
+    The assumption $d' < d_\cond(q, w)$ gives that $\calB_{d', t}(\pi) \le 0$.
+    Putting all together,
+    \[
+        \calB_{d, t}(\pi) \le -\frac{d(d' - d) \e^{-d'}}{2} f_2 \le -\kappa v(\pi)^2.
+    \]
+    Finally, for every non-empty weakly closed set $K \subseteq \scrP_{\vecu}$ with $\delta_{\vecu} \notin K$, compactness gives that $\eps_K \defeq \inf_{\pi \in K} v(\pi) > 0$, and thus $\sup_{\pi \in K} \calB_{d, t}(\pi) \le -\kappa \eps_K^2 < 0$.
+\end{proof}
+
+\subsection{Planting and noisy observations}
+Fix $\eps_0 = 1/2$ and set
+\[
+    f_b(a) = \eps_0 + (1 - \eps_0) q \id{a = b}.
+\]
+Consider the stochastic channel $C$ defined as $C_{ab} = f_b(a)/q$ for every $a, b \in [q]$.
+It is clear to see that $C$ has eigenvalue $1$ on constants and $\theta = 1 - \eps_0 = 1/2$ on their orthogonal complement.
+
+\subsubsection{Null and planted laws} \label{subsubsec:planted-law}
+For a binomial graph law $\mathbb P_n$, let $a_n(t) = \E[\mathbb P_n]{P_G(t)}$.
+The joint planted law is defined by
+\[
+    \mathbb Q_{n, t}(G, \sigma) = \frac{\mathbb P_n(G) q^{-n} \prod_{\set{u, v} \in E} K_t(\sigma(u), \sigma(v))}{a_n(t)}.
+\]
+Observe that the graph marginal has density $P_G(t)/a_n(t)$ and its conditional spin is the Gibbs distribution $\mu_{G, t}$.
+
+Now we place independent Poisson random variables $N_v \sim \Poisson(s)$ observations at each vertex.
+Collect the number of observations as
+\[
+    N = \sum_{v \in V} N_v \sim \Poisson(ns).
+\]
+Conditional on $\sigma$, for each observation, we independently generate a label at $v$ with law $C_{\sigma(v), \cdot}$.
+Then with positions $\calI = (I_1, \ldots, I_N)$ and labels $\vecB = (B_1, \ldots, B_N)$, let
+\[
+    L_{G, \calI}(\vecB) \defeq \E[\tau \sim \mu_{G, t}]{\prod_{j = 1}^N f_{B_j}(\tau_{I_j})}, \qquad \ell = \log L_{G, \calI}(\vecB).
+\]
+Fix $G, \calI$, and a possible outcome $\vecb = (b_1, \ldots, b_N)$.
+Conditional independence provides that
+\[
+    \Pr{\vecB = \vecb \mid G, \sigma, \calI} = \prod_{j = 1}^N C_{\sigma_{I_j}, b_j}.
+\]
+Therefore by law of total expectation,
+\[
+\begin{aligned}
+    Q_{G, \calI}(\vecb) &\defeq \Pr{\vecB = \vecb \mid G, \calI} \\
+    &= \E[\tau \sim \mu_{G, t}]{\prod_{j = 1}^N C_{\tau_{I_j}, b_j}} \\
+    &= q^{-N} L_{G, \calI}(\vecb).
+\end{aligned}
+\]
+Hence, conditional on $G$ and $\calI$, we can view $L_{G, \calI}$ as the likelihood ratio of the observation label relative to independent uniform labels and obtain that
+\[
+    \E[\text{planted law}]{\ell \mid G, \calI} = \sum_{\vecb} Q_{G, \calI}(\vecb) \log \frac{Q_{G, \calI}(\vecb)}{q^{-N}} = \KL{Q_{G, \calI}}{U_\calI} \ge 0
+\]
+where $U_\calI$ is the law of independent uniform labels, meaning that $\E{\ell} \ge 0$.
+For simplicity, we use $\bbQ_\bin$ to denote the planted law $\bbQ_{n, t}$ together with all observations.
+
+\subsubsection{The noisy variational input}
+In this part, we show how to put the noisy Potts observations into the framework of the positive-weight theorem of \cite{COKPZ18}.
+Before all, we assume the fixed parameters $d > 0$, $s \ge 0$ and $-1/(q - 1) < t < 0$ and write $\lambda = d + 2s$.
+
+\subsubsection*{\textbf{The reference factor model}}
+There are $n$ variable vertices with $q$ spins on each vertex.
+Let $\bbP_{\src}$ be the following probability law on factor graphs.
+First draw $M \sim \Poisson(\lambda n/2)$.
+Then we draw $M$ independent factors conditional on the revealed value of $M$
+Each factor has independent uniform ordered endpoints in $[n] \times [n]$ and a weight function sampled from the finite law:
+\[
+    \begin{array}{c|c|c}
+        \text{type} & \text{scaled weight at colors }(a,c) & \text{probability} \\ \hline
+        \text{Potts} & \widehat K_t(a, c) = K_t(a, c)/q & d/\lambda \\
+        \text{observation with label }b \in [q] & \widehat\psi_b(a, c) = f_b(a)/q & 2s/(q\lambda).
+    \end{array}
+\]
+Therefore, an observation label is uniform under the reference law and its first endpoint is the observed vertex and the second is a dummy endpoint whose color does not enter the weight.
+
+We mark here that Poisson splitting gives independent counts of Potts and observation factors, that is to say,
+\[
+    m \sim \Poisson(dn/2), \qquad N \sim \Poisson(sn), \qquad M = m + N.
+\]
+Let $G$ be the multigraph formed by Potts factors and write $\calI = (I_1, \ldots, I_N)$ and $\vecB = (B_1, \ldots, B_N)$ for the active observation endpoints and their labels.
+We mention here that in $G$, loops and repeated are allowed, and therefore this reference law is actually different from the planted law.
+Despite this difference, we will study this reference model and carry out their comparison in \Cref{sec:concentration}.
+
+Now for a realized factor graph $F$ with scaled factors $\widehat \psi_\alpha$ and ordered endpoints $(U_\alpha, V_\alpha)$, define the \emph{source partition function} as
+\[
+\begin{aligned}
+    Z_\src(F) &= \sum_{\sigma \in [q]^n} \prod_{\alpha = 1}^M \widehat \psi_\alpha(\sigma(U_\alpha), \sigma(V_\alpha)) \\
+    &= q^{-M} \sum_{\sigma \in [q]^n} \prod_{\set{u, v} \in E(G)} K_t(\sigma(u), \sigma(v)) \prod_{j = 1}^N f_{B_j}(\sigma(I_j)).
+\end{aligned}
+\]
+Therefore we put
+\[
+\begin{aligned}
+    \calZ(F) &= q^{M - n} Z_\src(F) \\
+    &= q^{-n} \sum_{\sigma \in [q]^n} \prod_{\set{u, v} \in E(G)} K_t(\sigma(u), \sigma(v)) \prod_{j = 1}^N f_{B_j}(\sigma(I_j)) \\
+    &= P_G(t) L_{G, \calI}(\vecB)
+\end{aligned}
+\]
+and in particular, $\log \calZ = \log P_G(t) + \ell$.
+
+Then we first sample $M$ first and then tilt the factor graph law conditional on that count.
+Denote this law by $\bbQ_\cnt$:
+\[
+    \frac{\d\bbQ_\cnt(\cdot \;|\; M = m_0)}{\d\bbP_\src(\cdot \;|\; M = m_0)}(F) = \frac{Z_\src(F)}{\E[\bbP_\src]{Z_\src \;|\; M = m_0}}
+\]
+Its marginal law of $M$ remains $\Poisson(\lambda n/2)$.
+Note that conditional on $M$, the same tilt is obtained using $\calZ$ instead of $Z_\src$.
+Then the global tilt $\bbQ_\gbl$ is defined as: for every factor instance $F$,
+\[
+    \frac{\d\bbQ_\gbl}{\d\bbP_\src}(F) = \frac{\calZ(F)}{\E[\bbP_\src]{\calZ}}.
+\]
+
+\subsubsection*{\textbf{Hypothesis and theorems through cavity method}}
+Now we explain the following main source theorem for the inference model and therefore for the planted model through cavity method in \cite{COEJKK18,COKPZ18}.
+Let $p_\fct$ be the display probability law on scaled factors and set
+\[
+    T_\psi(\mu, \nu) \defeq \sum_{a, c} \psi(a, c) \mu(a) \nu(c), \qquad \xi_\src \defeq q^{-2} \sum_{a, c} \E[\psi \sim p_\fct]{\psi(a, c)} = 1/q.
+\]
+Set $\alpha_* = d/\lambda$.
+We verify the following three assumptions which were introduced in \cite{COKPZ18} to set up the information-theoretic method.
+\begin{itemize}
+    \item $\SYM$ (averaged symmetry).
+    Since $q^{-1} \sum_b f_b(a) = 1$,
+    \[
+        \E[\psi \sim p_\fct]{\psi(a, c)} = \frac{\alpha_* K_t(a, c) + (1 - \alpha_*)}{q}
+    \]
+    and it is clear to see
+    \[
+        \forall a \in [q], \quad \sum_{c = 1}^q \E[\psi \sim p_\fct]{\psi(a, c)} = q \xi_\src = \sum_{c = 1}^q \E[\psi \sim p_\fct]{\psi(c, a)}.
+    \]
+
+    \item $\BAL$ (balance).
+    For every $\alpha \in \Delta_q$,
+    \[
+        \E[\psi \sim p_\fct]{T_\psi(\alpha, \alpha)} = q^{-1} \ab(1 + \alpha_* t\ab(q \norm{\alpha}_2^2 - 1)).
+    \]
+    We mark here that this quantity is concave and maximized at $\vecu$ since $t < 0$.
+
+    \item $\POS$ (positivity).
+    For $\pi, \pi' \sim \scrP_{\vecu}$, take $\mu_1, \mu_2 \sim \pi$, $\nu_1, \nu_2 \sim \pi'$ and $\psi \sim p_\fct$ independently.
+    We verify that for every integer $k \ge 2$,
+    \[
+        \E{(1 - T_\psi(\mu_1, \mu_2))^k + (1 - T_\psi(\nu_1, \nu_2))^k - (1 - T_\psi(\mu_1, \nu_2))^k - (1 - T_\psi(\nu_1, \mu_2))^k} \ge 0.
+    \]
+    For $\psi = \widehat \psi_b$, the quantity $T_\psi(\mu, \nu)$ depends only on $\mu$, so the four terms cancel pointwise.
+    For $\psi = \widehat K_t$, let
+    \[
+        A_0 \defeq (q - 1 + t)/q, \qquad B_0 = -t
+    \]
+    and therefore $A_0 \ge 0$, $B_0 > 0$ and
+    \[
+        1 - T_\psi(\mu, \nu) = A_0 + B_0 \inner{\mu}{\nu}.
+    \]
+    Expanding the four terms, we have
+    \[
+    \begin{aligned}
+        &\symbolwidth \E{(1 - T_\psi(\mu_1, \mu_2))^k + (1 - T_\psi(\nu_1, \nu_2))^k - (1 - T_\psi(\mu_1, \nu_2))^k - (1 - T_\psi(\nu_1, \mu_2))^k} \\
+        &= \sum_{j = 0}^k \binom{k}{j} A_0^{k - j} B_0^j \sum_{a_1, \ldots, a_j} \ab(\bbE_{\mu \sim \pi} \prod_{i = 1}^j \mu(a_i) - \bbE_{\nu \sim \pi'} \prod_{i = 1}^j \nu(a_i))^2 \ge 0.
+    \end{aligned}
+    \]
+    Thus $\POS$ holds for every factor type and hence for the mixture.
+\end{itemize}
+Now for an ordered factor $\psi$, consider the following two cavity messages:
+\[
+    m_{\psi, 1}(a; \mu) = \sum_c \psi(a, c) \mu(c), \qquad m_{\psi, 2}(a; \mu) = \sum_c \psi(c, a) \mu(c).
+\]
+By \cite[Propositions 3.6 and 3.7, Equation (3.4)]{COKPZ18}, we have the following identity for the count-conditioned planted law above:
+\[
+    \lim_{n \to \infty} \frac{1}{n} \E[\bbQ_\cnt]{\log Z_\src} = \sup_{\pi \in \scrP_{\vecu}} \Phi_{\lambda, p_\fct}(\pi)
+\]
+where
+\[
+    \Phi_{\lambda, p}(\pi) = \E{\frac{\xi_\src^{-\Gamma}}{q} \Lambda\ab(\sum_a \prod_{i = 1}^\Gamma m_{\psi_i, R_i}(a; \mu_i))} - \frac{\lambda}{2\xi_\src} \E{\Lambda(T_\psi(\nu_1, \nu_2))}.
+\]
+Here $\Gamma$ is a Poisson random variable with rate $\lambda$; $R_i$ is uniform on $\set{1, 2}$; $\psi_i, \psi \sim p$; and $\mu_i, \nu_1, \nu_2$ are drawn from $\pi$.
+All random variables are independent.
+Meanwhile, independently sample $D \sim \Poisson(d)$, $L \sim \Poisson(s)$, messages $\mu_i \sim \pi$ and uniform labels $b_j \in [q]$.
+Consider
+\[
+    V_{D, L} \defeq \frac{1}{q} \sum_a \prod_{i = 1}^D g_a(\mu_i) \prod_{j = 1}^L f_{b_j}(a)
+\]
+and recall that with respect to $\nu_1$ and $\nu_2$ independently drawn from $\pi$,
+\[
+    E_{1, 2} = 1 + qt \inner{\nu_1 - \vecu}{\nu_2 - \vecu}.
+\]
+Similarly to the Poisson Bethe functional, we define the following generalized functional $\calB_{d, t, s}$ as
+\[
+    \calB_{d, t, s}(\pi) \defeq \E{\Lambda(V_{D, L})} - \frac{d}{2} \E{\Lambda(E_{1, 2})}.
+\]
+It is clear to observe that when $s = 0$, $\calB_{d, t, s}$ is reduced to $\calB_{d, t}$.
+\begin{lemma} \label{lem:noisy-variational-functional}
+    For every $\pi \in \scrP_{\vecu}$,
+    \[
+        \Phi_{\lambda, p_\fct}(\pi) = (1 - \lambda/2) \log q + \calB_{d, t, s}(\pi).
+    \]
+    Consequently, for each fixed $s \ge 0$,
+    \[
+        \lim_{n \to \infty} \frac{1}{n} \E[\bbQ_\cnt]{\log \calZ} = \sup_{\pi \in \scrP_{\vecu}} \calB_{d, t, s}(\pi).
+    \]
+    Furthermore, for $0 < d < d' < d_\cond$, let $\kappa$ be as in \Cref{lem:space-property} and set $L_0 = dqt^2$.
+    Then
+    \[
+        0 \le \sup_{\pi \in \scrP_{\vecu}} \calB_{d, t, s}(\pi) \le \ab(\frac{L_0^2}{4\kappa} + \frac{\log q}{2})s^2.
+    \]
+    In particular, as $s$ goes down to $0$,
+    \[
+        \sup_{\pi \in \scrP_{\vecu}} \calB_{d, t, s}(\pi) = o(s).
+    \]
+\end{lemma}
+\begin{proof}
+    We first remove the factor scaling in $\Phi_{\lambda, p_\fct}$.
+    Define the unscaled root factor by
+    \[
+        V_\full \defeq \frac{1}{q} \sum_a \prod_{i = 1}^\Gamma \ab(q m_{\psi_i, R_i}(a; \mu_i))
+    \]
+    including dummy incidences.
+    Then the scaled root sum is $q^{1 - \Gamma} V_\full$ and thus
+    \[
+        \frac{\xi_\src^{-\Gamma}}{q} \Lambda\ab(q^{1 - \Gamma} V_\full) = \Lambda(V_\full) + (1 - \Gamma) V_\full \log q.
+    \]
+    Since $\pi \in \scrP_{\vecu}$, $\E[\pi]{\mu} = \vecu$ and thus $\E{V_\full \;|\; \Gamma} = 1$.
+    This leads to the claim that $\E{(1 - \Gamma) V_\full \log q} = (1 - \lambda) \log q$ since $\Gamma \sim \Poisson(\lambda)$.
+    To consider the edge term, let $T_\full \defeq q T_\psi(\nu_1, \nu_2)$ be the unscaled edge factor.
+    We can see that $\E{T_\full} = 1$ and hence
+    \[
+        -\frac{\lambda}{2\xi_\src} \E{\Lambda(T_\full/q)} = -\frac{\lambda}{2} \E{\Lambda(T_\full)} + \frac{\lambda}{2} \log q.
+    \]
+    Therefore, the total shift from scaled factors to unscaled ones is $(1 - \lambda/2) \log q$.
+
+    Now we remove dummy incidences.
+    An unscaled observable factor has weight $\psi_b(a, c) = f_b(a)$ and its contribution depends on which endpoint is its root.
+    That is to say, when the root is positioned at its first endpoint with color $a$, it contributes $f_b(a)$ after averaging the opposite endpoint; otherwise, it contributes $h(\mu, b) = \sum_a \mu(a) f_b(a)$.
+    Then, for every root, it sees independent Poisson counts of Potts, active observation, and dummy observation incidences with respective means $d$, $s$ and $s$.
+    Denote these counts by $D$, $L$ and $L'$ respectively.
+    Since each dummy color is independently of the root color,
+    \[
+        V_\full = V_{D, L} \prod_{j = 1}^{L'} h_j.
+    \]
+    Then by identity $\Lambda(xy) = x\Lambda(y) + y\Lambda(x)$,
+    \[
+        \E{\Lambda(V_\full)} = \E{\Lambda(V_{D, L})} + s\E{\Lambda(h)}.
+    \]
+    Consider an observation factor in the edge term.
+    Averaging its weight against both endpoint messages, we obtain the same term
+    \[
+        \sum_{a, c} \nu_1(a) \nu_2(c) f_b(a) = \sum_a \nu_1(a) f_b(a) = h(\nu_1, b).
+    \]
+    Therefore its signed contribution is
+    \[
+        -\frac{\lambda}{2} \frac{2s}{\lambda} \E{\Lambda(h)} = -s\E{\Lambda(h)}
+    \]
+    which cancels the dummy contribution.
+    Then put everything together and we conclude
+    \[
+        \Phi_{\lambda, p_\fct}(\pi) = (1 - \lambda/2) \log q + \E{\Lambda(V_{D, L})} - \frac{d}{2} \E{\Lambda(E_{1, 2})} = (1 - \lambda/2) \log q + \calB_{d, t, s}(\pi).
+    \]
+    Moreover, under $\bbQ_\cnt$, $\E{M} = \lambda n/2$ and therefore
+    \[
+        \lim_{n \to \infty} \frac{1}{n} \E[\bbQ_\cnt]{\log \calZ} = \sup_{\pi \in \scrP_{\vecu}} \calB_{d, t, s}(\pi)
+    \]
+    by the definition of $\calZ$ and the identity for $\Phi_{\lambda, p_\fct}$.
+
+    To bound the noise, we distinguish the reference variables from the following hidden-color experiment.
+    Draw $A$ uniformly from $[q]$ and then conditional on $A = a$, draw $Y_i$ with density $g_a(\mu)$ with respect to $\pi$ and $B_j$ with probability $\Pr{B_j = b \mid A = a} = f_b(a)/q$.
+    For fixed $k$ and $\iota$, let $P_{k, \iota}$ be the joint law of $(Y_1, \ldots, Y_k, B_1, \ldots, B_\iota)$ and let $R_{k, \iota} = \pi^{\otimes k} \otimes \vecu^{\otimes \iota}$.
+    Then
+    \[
+        \frac{\d P_{k, \iota}}{\d R_{k, \iota}} = V_{k, \iota}, \qquad \E[R_{k, \iota}]{\Lambda(V_{k, \iota})} = \KL{P_{k, \iota}}{R_{k, \iota}}
+    \]
+    and every $Y_i$ has marginal $\pi$, and every $B_j$ is marginally uniform.
+    To investigate the hidden-color experiment, set $Y_{1 : k} = (Y_1, \ldots, Y_k)$ and similarly for $B_{1 : j - 1}$.
+    By the chain rule,
+    \[
+    \begin{aligned}
+        \KL{P_{k, \iota}}{R_{k, \iota}} - \KL{P_{k, 0}}{R_{k, 0}} &= \sum_{j = 1}^\iota \sfI(B_j; Y_{1 : k}, B_{1 : j - 1}) \\
+        &\le \iota \cdot \sfI(B_1; Y_{1, k}) + \binom{\iota}{2} \log q.
+    \end{aligned}
+    \]
+    To see the inequality, note that after conditional on $Y_{1 : k}$, the additional mutual information is at most
+    \[
+        \sfI(B_j; B_{1 : j - 1} \;|\; Y_{1 : k}) \le (j - 1) \log q.
+    \]
+    Now averaging over independent random variables $D \sim \Poisson(d)$ and $L \sim \Poisson(s)$, we can obtain that
+    \[
+    \begin{aligned}
+        \calB_{d, t, s}(\pi) &\le \calB_{d, t}(\pi) + \E{L} \cdot J(\pi) + \E{\binom L2} \cdot \log q \\
+        &= \calB_{d, t}(\pi) + s J(\pi) + \frac{s^2}{2} \log q
+    \end{aligned}
+    \]
+    where $J(\pi) \defeq \E[D]{\sfI(B_1; Y_{1 : D})}$.
+    Observe that the label and the neighbors are conditionally independent given $A$.
+    Together with data processing,
+    \[
+        \sfI(B_1; Y_{1 : k}) \le \sfI(A; Y_{1 : k}) \le k\sfI(A; Y_1).
+    \]
+    Moreover,
+    \[
+    \begin{aligned}
+        \sfI(A; Y_1) &= \int_\mu \frac{1}{q} \sum_{a} g_a(\mu) \log g_a(\mu) \pi(\d\mu) \\
+        &\le \int_\mu \frac{1}{q} \sum_a (g_a(\mu) - 1)^2 \pi(\d\mu) \\
+        &= qt^2 v(\pi)
+    \end{aligned}
+    \]
+    using the fact that $x \log x - x + 1 \le (x - 1)^2$ and $\sum_a g_a(\mu) = q$.
+    Thus $J(\pi) \le L_0 v(\pi)$ and we obtain that
+    \[
+        \calB_{d, t, s}(\pi) \le -\kappa v(\pi)^2 + s L_0 v(\pi) + \frac{s^2}{2}\log q \le \ab(\frac{L_0^2}{4\kappa} + \frac{\log q}{2})s^2.
+    \]
+    At $\pi = \delta_{\vecu}$, it is clear to see $\calB_{d, t, s}(\pi)$ is a relative entropy and thus it is non-negative.
+    Then we conclude the full lemma.
+\end{proof}
