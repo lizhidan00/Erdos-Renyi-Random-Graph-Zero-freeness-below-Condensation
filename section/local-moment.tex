@@ -493,14 +493,13 @@ With all notations and terms well-defined, we state the following concentration 
     \[
         \frac{(d/n)K_t(\sigma(i), \sigma(j))}{1 - d/n + (d/n) K_t(\sigma(i), \sigma(j))} \le \frac{2dk_+}{n} \le \frac{2K_{\e}}n.
     \]
-    Thus under either planted law, conditional on the relevant full assignment, the edge indicators are independent and their means sum to at most $K_{\rm e}n$.
-    For $v\ge0$, their conditional moment generating function satisfies
+    Then conditional on the prescribed latent replica, the edge indicators are independent and their means sum to at most $K_{\e} n$.
+    For $v \ge 0$, the conditional moment generating function thus satisfies
     \[
-        \E{\e^{vM}\mid\text{latent assignment}}
-        =\prod_{i<j}\ab(1+p_{ij}(\e^v-1))
-        \le\exp\ab(K_{\rm e}n(\e^v-1)).
+        \E{\e^{vM} \mid \text{prescribed latent replica}} \le \exp\ab(K_{\e} n\ab(\e^v - 1)).
     \]
-    Since $\id{M>Cn}\le\e^{M-Cn}$, taking $v=s+1$ and then averaging the latent assignment proves \eqref{eq:truncation-weighted-edge-tail}.
+    Note that $id{M > Cn} \le \e^{M - Cn}$.
+    Taking $v = s + 1$ and averaging all latent assignments, we finally conclude \eqref{eq:truncation-weighted-edge-tail} and thus the whole lemma.
 \end{proof}
 
 \subsection{A fixed graph event and the three real truncation errors}
