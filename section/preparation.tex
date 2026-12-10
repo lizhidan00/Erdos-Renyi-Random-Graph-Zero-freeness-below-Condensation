@@ -65,6 +65,199 @@ The mutual information is defined as
     \sfI(X; Y) = \KL{\Law(X, Y)}{\Law(X) \otimes \Law(Y)}.
 \]
 
+\subsubsection*{Complex analysis}
+We record the complex-analytic tools used for the functional limits in
+\Cref{sec:zero-freeness,sec:proper-coloring} and the logarithmic interpolation
+in \Cref{sec:polynomial-interpolation}.
+A \emph{domain} $U\subset\mathbb C$ is a nonempty connected open set, and
+$\operatorname{Hol}(U)$ denotes the space of holomorphic functions on $U$.
+For $r>0$, write $D(c,r)=\{z\in\mathbb C:|z-c|<r\}$, and write $K\Subset U$ when $K$ is a
+compact subset of $U$.
+Convergence \emph{locally uniformly} means uniform convergence on every
+$K\Subset U$.
+
+\begin{theorem}[Cauchy's formula and estimates]\label{thm:prelim-cauchy}
+    Let $f\in\operatorname{Hol}(U)$ and $\overline{D(c,R)}\subset U$.
+    For every integer $m\ge0$ and $z\in D(c,R)$,
+    \[
+        f^{(m)}(z)=\frac{m!}{2\pi\mathrm i}
+            \int_{|\zeta-c|=R}\frac{f(\zeta)}{(\zeta-z)^{m+1}}\,\d\zeta,
+    \]
+    where the circle is oriented counterclockwise. In particular,
+    \[
+        |f^{(m)}(c)|\le\frac{m!}{R^m}
+            \max_{|\zeta-c|=R}|f(\zeta)|.
+    \]
+    If $f$ is holomorphic on $D(c,R)$, then
+    $f(z)=\sum_{m\ge0}f^{(m)}(c)(z-c)^m/m!$, with uniform convergence
+    on every closed disk $\overline{D(c,r)}$, $r<R$.
+\end{theorem}
+These are the disk forms of Cauchy's integral formula and its consequences;
+see \cite[Chapter~2, Theorems~4.1 and~4.4 and Corollaries~4.2--4.3]{SteinShakarchi2003}.
+
+\begin{theorem}[Locally uniform limits and uniqueness]
+\label{thm:prelim-holomorphic-limits}
+    Let $U$ be a domain.
+    \begin{enumerate}[label=(\roman*),beginpenalty=10000]
+        \item If $f_n\in\operatorname{Hol}(U)$ converges locally uniformly
+        to $f$, then $f\in\operatorname{Hol}(U)$ and, for every fixed
+        $m\ge0$, $f_n^{(m)}\to f^{(m)}$ locally uniformly.
+        In particular, a series $\sum_j g_j$ of holomorphic functions
+        defines a holomorphic function if
+        $\sum_j\sup_K|g_j|<\infty$ for every $K\Subset U$.
+        \item If $f,g\in\operatorname{Hol}(U)$ agree on a set having an
+        accumulation point in $U$, then $f=g$ on $U$.
+    \end{enumerate}
+\end{theorem}
+Part~(i) is the locally uniform convergence theorem, including convergence
+of derivatives \cite[Chapter~2, Theorems~5.2--5.3]{SteinShakarchi2003};
+part~(ii) is the identity theorem
+\cite[Chapter~2, Theorem~4.8 and Corollary~4.9]{SteinShakarchi2003}.
+Thus point evaluations and Taylor-coefficient evaluations are continuous
+on $\operatorname{Hol}(U)$ in the locally uniform topology.
+For random holomorphic functions, identifying a law requires joint
+evaluation laws and a measurable reconstruction argument; the deterministic
+identity theorem alone does not establish equality of probability laws.
+We give that argument in \Cref{lem:holomorphic-cycle-convergence}.
+
+\begin{lemma}[Area mean bound]\label{lem:prelim-area-mean}
+    Let $f\in\operatorname{Hol}(U)$ and $\overline{D(z,r)}\subset U$.
+    With $A$ denoting planar Lebesgue measure,
+    \[
+        |f(z)|^2\le\frac1{\pi r^2}\int_{D(z,r)}|f(u)|^2\,\d A(u).
+    \]
+    Consequently, if $K\Subset U$, $\varepsilon>0$, and its closed $\varepsilon$-neighborhood
+    $K^\varepsilon=\{u:\operatorname{dist}(u,K)\le\varepsilon\}$ is
+    contained in $U$, then
+    \begin{equation}\label{eq:prelim-area-supremum}
+        \sup_{z\in K}|f(z)|^2
+        \le\frac1{\pi\varepsilon^2}
+            \int_{K^\varepsilon}|f(u)|^2\,\d A(u).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Expand $f(z+u)=\sum_{j\ge0}b_j u^j$. Orthogonality on circles gives
+    \[
+        \frac1{2\pi}\int_0^{2\pi}|f(z+s\e^{\mathrm i\theta})|^2\,\d\theta
+        =\sum_{j\ge0}|b_j|^2s^{2j}\ge|b_0|^2=|f(z)|^2.
+    \]
+    Integrating against $2s\,\d s/r^2$ for $0<s<r$ proves the first
+    inequality. For each $z\in K$, the disk $D(z,\varepsilon)$ lies
+    in $K^\varepsilon$, which proves the second.
+    This is also the $p=2$ case of \cite[Lemma~2.6]{Shirai2012}.
+\end{proof}
+
+Equip $\operatorname{Hol}(U)$ with the locally uniform topology and its
+Borel sigma-field. Choose nonempty compact sets $K_j\Subset U$ with
+$K_j\subset\operatorname{int}K_{j+1}$ and $\bigcup_j K_j=U$.
+Such a sequence is a \emph{compact exhaustion}; every compact subset of
+$U$ is contained in some $K_j$. A compatible complete metric is
+\[
+    d_U(f,g)=\sum_{j\ge1}2^{-j}
+        \min\{1,\sup_{z\in K_j}|f(z)-g(z)|\}.
+\]
+This space is separable, hence Polish; see \cite[Section~2]{Shirai2012}.
+Here a random holomorphic function means a measurable random element of
+this space.
+
+\begin{theorem}[Montel's theorem]\label{thm:prelim-montel}
+    A family $\mathcal F\subset\operatorname{Hol}(U)$ satisfying
+    \[
+        \sup_{f\in\mathcal F}\sup_{z\in K}|f(z)|<\infty
+        \qquad\text{for every }K\Subset U
+    \]
+    is relatively compact in the locally uniform topology: every sequence
+    in $\mathcal F$ has a subsequence converging locally uniformly to a
+    holomorphic function. If $\mathcal F$ is also closed in this topology,
+    then it is compact.
+\end{theorem}
+See \cite[Chapter~8, Theorem~3.3]{SteinShakarchi2003}.
+Cauchy's derivative estimates give equicontinuity on compact subsets;
+Arzel\`a--Ascoli and a diagonal extraction then give this form of the theorem.
+
+\begin{corollary}[Tightness from local second moments]
+\label{cor:prelim-holomorphic-tightness}
+    Let $F_n$ be random holomorphic functions on $U$, possibly defined on
+    different probability spaces. Their laws are tight in
+    $\operatorname{Hol}(U)$ provided that for every $K\Subset U$,
+    \[
+        \sup_n\sup_{z\in K}\E{|F_n(z)|^2}<\infty.
+    \]
+\end{corollary}
+\begin{proof}
+    \Cref{lem:prelim-area-mean} and Tonelli's theorem imply
+    $B_j\defeq\sup_n\E{\sup_{K_j}|F_n|^2}<\infty$ on each member
+    of a compact exhaustion. Given $\eta>0$, choose $M_j>0$ with
+    $B_j/M_j^2\le\eta2^{-j}$. By \Cref{thm:prelim-montel}, the closed set
+    \[
+        \mathcal H_\eta=\{f\in\operatorname{Hol}(U):
+            \sup_{K_j}|f|\le M_j\text{ for every }j\ge1\}
+    \]
+    is compact. Markov's inequality and a union bound yield
+    $\Pr{F_n\notin\mathcal H_\eta}\le\eta$ for every $n$.
+    This proves tightness. See also \cite[Proposition~2.5]{Shirai2012}.
+\end{proof}
+
+\begin{theorem}[A normalized holomorphic logarithm]
+\label{thm:prelim-holomorphic-log}
+    Let $U$ be a simply connected domain and $f\in\operatorname{Hol}(U)$ be
+    nowhere zero. Given $c\in U$ and $b\in\mathbb C$ with $\e^b=f(c)$,
+    there is a unique $\ell\in\operatorname{Hol}(U)$ such that
+    $\e^{\ell(z)}=f(z)$ on $U$ and $\ell(c)=b$. Moreover,
+    \[
+        \ell(z)=b+\int_c^z\frac{f'(u)}{f(u)}\,\d u,
+    \]
+    where the integral along a piecewise smooth path in $U$ is independent
+    of the chosen path.
+\end{theorem}
+See \cite[Chapter~3, Theorem~6.2]{SteinShakarchi2003}.
+We use the branch of $\log v$ on $\Re v>0$ which is real for $v>0$,
+and define powers using that branch when needed.
+In particular, the branch of $\log(1+u)$ vanishing at $u=0$ satisfies
+\begin{equation}\label{eq:prelim-log-remainder}
+    \log(1+u)=\sum_{j\ge1}\frac{(-1)^{j+1}u^j}{j},\qquad
+    |\log(1+u)-u|\le\frac{|u|^2}{2(1-\kappa)}
+    \quad (|u|\le\kappa<1).
+\end{equation}
+The remainder bound follows by summing the absolute values of the terms
+of degree at least two. For a polynomial $Q$ with $Q(0)=1$ and no zeros
+on a disk centered at zero, the theorem fixes the analytic branch
+$\log Q(0)=0$ used in \Cref{lem:interpolation-log-tail}.
+The formal power series $\log Q$ used for coefficient computations is
+defined from $Q(0)=1$ alone; on a zero-free disk it is the Taylor series
+of this analytic branch.
+
+\begin{lemma}[Minimum modulus on a compact set]
+\label{lem:prelim-minimum-modulus}
+    For a nonempty $K\Subset U$, define $m_K(f)=\min_{z\in K}|f(z)|$.
+    For any continuous $f,g$ on $K$,
+    \[
+        |m_K(f)-m_K(g)|\le\sup_{z\in K}|f(z)-g(z)|.
+    \]
+    In particular, $m_K$ is continuous on $\operatorname{Hol}(U)$ and
+    $m_K(f)>0$ whenever $f$ has no zero on $K$.
+    If $F_n\dlimit F$ in $\operatorname{Hol}(U)$ and $F$ is almost surely
+    nowhere zero on $U$, then for every fixed nonempty $K\Subset U$,
+    \[
+        \Pr{F_n(z)\ne0\text{ for every }z\in K}\longrightarrow1.
+    \]
+\end{lemma}
+\begin{proof}
+    The reverse triangle inequality proves the displayed Lipschitz bound;
+    compactness gives the positive minimum for a nonvanishing function.
+    The continuous mapping theorem yields
+    \[
+        m_K(F_n)\dlimit m_K(F).
+    \]
+    The closed-set form of Portmanteau gives
+    \[
+        \limsup_{n\to\infty}\Pr{m_K(F_n)=0}
+        \le\Pr{m_K(F)=0}=0;
+    \]
+    see \cite[Theorems~2.1 and~2.7]{Billingsley1999}.
+    This conclusion concerns each fixed compact subset of $U$.
+\end{proof}
+
 \subsection{Set parameters and reformulation}
 For analysis, we set related parameters:
 \[

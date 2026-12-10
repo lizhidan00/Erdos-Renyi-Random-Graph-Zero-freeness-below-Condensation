@@ -92,7 +92,7 @@ We first state the analytic limit of $W_L$ on $\overline \Omega$ and some relate
     \end{aligned}
     \end{equation}
     Tonelli's theorem implies that both sums of absolute supremum norms are finite almost surely.
-    Their sums are therefore holomorphic on $\Omega$, and exponentiating proves uniform convergence of \eqref{eq:finite-compensated-cycle-product} to \eqref{eq:analytic-cycle-limit}.
+    By \Cref{thm:prelim-holomorphic-limits}, their sums are holomorphic on $\Omega$, and exponentiating proves uniform convergence of \eqref{eq:finite-compensated-cycle-product} to \eqref{eq:analytic-cycle-limit}.
     Since $a$ is nowhere zero, the same holds for $W$.
     On $I$, $a(x)>0$, $1+\delta_\iota(x)>0$, and every term in the limiting exponent is real and finite; hence $W(x)>0$.
     On the exceptional null set define $W=a$.
@@ -335,7 +335,7 @@ Its existence uses only $b_n(x)>0$; it does not require $\bbP_n(\calE_n)\to1$.
 
 \subsection{Analytic tightness and identification of the limit}
 
-Let $\operatorname{Hol}(\Omega)$ carry the topology of locally uniform convergence and its Borel sigma-field.
+Let $\operatorname{Hol}(\Omega)$ carry the topology of locally uniform convergence and its Borel sigma-field, as defined in \Cref{sec:preparation}.
 For example, take the compact exhaustion
 \[
     K_j=\set{z:|z-t|\le h(1-1/(j+1))},\qquad j\ge1.
@@ -357,7 +357,7 @@ These standard random-analytic-function preliminaries are also recorded in \cite
     As $n\to\infty$, both $Y_n$ and $P_G$ converge in distribution to $W$ in $\operatorname{Hol}(\Omega)$.
 \end{lemma}
 \begin{proof}
-    We first derive the analytic estimates needed for tightness of $Y_n$.
+    We apply \Cref{cor:prelim-holomorphic-tightness} to $Y_n$, and spell out the area bound and compactness argument in this setting.
     For a compact $K\subset\Omega$, choose $\eps>0$ such that its closed $\eps$-neighborhood $K^\eps$ lies in $\Omega$.
     For $z\in K$ and $0<s\le\eps$, expand
     $f(z+u)=\sum_{k\ge0}c_k u^k$ on a neighborhood of the disk $|u|\le\eps$.
@@ -440,7 +440,7 @@ These standard random-analytic-function preliminaries are also recorded in \cite
 \begin{proof}[Proof of \Cref{thm:local-zero-freeness}]
     The assertion $\bbP_n(\calE_n)\to1$ is \Cref{cor:truncation-event-typical}.
     Fix $0<h'<h$ and let $K=\set{z:|z-t|\le h'}$.
-    For continuous functions on $K$,
+    By \Cref{lem:prelim-minimum-modulus}, for continuous functions on $K$,
     \[
         \abs{\min_{z\in K}|f(z)|-\min_{z\in K}|g(z)|}
         \le\sup_{z\in K}|f(z)-g(z)|.
