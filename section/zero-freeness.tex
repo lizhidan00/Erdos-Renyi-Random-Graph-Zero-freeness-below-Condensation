@@ -10,24 +10,21 @@ To help understand, we briefly introduce the analysis here with three ingredient
     \item First, we construct a nowhere-zero random holomorphic function from compensated Poisson cycle counts.
 
     \item Second, finite-cycle conditional expectations will give joint convergence at real parameters by small-subgraph conditioning which was introduced in \cite{Janson1995} and studied in \cite{BHLLR26,CWZ26} on random regular graphs.
+    The strict positivity of the real limit then proves that $\calE_n$ is typical.
+    
+    \item Finally, local second-moment bounds give analytic tightness, the joint real limits determine the limiting law and the minimum modulus then derives local zero-freeness.
 \end{itemize}
 
-The proof has three parts.
-First, we construct a nowhere-zero random holomorphic function from compensated Poisson cycle counts.
-Second, finite-cycle conditional expectations give joint convergence at real parameters by small-subgraph conditioning \cite{Janson1995}.
-The strict positivity of the real limit then proves that $\calE_n$ is typical under the original graph law.
-Finally, local second-moment bounds give analytic tightness, the joint real limits determine the limiting law, and the minimum modulus yields local zero-freeness.
-We prove each of these steps below, without assuming the typicality of $\calE_n$ in the moment or conditioning arguments.
-
-\begin{theorem}[Local zero-freeness and typicality of the fixed truncation]
-\label{thm:local-zero-freeness}
-    Under the assumptions above, $\bbP_n(\calE_n)\to1$.
-    Moreover, there is a fixed $h>0$ such that, for every fixed $0<h'<h$,
+We formalize the main result in this section as the following theorem.
+\begin{theorem}[Local zero-freeness and typicality of the fixed truncation] \label{thm:local-zero-freeness}
+    Under the assumptions above,
     \[
-        \bbP_n\ab(\calE_n\ \text{and}\
-            P_G(z)\ne0\text{ for every }|z-t|\le h')\longrightarrow1.
+        \bbP_n\ab(\calE_n) \longrightarrow 1.
     \]
-    The constants $h,h'$ are independent of $n$.
+    Moreover, there is a fixed constant $h > 0$ such that for every fixed constant $0 < h' < h$,
+    \[
+        \bbP\ab(\calE_n \land P_G(z) \neq 0 \text{ for every } \abs{z - t} \le h') \longrightarrow 1.
+    \]
 \end{theorem}
 
 We first specify the domain used throughout the proof.
