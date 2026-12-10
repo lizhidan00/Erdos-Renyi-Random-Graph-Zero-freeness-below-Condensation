@@ -61,37 +61,30 @@ and we use $S_\infty$ to denote
     S_\infty(x) = \sum_{\iota \ge 3} \mu_\iota \delta_\iota(x)^2.
 \]
 
-\begin{lemma}[The analytic cycle limit]\label{lem:analytic-cycle-limit}
-    Almost surely, $W_L$ converges uniformly on $\overline\Omega$ to
-    \begin{equation}\label{eq:analytic-cycle-limit}
-    \begin{aligned}
-        W(z)=a(z)\exp\Bigg\{&
-          \sum_{\iota\ge3}(C_\iota-\mu_\iota)\delta_\iota(z)\\
-          &+\sum_{\iota\ge3}C_\iota
-             \big[\log(1+\delta_\iota(z))-\delta_\iota(z)\big]\Bigg\}.
-    \end{aligned}
+We first state the analytic limit of $W_L$ on $\overline \Omega$ and some related properties under $\bbP_\cyc$.
+\begin{lemma}[The analytic cycle limit] \label{lem:analytic-cycle-limit}
+    Almost surely, $W_L$ converges uniformly on $\overline \Omega$ to
+    \begin{equation} \label{eq:analytic-cycle-limit}
+        W(z) = a(z)\exp\ab(\sum_{\iota \ge 3}(C_\iota - \mu_\iota) \delta_\iota(z) + \sum_{\iota \ge 3} C_\iota \ab(\log(1 + \delta_\iota(z)) - \delta_\iota(z))).
     \end{equation}
-    The two series converge absolutely and uniformly there.
-    The function $W$ is holomorphic and nowhere zero on $\Omega$, and $W(x)>0$ for every $x\in I$, almost surely.
-    For each fixed $x\in I$, convergence also holds in $L^2(\bbP_{\rm cyc})$, with
-    \begin{equation}\label{eq:cycle-product-L2}
+    Moreover, the two series converge absolutely and uniformly there.
+    The function $W$ is holomorphic and nowhere zero on $\Omega$, and $W(x) > 0$ for every $x \in I$ almost surely.
+    In addition, for each fixed $x \in I$, convergence also holds in $L^2(\bbP_\cyc)$ with
+    \begin{equation} \label{eq:cycle-product-L2}
     \begin{aligned}
-        \E[\bbP_{\rm cyc}]{W(x)}&=a(x),\qquad
-        \E[\bbP_{\rm cyc}]{W(x)^2}=a(x)^2\e^{S_\infty(x)},\\
-        \E[\bbP_{\rm cyc}]{|W(x)-W_L(x)|^2}
-            &=a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big).
+        \E[\bbP_\cyc]{W(x)} &= a(x), \\
+        \E[\bbP_\cyc]{W(x)^2} &= a(x)^2 \e^{S_\infty(x)},\\
+        \E[\bbP_\cyc]{\abs{W(x)-W_L(x)}^2} &= a(x)^2 \ab(\e^{S_\infty(x)} - \e^{S_L(x)}).
     \end{aligned}
     \end{equation}
 \end{lemma}
 \begin{proof}
-    For every $z\in\overline\Omega$ and $\iota\ge3$,
-    $|\delta_\iota(z)|\le(q-1)r^\iota\le\kappa<1$.
-    Thus $\log(1+\delta_\iota(z))$ is defined by its convergent power series, and
+    By definition of $\delta_\iota(z)$, for every $z \in \overline \Omega$ and $\iota \ge 3$, $\abs{\delta_\iota(z)} \le (q - 1) r^\iota \le \kappa < 1$.
+    Thus $\log(1 + \delta_\iota(z))$ is defined by its convergent power series and
     \[
-        |\log(1+u)-u|\le\frac{|u|^2}{2(1-\kappa)}
-        \qquad(|u|\le\kappa).
+        \forall \abs{u} \le \kappa, \quad \abs{\log(1 + u) - u} \le \frac{\abs{u}^2}{2(1 - \kappa)}.
     \]
-    Using $\E|C_\iota-\mu_\iota|\le\sqrt{\mu_\iota}$ and $\E C_\iota=\mu_\iota$ gives
+    Using $\E{\abs{C_\iota - \mu_\iota}} \le \sqrt{\mu_\iota}$ and $\E{C_\iota} = \mu_\iota$, we have
     \begin{equation}\label{eq:cycle-series-absolute-bounds}
     \begin{aligned}
         \sum_{\iota\ge3}\E[\bbP_{\rm cyc}]{|C_\iota-\mu_\iota|}
