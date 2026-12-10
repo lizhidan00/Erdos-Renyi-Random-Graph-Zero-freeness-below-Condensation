@@ -601,75 +601,63 @@ To extend \Cref{lem:fixed-graph-truncation-real} to a complex disk, we first pro
     In particular, each $Y_n$ is a random polynomial and its first and second moments agree with those of $P_G$ and $H_{G, B}$ up to uniform exponentially small errors on this disk respectively.
 \end{proposition}
 \begin{proof}
-    Positivity at the real anchor is essential to the comparison.
+    We use the positivity on the real anchor to compare their magnitudes.
     Set
     \[
-        L_t\defeq\frac{q-1}{k_-},\qquad k_-=1+(q-1)t>0.
+        L_t \defeq \frac{q - 1}{k_-}, \qquad k_- = 1 + (q - 1)t > 0.
     \]
-    Since $|q\id{a=b}-1|\le q-1$, for all colors and complex $z$,
-    \begin{equation}\label{eq:complex-edge-weight-comparison}
-        |K_z(a,b)|\le K_t(a,b)+(q-1)|z-t|
-        \le\e^{L_t|z-t|}K_t(a,b).
+    Since $\abs{q \id{a = b} - 1} \le q - 1$, for all colors and complex $z$,
+    \begin{equation} \label{eq:complex-edge-weight-comparison}
+        \abs{K_z(a, b)} \le K_t(a, b) + (q - 1)\abs{z - t} \le \e^{L_t \abs{z - t}} K_t(a, b).
     \end{equation}
-    Choose $h>0$ so that $D_h\subset U$, $D_h\cap\mathbb R\subset(-1/(q-1),0)$, and
-    \begin{equation}\label{eq:fixed-truncation-radius-budget}
-        2L_th\le1,\qquad 2L_thC_{\rm e}\le\gamma/2.
+    Choose $h > 0$ so that $D_h \subset U, D_h \cap \mathbb R \subset (-1/(q - 1), 0)$ and
+    \begin{equation} \label{eq:fixed-truncation-radius-budget}
+        2 L_t h \le 1, \qquad 2 L_t h C_{\e} \le \gamma/2.
     \end{equation}
-    Here $U$ is the disk in \Cref{lem:Erdos-Renyi-local-moments}, and $C_{\rm e},\gamma$ were fixed before choosing $h$.
-    All these choices are possible because the parameters and the anchor are fixed.
-    Write $\lambda=L_th$.
-    Taking absolute values term by term in the configuration sums yields, on every graph,
-    \begin{equation}\label{eq:complex-configuration-comparisons}
+    Here we pick $U$ as the very disk in \Cref{lem:Erdos-Renyi-local-moments} and fix $C_{\e}$ and $\gamma$.
+    For simplicity, denote the quantity $L_t h$ by $\lambda$.
+    Then taking absolute values term by term in the summation provides that on every graph
+    \begin{equation} \label{eq:complex-configuration-comparisons}
     \begin{aligned}
-        \sup_{z\in D_h}|P_G(z)|&\le\e^{\lambda M}P,\\
-        \sup_{z,z'\in D_h}|H_{G,B}(z,z')|&\le\e^{2\lambda M}H,\\
-        \sup_{z,z'\in D_h}|P_G(z)P_G(z')-H_{G,B}(z,z')|
-            &\le\e^{2\lambda M}(P^2-H).
+        \sup_{z \in D_h}\abs{P_G(z)} &\le \e^{\lambda M} P, \\
+        \sup_{z, z' \in D_h}\abs{H_{G,B}(z, z')} &\le \e^{2\lambda M} H,\\
+        \sup_{z, z' \in D_h}\abs{P_G(z) P_G(z') - H_{G,B}(z, z')} &\le \e^{2\lambda M}(P^2 - H).
     \end{aligned}
     \end{equation}
-    In the last line, the difference is exactly the sum over spin pairs whose overlap lies outside $B$.
 
-    Since $P_G-Y_n=P_G\id{\calE_n^c}$, the first line gives
+    By definition of $Y_n$, $P_G - Y_n = P_G \id{\calE_n^c}$.
+    Then by the first line of \eqref{eq:complex-configuration-comparisons},
     \[
     \begin{aligned}
-        \E{\sup_{z\in D_h}|P_G(z)-Y_n(z)|}
-        &\le\e^{\lambda C_{\rm e}n}\E{P\id{\calE_n^c}}
-             +\E{\e^{\lambda M}P\id{M>C_{\rm e}n}}\\
-        &\le\e^{\lambda C_{\rm e}n-\gamma n}
-             +a_n(t)\E[\bbQ_{n,t}]{\e^{\lambda M}\id{M>C_{\rm e}n}}\\
-        &\le\e^{-\gamma n/2}+a_n(t)\e^{-2n}.
+        \E{\sup_{z \in D_h} \abs{P_G(z) - Y_n(z)}} &\le \e^{\lambda C_{\e} n} \E{P \id{\calE_n^c}} + \E{\e^{\lambda M} P \id{M > C_{\e} n}} \\
+        &\le \e^{\lambda C_{\e}n - \gamma n} + a_n(t) \E[\bbQ_{n, t}]{\e^{\lambda M} \id{M > C_{\e} n}} \\
+        &\le \e^{-\gamma n/2} + a_n(t)\e^{-2n}.
     \end{aligned}
     \]
-    We used \eqref{eq:three-real-truncation-errors} on the edge cap and the weighted, rather than unweighted, tail \eqref{eq:truncation-weighted-edge-tail} beyond the cap; \eqref{eq:fixed-truncation-radius-budget} ensures $\lambda\le1$.
+    Here we use \eqref{eq:three-real-truncation-errors} on the edge cap and the weighted tail \eqref{eq:truncation-weighted-edge-tail} beyond the cap and by \eqref{eq:fixed-truncation-radius-budget}, $\lambda \le 1$.
 
-    For the pair error, the graphwise identity
+    For the pair error, the graph-wise identity
     \[
-    \begin{aligned}
-        Y_n(z)Y_n(z')-H_{G,B}(z,z')
-        ={}&\id{\calE_n}\big(P_G(z)P_G(z')-H_{G,B}(z,z')\big)\\
-           &-\id{\calE_n^c}H_{G,B}(z,z')
-    \end{aligned}
+        Y_n(z) Y_n(z') - H_{G, B}(z, z') = \id{\calE_n} \ab(P_G(z) P_G(z') - H_{G, B}(z, z')) - \id{\calE_n^c} H_{G, B}(z, z')
     \]
     separates the surviving noncentral pairs from the lost central pairs.
     The first term always lies under the edge cap.
-    Applying \eqref{eq:complex-configuration-comparisons} to both terms, and splitting the second at the cap, gives
+    Apply \eqref{eq:complex-configuration-comparisons} to both terms and split the second at the cap.
+    Then we have
     \[
     \begin{aligned}
-        &\E{\sup_{z,z'\in D_h}|Y_n(z)Y_n(z')-H_{G,B}(z,z')|}\\
-        &\quad\le\e^{2\lambda C_{\rm e}n}
-             \ab(\E{(P^2-H)\id{\calE_n}}+\E{H\id{\calE_n^c}})
-             +\E{\e^{2\lambda M}H\id{M>C_{\rm e}n}}\\
-        &\quad\le\e^{-\gamma n/2}
-             +b_{n,B}\E[\bbQ_{n,B}]{\e^{2\lambda M}\id{M>C_{\rm e}n}}\\
-        &\quad\le\e^{-\gamma n/2}+b_{n,B}\e^{-2n}.
+        &\symbolwidth \E{\sup_{z, z' \in D_h} \abs{Y_n(z) Y_n(z') - H_{G, B}(z, z')}} \\
+        &\le \e^{2 \lambda C_{\e} n} \ab(\E{(P^2 - H) \id{\calE_n}} + \E{H \id{\calE_n^c}}) + \E{\e^{2 \lambda M} H \id{M > C_{\e}n}} \\
+        &\le \e^{-\gamma n/2} + b_{n, B} \E[\bbQ_{n, B}]{\e^{2\lambda M} \id{M > C_{\e}n}}\\
+        &\le \e^{-\gamma n/2} + b_{n, B} \e^{-2n}.
     \end{aligned}
     \]
-    This time $2\lambda\le1$ allows the same weighted edge-tail estimate.
-    Boundedness of both normalizers proves the two asserted bounds with $c=\gamma/2$ and a fixed $C_1$.
-    In particular, no estimate on $\E{P^2\id{M>C_{\rm e}n}}$ is used.
-    Finally, $\calE_n$ is chosen solely from $G,t,B,\alpha,C_{\rm e}$, so multiplication by its indicator preserves polynomiality in $z$.
+    This time $2\lambda \le 1$ allows the same weighted edge-tail estimate.
+    Combined with boundedness of both normalizers, this estimate proves the two asserted bounds with $c = \gamma/2$ and a fixed $C_1 > 0$.
+    Finally, $\calE_n$ is chosen solely from $G, t, B, \alpha, C_{\e}$ and thus multiplication by its indicator preserves polynomiality in $z$.
 \end{proof}
 
+As a corollary, we calculate the moments of the truncated polynomial as following.
 \begin{corollary}[Moments of the truncated polynomial]
 \label{cor:fixed-truncation-moments}
     Uniformly for $z,z'\in D_h$,
