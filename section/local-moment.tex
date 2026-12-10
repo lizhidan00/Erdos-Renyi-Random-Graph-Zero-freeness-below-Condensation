@@ -658,48 +658,41 @@ To extend \Cref{lem:fixed-graph-truncation-real} to a complex disk, we first pro
 \end{proof}
 
 As a corollary, we calculate the moments of the truncated polynomial as following.
-\begin{corollary}[Moments of the truncated polynomial]
-\label{cor:fixed-truncation-moments}
-    Uniformly for $z,z'\in D_h$,
+\begin{corollary}[Moments of the truncated polynomial] \label{cor:fixed-truncation-moments}
+    Inherit the assumptions and notations from \Cref{prop:fixed-graph-complex-truncation}.
+    Uniformly for $z, z' \in D_h$,
     \[
     \begin{aligned}
-        \E{Y_n(z)}&\longrightarrow a(z),\\
-        \E{Y_n(z)Y_n(z')}&\longrightarrow
-          a(z)a(z')\exp\ab(\sum_{\iota\ge3}\mu_\iota\delta_\iota(z)\delta_\iota(z')).
+        \E{Y_n(z)} &\longrightarrow a(z), \\
+        \E{Y_n(z) Y_n(z')} &\longrightarrow a(z) a(z') \exp\ab(\sum_{\iota \ge 3} \mu_\iota \delta_\iota(z) \delta_\iota(z')).
     \end{aligned}
     \]
-    The mixed cycle-moment limit \eqref{eq:ER-cycle-mixed-moments} also holds with $P_G(x)$ replaced by $Y_n(x)$, uniformly for $x\in D_h$ and with the same denominator $a_n(x)$.
-    Moreover, $\sup_{z\in D_h}\E{|Y_n(z)|^2}$ is bounded for all sufficiently large $n$.
+    In addition, the mixed cycle-moment limit \eqref{eq:ER-cycle-mixed-moments} also holds with $P_G(x)$ replaced by $Y_n(x)$ uniformly for $x \in D_h$ and with the same denominator $a_n(x)$.
+    Moreover, $\sup_{z \in D_h} \E{\abs{Y_n(z)}^2} < \infty$ for all sufficiently large $n$.
 \end{corollary}
 \begin{proof}
-    The first two statements follow from \Cref{lem:Erdos-Renyi-local-moments,prop:fixed-graph-complex-truncation}, since $D_h$ is a compact subset of $U$.
-    For the cycle statement, fix $L,k_3,\ldots,k_L$, and put
+    \Cref{lem:Erdos-Renyi-local-moments,prop:fixed-graph-complex-truncation} provide the first two statements since $D_h$ is a compact subset of $U$.
+    To show the cycle statement, we fix $L, k_3, \ldots, K_L$ and write
     \[
-        F_n=\prod_{\iota=3}^L(X_\iota)_{k_\iota},\qquad
-        s_0=\sum_{\iota=3}^L\iota k_\iota.
+        F_n \defeq \prod_{\iota = 3}^L L(X_\iota)_{k_\iota}, \qquad s_0 \defeq \sum_{\iota = 3}^L \iota \cdot k_\iota.
     \]
-    Deterministically, $0\le F_n\le n^{s_0}$, so
+    Then $F_n \in [0, n^{s_0}]$ for every $n$ and thus for all sufficiently large $n$,
     \[
-        \sup_{x\in D_h}\abs{\E{(P_G(x)-Y_n(x))F_n}}
-        \le n^{s_0}\E{\sup_{x\in D_h}|P_G(x)-Y_n(x)|}
-        =O(\e^{-cn/2}).
+        \sup_{x \in D_h} \abs{\E{\ab(P_G(x) - Y_n(x)) F_n}} \le n^{s_0} \E{\sup_{x \in D_h} \abs{P_G(x) - Y_n(x)}} = O\ab(\e^{-cn/2})
     \]
-    The denominator $a_n(x)$ is uniformly bounded away from zero on $D_h$ for large $n$, which proves the claimed transfer.
-    Finally, $D_h$ is invariant under complex conjugation and $Y_n$ has real coefficients.
-    Taking $z'=\overline z$ in the second-moment limit therefore gives a uniform bound on $\E{|Y_n(z)|^2}$ for all sufficiently large $n$.
+    where $c > 0$ is some constant.
+    The denominator $a_n(x)$ is uniformly bounded away from zero on the compact set $D_h$ for all sufficiently large $n$ and thus we conclude the claimed transfer.
+    Finally, observe that $D_h$ is invariant under complex conjugation and $Y_n$ has real coefficients.
+    Taking $z' = \overline z$ in the second-moment limit therefore gives a uniform bound on $\E{\abs{Y_n(z)}^2}$ for all sufficiently large $n$ and proves this corollary.
 \end{proof}
 
-\begin{remark}[Weighted mass versus graph probability]
-    The estimates above control the lost mass under both planted laws.
-    They do not, by themselves, establish $\bbP_n(\calE_n)\to1$, because $P_G(t)$ can be small on excluded graphs.
-    What follows directly from Cauchy--Schwarz is
+\begin{remark}
+    The above estimates control the lost mass under both planted laws.
+    We remark here that they do not directly establish $\bbP_n(\calE_n) \to 1$ since $P_G(t)$ can be small on excluded graphs.
+    What it implies is, by Cauchy-Schwarz inequality,
     \[
-        \liminf_{n\to\infty}\bbP_n(\calE_n)
-        \ge\lim_{n\to\infty}\frac{(\E{Y_n(t)})^2}{\E{Y_n(t)^2}}
-        =\frac{a(t)^2}{b_B(t)}
-        =\exp\ab(-\sum_{\iota\ge3}\mu_\iota\delta_\iota(t)^2)>0.
+        \liminf_{n \to \infty} \bbP_n\ab(\calE_n) \ge \lim_{n \to \infty} \frac{\E{Y_n(t)}^2}{\E{Y_n(t)^2}} = \frac{a(t)^2}{b_B(t)} = \exp\ab(-\sum_{\iota \ge 3} \mu_\iota \delta_\iota(t)^2) > 0.
     \]
-    To strengthen this to convergence to one, it suffices to prove, in the subsequent small-subgraph-conditioning argument, that $Y_n(t)$ converges in distribution to an almost surely positive random variable.
-    Indeed, $\calE_n^c=\set{Y_n(t)=0}$ since $P_G(t)>0$ on every graph, and the closed-set inequality then gives $\bbP_n(\calE_n^c)\to0$.
-    No such unweighted high-probability statement is used in the truncation proofs above.
+    To strengthen this convergence to $1$, it suffices to prove that in the subsequent small-subgraph conditioning, $Y_n(t)$ converges in distribution to an almost surely positive random variable.
+    Then $\calE_n^c = \set{Y_n(t) = 0}$ by the fact $P_G(t) > 0$ on every graph and the closed-set inequality provides $\bbP_n(\calE_n^c) \to 0$.
 \end{remark}
