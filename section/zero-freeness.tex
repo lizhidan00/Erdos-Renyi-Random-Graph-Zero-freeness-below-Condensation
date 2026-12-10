@@ -85,16 +85,10 @@ We first state the analytic limit of $W_L$ on $\overline \Omega$ and some relate
         \forall \abs{u} \le \kappa, \quad \abs{\log(1 + u) - u} \le \frac{\abs{u}^2}{2(1 - \kappa)}.
     \]
     Using $\E{\abs{C_\iota - \mu_\iota}} \le \sqrt{\mu_\iota}$ and $\E{C_\iota} = \mu_\iota$, we have
-    \begin{equation}\label{eq:cycle-series-absolute-bounds}
+    \begin{equation} \label{eq:cycle-series-absolute-bounds}
     \begin{aligned}
-        \sum_{\iota\ge3}\E[\bbP_{\rm cyc}]{|C_\iota-\mu_\iota|}
-                   \sup_{\overline\Omega}|\delta_\iota|
-        &\le(q-1)\sum_{\iota\ge3}
-                      \frac{(\sqrt d\,r)^\iota}{\sqrt{2\iota}}<\infty,\\
-        \sum_{\iota\ge3}\E[\bbP_{\rm cyc}]{C_\iota}
-                   \sup_{\overline\Omega}|\log(1+\delta_\iota)-\delta_\iota|
-        &\le\frac{(q-1)^2}{4(1-\kappa)}
-                      \sum_{\iota\ge3}\frac{\vartheta^\iota}{\iota}<\infty.
+        \sum_{\iota \ge 3}\E[\bbP_\cyc]{\abs{C_\iota - \mu_\iota}} \sup_{\overline \Omega} \abs{\delta_\iota} &\le (q - 1) \sum_{\iota \ge 3} \frac{(\sqrt{d} r)^\iota}{\sqrt{2\iota}} < \infty, \\
+        \sum_{\iota \ge 3} \E[\bbP_\cyc]{C_\iota} \sup_{\overline \Omega} \abs{\log(1 + \delta_\iota) - \delta_\iota} &\le \frac{(q - 1)^2}{4(1 - \kappa)} \sum_{\iota \ge 3} \frac{\vartheta^\iota}{\iota} < \infty.
     \end{aligned}
     \end{equation}
     Tonelli's theorem implies that both sums of absolute supremum norms are finite almost surely.
