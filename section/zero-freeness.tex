@@ -45,20 +45,20 @@ For convenience, write
 In addition, the graph event $\calE_n$ remains the same when this analytic domain is reduced and we declare here that all logarithms in $a(z)$ retain the branch specified in \eqref{eq:local-moment-parameters}.
 
 \subsection{The compensated Poisson cycle limit}
-
-On an auxiliary probability space with law $\bbP_{\rm cyc}$, let
-$C_\iota$, $\iota\ge3$, be independent Poisson variables with means
-$\mu_\iota=d^\iota/(2\iota)$.
-Recall $\delta_\iota(z)=(q-1)z^\iota$, and define the compensated finite products
-\begin{equation}\label{eq:finite-compensated-cycle-product}
-    W_L(z)\defeq a(z)\prod_{\iota=3}^L
-           (1+\delta_\iota(z))^{C_\iota}
-           \exp(-\mu_\iota\delta_\iota(z)),\qquad L\ge3.
+We define an auxiliary probability law $\bbP_\cyc$ as following.
+For every positive integer $\iota \ge 3$, let $C_\iota$ be the independent Poisson variables with means $\mu_\iota = d^\iota/(2\iota)$.
+Recall $\delta_\iota(z) = (q - 1) z^\iota$.
+Define the compensated finite products
+\begin{equation} \label{eq:finite-compensated-cycle-product}
+    \forall L \ge 3, \quad W_L(z) \defeq a(z) \prod_{\iota = 3}^L \ab(1 + \delta_\iota(z))^{C_\iota} \exp\ab(-\mu_\iota\delta_\iota(z)).
 \end{equation}
-For $x\in I$, also put
+Additionally, define the function $S_L$ on $I$ as
 \[
-    S_L(x)=\sum_{\iota=3}^L\mu_\iota\delta_\iota(x)^2,
-    \qquad S_\infty(x)=\sum_{\iota\ge3}\mu_\iota\delta_\iota(x)^2.
+    S_L(x) \defeq \sum_{\iota = 3}^L \mu_\iota \delta_\iota(x)^2
+\]
+and we use $S_\infty$ to denote
+\[
+    S_\infty(x) = \sum_{\iota \ge 3} \mu_\iota \delta_\iota(x)^2.
 \]
 
 \begin{lemma}[The analytic cycle limit]\label{lem:analytic-cycle-limit}
