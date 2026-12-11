@@ -171,46 +171,38 @@ For completeness, we state the proof here and suggest to refer \cite[Proposition
 
 Now we consider the logarithmic functional of holomorphic functions, which is formally stated in \cite[Chapter 3, Theorem 6.2]{SS03}.
 \begin{theorem}[A normalized holomorphic logarithm] \label{thm:prelim-holomorphic-log}
-    Let $U$ be a simply connected domain and $f \in \Hol(U)$ be
-    nowhere zero. Given $c\in U$ and $b\in\mathbb C$ with $\e^b=f(c)$,
-    there is a unique $\ell\in\operatorname{Hol}(U)$ such that
-    $\e^{\ell(z)}=f(z)$ on $U$ and $\ell(c)=b$. Moreover,
+    Let $U$ be a simply connected domain and $f \in \Hol(U)$ be nowhere zero.
+    Given $c \in U$ and $b \in \mathbb C$ with $\e^b = f(c)$, there is a unique $\ell \in \Hol(U)$ such that $\e^{\ell(z)} = f(z)$ on $U$ and $\ell(c) = b$.
+    Moreover,
     \[
-        \ell(z)=b+\int_c^z\frac{f'(u)}{f(u)}\,\d u,
+        \ell(z) = b + \int_c^z \frac{f'(u)}{f(u)} \d{u},
     \]
-    where the integral along a piecewise smooth path in $U$ is independent
-    of the chosen path.
+    where the integral along a piecewise smooth path in $U$ is independent of the chosen path.
 \end{theorem}
-See \cite[Chapter~3, Theorem~6.2]{SS03}.
-We use the branch of $\log v$ on $\Re v>0$ which is real for $v>0$,
-and define powers using that branch when needed.
-In particular, the branch of $\log(1+u)$ vanishing at $u=0$ satisfies
-\begin{equation}\label{eq:prelim-log-remainder}
-    \log(1+u)=\sum_{j\ge1}\frac{(-1)^{j+1}u^j}{j},\qquad
-    |\log(1+u)-u|\le\frac{|u|^2}{2(1-\kappa)}
-    \quad (|u|\le\kappa<1).
-\end{equation}
-The remainder bound follows by summing the absolute values of the terms
-of degree at least two. For a polynomial $Q$ with $Q(0)=1$ and no zeros
-on a disk centered at zero, the theorem fixes the analytic branch
-$\log Q(0)=0$ used in \Cref{lem:interpolation-log-tail}.
-The formal power series $\log Q$ used for coefficient computations is
-defined from $Q(0)=1$ alone; on a zero-free disk it is the Taylor series
-of this analytic branch.
 
-\begin{lemma}[Minimum modulus on a compact set]
-\label{lem:prelim-minimum-modulus}
-    For a nonempty $K\Subset U$, define $m_K(f)=\min_{z\in K}|f(z)|$.
-    For any continuous $f,g$ on $K$,
+We use the branch of $\log v$ on $\Re v > 0$ which is real for $v > 0$ and define powers using that branch when needed.
+In particular, the branch of $\log(1 + u)$ vanishing at $u = 0$ satisfies
+\begin{equation} \label{eq:prelim-log-remainder}
+    \forall \abs{u} \le \kappa < 1, \quad \log(1 + u) = \sum_{j \ge 1} \frac{(-1)^{j + 1} u^j}{j}, \qquad \abs{\log(1 + u) - u} \le \frac{\abs{u}^2}{2(1 - \kappa)}.
+\end{equation}
+The remainder bound follows by summing the absolute values of the terms of degree at least two. For a polynomial $Q$ with $Q(0) = 1$ and no zeros on a disk centered at zero, the theorem fixes the analytic branch
+$\log Q(0) = 0$ used in \Cref{lem:interpolation-log-tail}.
+The formal power series $\log Q$ used for coefficient computations is defined from $Q(0) = 1$ alone; on a zero-free disk it is the Taylor series of this analytic branch.
+
+Lastly we investigate the minimum modulus on a compact set for holomorphic functions.
+\begin{lemma}[Minimum modulus on a compact set] \label{lem:prelim-minimum-modulus}
+    For a nonempty $K \Subset U$, define
     \[
-        |m_K(f)-m_K(g)|\le\sup_{z\in K}|f(z)-g(z)|.
+        m_K(f) \defeq \min_{z \in K} \abs{f(z)}.
     \]
-    In particular, $m_K$ is continuous on $\operatorname{Hol}(U)$ and
-    $m_K(f)>0$ whenever $f$ has no zero on $K$.
-    If $F_n\dlimit F$ in $\operatorname{Hol}(U)$ and $F$ is almost surely
-    nowhere zero on $U$, then for every fixed nonempty $K\Subset U$,
+    For any continuous $f, g$ on $K$,
     \[
-        \Pr{F_n(z)\ne0\text{ for every }z\in K}\longrightarrow1.
+        \abs{m_K(f) - m_K(g)} \le \sup_{z \in K} \abs{f(z) - g(z)}.
+    \]
+    In particular, $m_K$ is continuous on $\Hol(U)$ and $m_K(f) > 0$ whenever $f$ has no zero on $K$.
+    If $F_n \dlimit F$ in $\Hol(U)$ and $F$ is almost surely nowhere zero on $U$, then for every fixed nonempty $K \Subset U$,
+    \[
+        \Pr{F_n(z) \ne 0 \text{ for every } z \in K} \longrightarrow 1.
     \]
 \end{lemma}
 \begin{proof}
