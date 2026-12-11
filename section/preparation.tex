@@ -103,26 +103,20 @@ Next, we state the following theorem to verify the locally uniform limits and un
 \end{theorem}
 For further reading, the first item is the locally uniform convergence theorem including that of derivatives \cite[Chapter 2, Theorem 5.2-5.3]{SS03}.
 The second part is the identity theorem \cite[Chapter 2, Theorem 4.8 and Corollary 4.9]{SS03}.
-Thus point evaluations and Taylor-coefficient evaluations are continuous
-on $\operatorname{Hol}(U)$ in the locally uniform topology.
-For random holomorphic functions, identifying a law requires joint
-evaluation laws and a measurable reconstruction argument; the deterministic
-identity theorem alone does not establish equality of probability laws.
+An immediate result of \Cref{thm:prelim-holomorphic-limits} is that point evaluations and Taylor-coefficients evaluations are continuous on $\Hol(U)$ in the locally uniform topology.
+Also we mention here that for random holomorphic functions, identifying a law requires joint evaluation laws and a measurable reconstruction argument but the deterministic identity theorem alone does not establish equality of probability laws.
 We give that argument in \Cref{lem:holomorphic-cycle-convergence}.
 
-\begin{lemma}[Area mean bound]\label{lem:prelim-area-mean}
-    Let $f\in\operatorname{Hol}(U)$ and $\overline{D(z,r)}\subset U$.
-    With $A$ denoting planar Lebesgue measure,
+The following technical lemma bounds the area mean of a holomorphic function.
+\begin{lemma} \label{lem:prelim-area-mean}
+    Let $f \in \Hol(U), \overline{D(z, r)} \subset U$, and $A$ denote planer Lebesgue measure.
+    Then
     \[
-        |f(z)|^2\le\frac1{\pi r^2}\int_{D(z,r)}|f(u)|^2\,\d A(u).
+        \abs{f(z)}^2 \le \frac{1}{\pi r^2} \int_{D(z, r)}\abs{f(u)}^2 \d A(u).
     \]
-    Consequently, if $K\Subset U$, $\varepsilon>0$, and its closed $\varepsilon$-neighborhood
-    $K^\varepsilon=\{u:\operatorname{dist}(u,K)\le\varepsilon\}$ is
-    contained in $U$, then
-    \begin{equation}\label{eq:prelim-area-supremum}
-        \sup_{z\in K}|f(z)|^2
-        \le\frac1{\pi\varepsilon^2}
-            \int_{K^\varepsilon}|f(u)|^2\,\d A(u).
+    Consequently, if $K \Subset U, \eps > 0$ and its closed $\eps$-neighborhood $K^\eps \defeq \set{u \;:\; \dist(u, K) \le \eps}$ is contained in $U$, then
+    \begin{equation} \label{eq:prelim-area-supremum}
+        \sup_{z \in K} \abs{f(z)}^2 \le \frac{1}{\pi \eps^2} \int_{K^\eps} \abs{f(u)}^2 \d A(u).
     \end{equation}
 \end{lemma}
 \begin{proof}
