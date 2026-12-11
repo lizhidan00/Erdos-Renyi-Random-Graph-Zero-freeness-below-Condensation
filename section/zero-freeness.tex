@@ -120,18 +120,15 @@ We retain the closed analytic expression for $a(z)$: the infinite series $\sum \
 \end{proof}
 
 \subsection{Small-subgraph conditioning on the real interval}
-
-For $x\in I$, let
+For $x \in I$, let
 \[
-    b_n(x)\defeq\E[\bbP_n]{Y_n(x)}.
+    b_n(x) \defeq \E[\bbP_n]{Y_n(x)}.
 \]
-By \Cref{cor:fixed-truncation-moments},
-\begin{equation}\label{eq:real-SSC-moment-inputs}
-    b_n(x)\longrightarrow a(x)>0,\qquad
-    \frac{b_n(x)}{a_n(x)}\longrightarrow1,\qquad
-    \E[\bbP_n]{Y_n(x)^2}\longrightarrow a(x)^2\e^{S_\infty(x)}.
+Then by \Cref{cor:fixed-truncation-moments}, the following properties hold for $b_n$:
+\begin{equation} \label{eq:real-SSC-moment-inputs}
+    b_n(x) \longrightarrow a(x) > 0, \qquad \frac{b_n(x)}{a_n(x)} \longrightarrow 1, \qquad \E[\bbP_n]{Y_n(x)^2} \longrightarrow a(x)^2 \e^{S_\infty(x)}.
 \end{equation}
-Moreover, $Y_n(x)\ge0$ because $x$ is in the strictly positive-weight interval.
+Moreover, $Y_n(x) \ge 0$ by definition of $P_G(x)$ on the interval $I$.
 For all sufficiently large $n$, define the $Y$-weighted graph law
 \begin{equation}\label{eq:Y-weighted-law}
     \frac{\d\bbQ^Y_{n,x}}{\d\bbP_n}(G)=\frac{Y_n(x)}{b_n(x)}.
