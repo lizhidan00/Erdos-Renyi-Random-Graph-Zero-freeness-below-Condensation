@@ -120,15 +120,14 @@ The following technical lemma bounds the area mean of a holomorphic function.
     \end{equation}
 \end{lemma}
 \begin{proof}
-    Expand $f(z+u)=\sum_{j\ge0}b_j u^j$. Orthogonality on circles gives
+    Expand $f(z + u) = \sum_{j \ge 0}b_j u^j$.
+    Orthogonality on circles gives that
     \[
-        \frac1{2\pi}\int_0^{2\pi}|f(z+s\e^{\mathrm i\theta})|^2\,\d\theta
-        =\sum_{j\ge0}|b_j|^2s^{2j}\ge|b_0|^2=|f(z)|^2.
+        \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z + s \e^{\i\theta})}^2 \d\theta = \sum_{j \ge 0} \abs{b_j}^2 s^{2j} \ge \abs{b_0}^2 = \abs{f(z)}^2.
     \]
-    Integrating against $2s\,\d s/r^2$ for $0<s<r$ proves the first
-    inequality. For each $z\in K$, the disk $D(z,\varepsilon)$ lies
-    in $K^\varepsilon$, which proves the second.
-    This is also the $p=2$ case of \cite[Lemma~2.6]{Shirai2012}.
+    Integrating against $2s \d{s}/r^2$ for $0 < s < r$ proves the first inequality.
+    To show the second, this is the $p = 2$ case of \cite[Lemma 2.6]{Shirai12}.
+    In fact, for each $z \in K$, the disk $D(z, \eps)$ lies entirely in $K^\eps$ and therefore \eqref{eq:prelim-area-supremum} holds immediately.
 \end{proof}
 
 Equip $\operatorname{Hol}(U)$ with the locally uniform topology and its
@@ -140,7 +139,7 @@ $U$ is contained in some $K_j$. A compatible complete metric is
     d_U(f,g)=\sum_{j\ge1}2^{-j}
         \min\{1,\sup_{z\in K_j}|f(z)-g(z)|\}.
 \]
-This space is separable, hence Polish; see \cite[Section~2]{Shirai2012}.
+This space is separable, hence Polish; see \cite[Section~2]{Shirai12}.
 Here a random holomorphic function means a measurable random element of
 this space.
 
@@ -179,7 +178,7 @@ Arzel\`a--Ascoli and a diagonal extraction then give this form of the theorem.
     \]
     is compact. Markov's inequality and a union bound yield
     $\Pr{F_n\notin\mathcal H_\eta}\le\eta$ for every $n$.
-    This proves tightness. See also \cite[Proposition~2.5]{Shirai2012}.
+    This proves tightness. See also \cite[Proposition~2.5]{Shirai12}.
 \end{proof}
 
 \begin{theorem}[A normalized holomorphic logarithm]
