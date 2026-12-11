@@ -61,7 +61,11 @@ and we use $S_\infty$ to denote
     S_\infty(x) = \sum_{\iota \ge 3} \mu_\iota \delta_\iota(x)^2.
 \]
 
-We first state the analytic limit of $W_L$ on $\overline \Omega$ and some related properties under $\bbP_\cyc$.
+We mark here that by the definition of $a(z)$ in \eqref{eq:local-moment-parameters}, we can also write the deterministic factor in $W_L$ as
+\[
+    a(z)\exp\ab(-\sum_{\iota = 3}^L \mu_\iota \delta_\iota(z)) = \exp\ab(-\frac{q - 1}{2} \ab(\log(1 - dz) + \sum_{\iota = 1}^L \frac{(dz)^\iota}{\iota})).
+\]
+We retain the closed analytic expression for $a(z)$: the infinite series $\sum \mu_\iota \delta_\iota(z)$ need not converge and in particular, assume that $d \abs{z}^2 < 1$ instead of $d \abs{z} < 1$ in the following analytic-limit lemma and its proof.
 \begin{lemma}[The analytic cycle limit] \label{lem:analytic-cycle-limit}
     Almost surely, $W_L$ converges uniformly on $\overline \Omega$ to
     \begin{equation} \label{eq:analytic-cycle-limit}
@@ -114,14 +118,6 @@ We first state the analytic limit of $W_L$ on $\overline \Omega$ and some relate
     By definition, $S_\infty(x) < \infty$ at every $x \in I$.
     Thus this sequence is Cauchy in $L^2$ and its $L^2$ limit agrees with its already established almost sure limit $W(x)$, proving \eqref{eq:cycle-product-L2}.
 \end{proof}
-
-By the definition of $a(z)$ in \eqref{eq:local-moment-parameters}, we can also write the deterministic factor in $W_L$ as
-\[
-    a(z)\exp\ab(-\sum_{\iota = 3}^L \mu_\iota \delta_\iota(z)) = \exp\ab(-\frac{q - 1}{2} \ab(\log(1 - dz) + \sum_{\iota = 1}^L \frac{(dz)^\iota}{\iota})).
-\]
-We retain the closed analytic expression for $a(z)$: the infinite series
-$\sum\mu_\iota\delta_\iota(z)$ need not converge on our domain.
-In particular, the proof assumes $d|z|^2<1$, not $d|z|<1$.
 
 \subsection{Small-subgraph conditioning on the real interval}
 
