@@ -98,32 +98,26 @@ We first state the analytic limit of $W_L$ on $\overline \Omega$ and some relate
     Note that $W$ is a locally uniform limit of measurable random holomorphic functions.
     Then $W$ is also a random element of the space of holomorphic functions.
 
-    For fixed $x\in I$, the Poisson generating function gives
+    Now we do some calculations under $\bbP_\cyc$.
+    For every fixed $x \in I$, the Poisson generating function gives
     \[
     \begin{aligned}
-        \E[\bbP_{\rm cyc}]{(1+\delta_\iota(x))^{C_\iota}
-                             \e^{-\mu_\iota\delta_\iota(x)}}&=1,\\
-        \E[\bbP_{\rm cyc}]{(1+\delta_\iota(x))^{2C_\iota}
-                             \e^{-2\mu_\iota\delta_\iota(x)}}
-                      &=\e^{\mu_\iota\delta_\iota(x)^2}.
+        \E[\bbP_\cyc]{\ab(1 + \delta_\iota(x))^{C_\iota} \e^{-\mu_\iota \delta_\iota(x)}} &= 1, \\
+        \E[\bbP_\cyc]{\ab(1 + \delta_\iota(x))^{2C_\iota} \e^{-2\mu_\iota \delta_\iota(x)}} &= \e^{\mu_\iota \delta_\iota(x)^2}.
     \end{aligned}
     \]
-    Independence shows that $(W_L(x))_L$ is a martingale in the increasing cycle sigma-fields, with mean $a(x)$ and second moment $a(x)^2\e^{S_L(x)}$.
-    For $M\ge L$, its increments are orthogonal to $W_L(x)$, so
+    Independence gives that $(W_L(x))_L$ is a martingale in the increasing cycle $\sigma$-fields with mean $a(x)$ and second moment $a(x)^2 \e^{S_L(x)}$.
+    For $M \ge L$, its increments are orthogonal to $W_L(x)$ and therefore
     \[
-        \E[\bbP_{\rm cyc}]{|W_M(x)-W_L(x)|^2}
-        =a(x)^2\big(\e^{S_M(x)}-\e^{S_L(x)}\big).
+        \E[\bbP_\cyc]{\abs{W_M(x) - W_L(x)}^2} = a(x)^2 \ab(\e^{S_M(x)} - \e^{S_L(x)}).
     \]
-    Since $S_\infty(x)<\infty$, this sequence is Cauchy in $L^2$.
-    Its $L^2$ limit agrees with its already established almost sure limit $W(x)$, proving \eqref{eq:cycle-product-L2}.
-    Notice that strict positivity of the limit follows from the convergent logarithm, not merely from positivity of the finite martingale.
+    By definition, $S_\infty(x) < \infty$ at every $x \in I$.
+    Thus this sequence is Cauchy in $L^2$ and its $L^2$ limit agrees with its already established almost sure limit $W(x)$, proving \eqref{eq:cycle-product-L2}.
 \end{proof}
 
-By the definition of $a(z)$ in \eqref{eq:local-moment-parameters}, the deterministic factor in $W_L$ can also be written as
+By the definition of $a(z)$ in \eqref{eq:local-moment-parameters}, we can also write the deterministic factor in $W_L$ as
 \[
-    a(z)\exp\ab(-\sum_{\iota=3}^L\mu_\iota\delta_\iota(z))
-    =\exp\ab(-\frac{q-1}{2}
-       \Big[\log(1-dz)+\sum_{\iota=1}^L\frac{(dz)^\iota}{\iota}\Big]).
+    a(z)\exp\ab(-\sum_{\iota = 3}^L \mu_\iota \delta_\iota(z)) = \exp\ab(-\frac{q - 1}{2} \ab(\log(1 - dz) + \sum_{\iota = 1}^L \frac{(dz)^\iota}{\iota})).
 \]
 We retain the closed analytic expression for $a(z)$: the infinite series
 $\sum\mu_\iota\delta_\iota(z)$ need not converge on our domain.
