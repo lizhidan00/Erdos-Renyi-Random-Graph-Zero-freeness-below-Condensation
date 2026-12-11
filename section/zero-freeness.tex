@@ -129,19 +129,18 @@ Then by \Cref{cor:fixed-truncation-moments}, the following properties hold for $
     b_n(x) \longrightarrow a(x) > 0, \qquad \frac{b_n(x)}{a_n(x)} \longrightarrow 1, \qquad \E[\bbP_n]{Y_n(x)^2} \longrightarrow a(x)^2 \e^{S_\infty(x)}.
 \end{equation}
 Moreover, $Y_n(x) \ge 0$ by definition of $P_G(x)$ on the interval $I$.
-For all sufficiently large $n$, define the $Y$-weighted graph law
-\begin{equation}\label{eq:Y-weighted-law}
-    \frac{\d\bbQ^Y_{n,x}}{\d\bbP_n}(G)=\frac{Y_n(x)}{b_n(x)}.
-\end{equation}
-This law differs from both planted laws in \Cref{sec:local-moment}.
-Its existence uses only $b_n(x)>0$; it does not require $\bbP_n(\calE_n)\to1$.
 
-\begin{lemma}[Ordinary and weighted cycle counts]\label{lem:SSC-cycle-laws}
-    Fix $L\ge3$ and let $X^{(L)}_n=(X_3,\ldots,X_L)$.
-    Under $\bbP_n$, this vector converges in distribution to independent Poisson variables of means $\mu_3,\ldots,\mu_L$.
-    For each fixed $x\in I$, under $\bbQ^Y_{n,x}$ it converges to independent Poisson variables of means
+For all sufficiently large $n$, define the $Y$-weighted graph law
+\begin{equation} \label{eq:Y-weighted-law}
+    \frac{\d\bbQ^Y_{n,x}}{\d\bbP_n}(G) = \frac{Y_n(x)}{b_n(x)}.
+\end{equation}
+The following lemma shows that the sizes of cycle lists w.r.t. length converge to Poisson variables. 
+\begin{lemma}[Ordinary and weighted cycle counts] \label{lem:SSC-cycle-laws}
+    Fix $L \ge 3$ and let $X^{(L)}_n = (X_3, \ldots, X_L)$.
+    Under $\bbP_n$, this vector converges in distribution to independent Poisson variables of means $\mu_3, \ldots, \mu_L$.
+    For each fixed $x \in I$, under $\bbQ^Y_{n, x}$, it converges to independent Poisson variables of means
     \[
-        \lambda_\iota(x)=\mu_\iota(1+\delta_\iota(x)),\qquad 3\le\iota\le L.
+        \forall 3 \le \iota \le L, \quad \lambda_\iota(x) \defeq \mu_\iota \ab(1 + \delta_\iota(x)).
     \]
 \end{lemma}
 \begin{proof}
