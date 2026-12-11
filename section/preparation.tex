@@ -206,19 +206,22 @@ Lastly we investigate the minimum modulus on a compact set for holomorphic funct
     \]
 \end{lemma}
 \begin{proof}
-    The reverse triangle inequality proves the displayed Lipschitz bound;
-    compactness gives the positive minimum for a nonvanishing function.
-    The continuous mapping theorem yields
+    Set $\delta = \sup_{z \in K} \abs{f(z) - g(z)}$.
+    By the triangle inequality, for every $z \in K$,
+    \begin{align*}
+        \abs{f(z)} \ge g(z) - \delta \ge m_K(g) - \delta.
+    \end{align*}
+    Therefore $m_K(f) - m_K(g) \ge -\delta$ and conversely we can show $m_K(g) - m_K(f) \ge -\delta$.
+    Thus we conclude the Lipschitz bound.
+    Compactness gives the positive minimum for a non-vanishing function, and by \cite[Theorem 2.7]{Billingsley99}, the continuous mapping theorem provides that
     \[
-        m_K(F_n)\dlimit m_K(F).
+        m_K(F_n) \dlimit m_K(F).
     \]
-    The closed-set form of Portmanteau gives
+    By \cite[Theorem 2.1]{Billingsley99}, the closed-set form of Portmanteau gives
     \[
-        \limsup_{n\to\infty}\Pr{m_K(F_n)=0}
-        \le\Pr{m_K(F)=0}=0;
+        \limsup_{n \to \infty} \Pr{m_K(F_n) = 0} \le \Pr{m_K(F) = 0} = 0.
     \]
-    see \cite[Theorems~2.1 and~2.7]{Billingsley99}.
-    This conclusion concerns each fixed compact subset of $U$.
+    This concludes this lemma since $m_K(F_n) = 0$ means that $F_n$ vanishes on $K$.
 \end{proof}
 
 \subsection{Set parameters and reformulation}
