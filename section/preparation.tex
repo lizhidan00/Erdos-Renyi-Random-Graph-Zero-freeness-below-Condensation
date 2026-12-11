@@ -132,11 +132,10 @@ The following technical lemma bounds the area mean of a holomorphic function.
 
 Now we equip $\Hol(U)$ with the locally uniform topology and its Borel $\sigma$-field.
 Choose nonempty compact sets $K_j \Subset U$ with $K_j \subset \mathrm{int} K_{j + 1}$ and $\bigcup_j K_j = U$.
-Such a sequence is a \emph{compact exhaustion}; every compact subset of
-$U$ is contained in some $K_j$. A compatible complete metric is
+Such a sequence is a \emph{compact exhaustion} and every compact subset of $U$ is contained in some $K_j$.
+A compatible complete metric is
 \[
-    d_U(f,g)=\sum_{j\ge1}2^{-j}
-        \min\{1,\sup_{z\in K_j}|f(z)-g(z)|\}.
+    d_U(f, g) = \sum_{j \ge 1}2^{-j} \min\set{1, \sup_{z \in K_j}\abs{f(z) - g(z)}}.
 \]
 This space is separable, hence Polish; see \cite[Section~2]{Shirai12}.
 Here a random holomorphic function means a measurable random element of
