@@ -73,7 +73,7 @@ For $r > 0$, write $D(c, r)=\set{z \in \mathbb C\;:\;\abs{z - c} < r}$ as the op
 In addition, convergence \emph{locally uniformly} means uniform convergence on every $K \Subset U$.
 
 At first, we provide the following disk form of Cauchy's integral formula.
-Refer \cite[Chapter 2, Theorems 4.1 and 4.4 and Corollaries 4.2-4.3]{SteinShakarchi2003} for details.
+Refer \cite[Chapter 2, Theorems 4.1 and 4.4 and Corollaries 4.2-4.3]{SS03} for details.
 \begin{theorem}[Cauchy's formula and estimates] \label{thm:prelim-cauchy}
     Let $f \in \Hol(U)$ and $\overline{D(c, R)} \subset U$.
     For every integer $m \ge 0$ and $z \in D(c, R)$,
@@ -88,24 +88,21 @@ Refer \cite[Chapter 2, Theorems 4.1 and 4.4 and Corollaries 4.2-4.3]{SteinShakar
     If $f$ is holomorphic on $D(c,R)$, then $f(z) = \sum_{m \ge 0} f^{(m)}(c)(z - c)^m/m!$ with uniform convergence on every closed disk $\overline{D(c, r)}, r < R$.
 \end{theorem}
 
-\begin{theorem}[Locally uniform limits and uniqueness]
-\label{thm:prelim-holomorphic-limits}
+Next, we state the following theorem to verify the locally uniform limits and uniqueness for holomorphic functions.
+\begin{theorem}[Locally uniform limits and uniqueness] \label{thm:prelim-holomorphic-limits}
     Let $U$ be a domain.
-    \begin{enumerate}[label=(\roman*),beginpenalty=10000]
-        \item If $f_n\in\operatorname{Hol}(U)$ converges locally uniformly
-        to $f$, then $f\in\operatorname{Hol}(U)$ and, for every fixed
-        $m\ge0$, $f_n^{(m)}\to f^{(m)}$ locally uniformly.
-        In particular, a series $\sum_j g_j$ of holomorphic functions
-        defines a holomorphic function if
-        $\sum_j\sup_K|g_j|<\infty$ for every $K\Subset U$.
-        \item If $f,g\in\operatorname{Hol}(U)$ agree on a set having an
-        accumulation point in $U$, then $f=g$ on $U$.
-    \end{enumerate}
+    \begin{itemize}
+        \item If $f_n \in \Hol(U)$ converges locally uniformly to $f$, then $f \in \Hol(U)$ and for every fixed $m \ge 0$, $f_n^{(m)} \to f^{(m)}$ locally uniformly.
+        In particular, a series $\sum_j g_j$ of holomorphic functions defines a holomorphic function if
+        \[
+            \forall K \Subset U, \quad \sum_j \sup_K \abs{g_j} < \infty.
+        \]
+        
+        \item If $f, g \in \Hol(U)$ agree on a set having an accumulation point in $U$, then $f = g$ on $U$.
+    \end{itemize}
 \end{theorem}
-Part~(i) is the locally uniform convergence theorem, including convergence
-of derivatives \cite[Chapter~2, Theorems~5.2--5.3]{SteinShakarchi2003};
-part~(ii) is the identity theorem
-\cite[Chapter~2, Theorem~4.8 and Corollary~4.9]{SteinShakarchi2003}.
+For further reading, the first item is the locally uniform convergence theorem including that of derivatives \cite[Chapter 2, Theorem 5.2-5.3]{SS03}.
+The second part is the identity theorem \cite[Chapter 2, Theorem 4.8 and Corollary 4.9]{SS03}.
 Thus point evaluations and Taylor-coefficient evaluations are continuous
 on $\operatorname{Hol}(U)$ in the locally uniform topology.
 For random holomorphic functions, identifying a law requires joint
