@@ -150,27 +150,23 @@ We will use the Montel's theorem in the following form from \cite[Chapter 8, The
     If $\mathcal F$ is additionally closed in this topology, then it is compact.
 \end{theorem}
 
-\begin{corollary}[Tightness from local second moments]
-\label{cor:prelim-holomorphic-tightness}
-    Let $F_n$ be random holomorphic functions on $U$, possibly defined on
-    different probability spaces. Their laws are tight in
-    $\operatorname{Hol}(U)$ provided that for every $K\Subset U$,
+Since $\Hol(U)$ is polish, random holomorphic functions are also embedded with the following tightness from local second moments.
+For completeness, we state the proof here and suggest to refer \cite[Proposition 2.5]{Shirai12} for more details.
+\begin{corollary}[Tightness from local second moments] \label{cor:prelim-holomorphic-tightness}
+    Let $F_n$ be random holomorphic functions on $U$, possibly defined on different probability spaces. Their laws are tight in $\Hol(U)$ provided that for every $K \Subset U$,
     \[
-        \sup_n\sup_{z\in K}\E{|F_n(z)|^2}<\infty.
+        \sup_n \sup_{z \in K} \E{\abs{F_n(z)}^2} < \infty.
     \]
 \end{corollary}
 \begin{proof}
-    \Cref{lem:prelim-area-mean} and Tonelli's theorem imply
-    $B_j\defeq\sup_n\E{\sup_{K_j}|F_n|^2}<\infty$ on each member
-    of a compact exhaustion. Given $\eta>0$, choose $M_j>0$ with
-    $B_j/M_j^2\le\eta2^{-j}$. By \Cref{thm:prelim-montel}, the closed set
+    \Cref{lem:prelim-area-mean} together with Tonelli's theorem implies $B_j \defeq \sup_n\E{\sup_{K_j} \abs{F_n}^2} < \infty$ on each member of a compact exhaustion.
+    Given $\eta > 0$, choose $M_j > 0$ with $B_j/M_j^2 \le \eta 2^{-j}$.
+    By \Cref{thm:prelim-montel}, the closed set
     \[
-        \mathcal H_\eta=\{f\in\operatorname{Hol}(U):
-            \sup_{K_j}|f|\le M_j\text{ for every }j\ge1\}
+        \calH_\eta = \set{f \in \Hol(U) \;:\; \sup_{K_j} \abs{f} \le M_j \text{ for every } j \ge 1}
     \]
-    is compact. Markov's inequality and a union bound yield
-    $\Pr{F_n\notin\mathcal H_\eta}\le\eta$ for every $n$.
-    This proves tightness. See also \cite[Proposition~2.5]{Shirai12}.
+    is compact.
+    By Markov's inequality and then the union bound, $\Pr{F_n \notin \calH_\eta} \le \eta$ for every $n$, which leads to tightness.
 \end{proof}
 
 \begin{theorem}[A normalized holomorphic logarithm]
