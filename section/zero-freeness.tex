@@ -154,13 +154,13 @@ The following lemma shows that the sizes of cycle lists w.r.t. length converge t
     There are finitely many union shapes at fixed factorial order and thus all joint factorial moments have the asserted limits.
     Under \eqref{eq:Y-weighted-law}, \Cref{cor:fixed-truncation-moments} and $b_n(x)/a_n(x) \to 1$ give
     \[
-        \E[\bbQ^Y_{n,x}]{\prod_{\iota=3}^L(X_\iota)_{k_\iota}}
-        \longrightarrow\prod_{\iota=3}^L\lambda_\iota(x)^{k_\iota}.
+        \E[\bbQ_{n, x}^Y]{\prod_{\iota = 3}^L (X_\iota)_{k_\iota}} \longrightarrow \prod_{\iota = 3}^L \lambda_\iota(x)^{k_\iota}.
     \]
 
     For completeness, we justify the factorial-moment criterion in both applications.
-    Write $\mathbb N_0=\set{0,1,2,\ldots}$.
-    Suppose $Z_n\in\mathbb N_0^k$ has joint factorial moments converging to $\prod_{j=1}^k\lambda_j^{m_j}$ for all non-negative multi-indices $m$.
+    Suppose $Z_n \in \mathbb N^k$ has joint factorial moments converging to $\prod_{j = 1}^k \lambda_j^{m - j}1$ for all non-negative multi-indices $m$.
+    The tightness comes from that its first moments are bounded.
+    
     Its bounded first moments give tightness.
     Put $T_n=\sum_jZ_{n,j}$ and use the identity
     \[
