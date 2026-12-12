@@ -253,17 +253,13 @@ The other kind of limits is about the following finite-cycle projections.
     \end{equation}
     where the limit uses the same count vector $(C_3, \ldots, C_L)$ in every coordinate.
 
-    Put $D_L(x)=a(x)^2(\e^{S_\infty(x)}-\e^{S_L(x)})$.
-    The expected squared Euclidean error between the two vectors on the left of \eqref{eq:SSC-real-joint-limit} and \eqref{eq:SSC-projected-joint-limit} has limsup at most $\sum_{j=1}^kD_L(x_j)$.
-    By \eqref{eq:cycle-product-L2}, the corresponding error between $(W_L(x_j))_j$ and $(W(x_j))_j$ equals that sum.
-    Thus for every bounded $1$-Lipschitz test function $f$ on $\mathbb R^k$,
+    Set $D_L(x) = a(x)^2 (\e^{S_\infty(x)} - \e^{S_L(x)})$.
+    It is easy to verify that the expected squared Euclidean error between the two vectors on the left of \eqref{eq:SSC-real-joint-limit} and \eqref{eq:SSC-projected-joint-limit} has $\limsup$ at most $\sum_{j = 1}^k D_L(x_j)$, and by \eqref{eq:cycle-product-L2}, the corresponding error between $(W_L(x_j))_j$ and $(W(x_j))_j$ equals that sum.
+    Then for every bounded $1$-Lipschitz function $f$ on $\mathbb R^k$,
     \[
-        \limsup_{n\to\infty}
-        \abs{\E[\bbP_n]{f((Y_n(x_j))_j)}
-              -\E[\bbP_{\rm cyc}]{f((W(x_j))_j)}}
-        \le2\ab(\sum_{j=1}^kD_L(x_j))^{1/2}.
+        \limsup_{n \to \infty} \abs{\E[\bbP_n]{f((Y_n(x_j))_j)} - \E[\bbP_\cyc]{f((W(x_j))_j)}} \le 2\ab(\sum_{j = 1}^k D_L(x_j))^{1/2}.
     \]
-    Finally $D_L(x)\to0$ as $L\to\infty$.
+    As $L$ goes to $\infty$, $D_L(x)$ tends to $0$.
     An explicit bound, valid for $x\in I$, is
     \begin{equation}\label{eq:SSC-cycle-tail-budget}
         S_\infty(x)-S_L(x)
