@@ -197,11 +197,38 @@ The other kind of limits is about the following finite-cycle projections.
     where the limits on the right are defined using the same Poisson cycle variables.
 \end{lemma}
 \begin{proof}
-    For a vector $c \in \mathbb N^{L - 2}$, define
+    Fix $L \ge 3$ and $x \in I$. We first compute the conditional mean of $Y_n(x)$
+    when the number of cycles of each length from $3$ to $L$ is prescribed.
+    For $c = (c_3, \ldots, c_L) \in \mathbb N_0^{L-2}$, let
     \[
-        p_n(c) = \bbP_n\ab(X_n^{(L)} = c), \qquad r_{n, x}(c) = \bbQ_{n, x}^Y\ab(X_n^{(L)} = c).
+        A_{n,c} \defeq \set{X_n^{(L)} = c}
+        = \bigcap_{\iota=3}^L \set{X_\iota = c_\iota},
+        \qquad
+        p_n(c) \defeq \bbP_n(A_{n,c}), \qquad
+        r_{n,x}(c) \defeq \bbQ^Y_{n,x}(A_{n,c}).
     \]
-    The preceding lemma gives, for every fixed $c$,
+    The nonempty events $A_{n,c}$ partition the graph space into the atoms of
+    $\calF_{n,L}$. Thus $M_{n,L}(x)$ is constant on each such event.
+    By the definition of the weighted law in \eqref{eq:Y-weighted-law},
+    \[
+        r_{n,x}(c)
+        = \E[\bbP_n]{\id{A_{n,c}} \frac{Y_n(x)}{b_n(x)}}
+        = \frac{\E[\bbP_n]{Y_n(x)\id{A_{n,c}}}}{b_n(x)}.
+    \]
+    Hence, whenever $p_n(c)>0$, the value of the conditional mean on $A_{n,c}$ is
+    \begin{equation}\label{eq:SSC-conditional-mean-cell}
+        M_{n,L}(x)
+        = \E[\bbP_n]{Y_n(x) \mid A_{n,c}}
+        = \frac{\E[\bbP_n]{Y_n(x)\id{A_{n,c}}}}{p_n(c)}
+        = b_n(x)\frac{r_{n,x}(c)}{p_n(c)}.
+    \end{equation}
+    Thus conditioning on the counts $c$ multiplies the unconditional mean $b_n(x)$
+    by the likelihood ratio of the two cycle-count laws at $c$.
+
+    To evaluate this ratio, observe that every singleton $\{c\}$ is both open and
+    closed in the discrete lattice $\mathbb N_0^{L-2}$. Its indicator is therefore
+    bounded and continuous on the lattice. Applying the two weak convergence
+    statements in \Cref{lem:SSC-cycle-laws} to this indicator gives, for each fixed $c$,
     \[
     \begin{aligned}
         p_n(c)&\longrightarrow p(c)=\prod_{\iota=3}^L
@@ -211,19 +238,27 @@ The other kind of limits is about the following finite-cycle projections.
                        \frac{\lambda_\iota(x)^{c_\iota}}{c_\iota!}.
     \end{aligned}
     \]
-    Here convergence of probabilities follows from weak convergence on the discrete integer lattice.
-    On a cell of positive probability,
-    \begin{equation}\label{eq:SSC-conditional-mean-cell}
-        M_{n,L}(x)=b_n(x)\frac{r_{n,x}(c)}{p_n(c)}
-        \quad\text{when }X^{(L)}_n=c.
-    \end{equation}
-    For each fixed cell this tends to
+    In particular, $p_n(c)>0$ for all sufficiently large $n$ for each fixed $c$.
+    Dividing the two Poisson masses for a single length $\iota$ and using
+    $\lambda_\iota(x)=\mu_\iota(1+\delta_\iota(x))$, we obtain
     \[
-        a(x)\frac{r_x(c)}{p(c)}
-        =a(x)\prod_{\iota=3}^L
-                    (1+\delta_\iota(x))^{c_\iota}
-                    \e^{-\mu_\iota\delta_\iota(x)}.
+        \frac{\e^{-\lambda_\iota(x)}\lambda_\iota(x)^{c_\iota}/c_\iota!}
+             {\e^{-\mu_\iota}\mu_\iota^{c_\iota}/c_\iota!}
+        = \e^{\mu_\iota-\lambda_\iota(x)}
+          \ab(\frac{\lambda_\iota(x)}{\mu_\iota})^{c_\iota}
+        = (1+\delta_\iota(x))^{c_\iota}\e^{-\mu_\iota\delta_\iota(x)}.
     \]
+    Multiplying over the lengths and using $b_n(x)\to a(x)$ from
+    \eqref{eq:real-SSC-moment-inputs} in \eqref{eq:SSC-conditional-mean-cell} yields
+    \[
+        \E[\bbP_n]{Y_n(x) \mid A_{n,c}}
+        \longrightarrow a(x)\frac{r_x(c)}{p(c)}
+        = a(x)\prod_{\iota=3}^L
+           (1+\delta_\iota(x))^{c_\iota}\e^{-\mu_\iota\delta_\iota(x)}.
+    \]
+    This is exactly the value of $W_L(x)$ in \eqref{eq:finite-compensated-cycle-product}
+    when $(C_3,\ldots,C_L)=c$. In particular, each compensating exponential
+    comes from the ratio of the two Poisson normalizing factors.
 
     To control the projected second moment without interchanging an infinite sum and a limit, fix a finite set $F\subset\mathbb N_0^{L-2}$.
     For large $n$ all $p_n(c)$, $c\in F$, are positive, and
