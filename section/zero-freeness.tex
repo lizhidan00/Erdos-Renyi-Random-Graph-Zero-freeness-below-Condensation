@@ -160,17 +160,13 @@ The following lemma shows that the sizes of cycle lists w.r.t. length converge t
     For completeness, we justify the factorial-moment criterion in both applications.
     Suppose $Z_n \in \mathbb N^k$ has joint factorial moments converging to $\prod_{j = 1}^k \lambda_j^{m - j}1$ for all non-negative multi-indices $m$.
     The tightness comes from that its first moments are bounded.
-    
-    Its bounded first moments give tightness.
-    Put $T_n=\sum_jZ_{n,j}$ and use the identity
+    Set $T_n = \sum_j Z_{n, j}$ and use the following identity
     \[
-        (T_n)_p=\sum_{m_1+\cdots+m_k=p}
-                    \frac{p!}{m_1!\cdots m_k!}
-                    \prod_{j=1}^k(Z_{n,j})_{m_j}.
+        (T_n)_p = \sum_{m_1 + \cdots + m_k = p} \frac{p!}{m_1! \cdots m_k!} \prod_{j = 1}^k \ab(Z_{n, j})_{m_j}.
     \]
-    Since every ordinary power is a finite linear combination of falling factorials, $\sup_n\E{T_n^p}<\infty$ for each fixed $p$.
-    A factorial monomial of total degree $p$ is bounded by $T_n^p$; the bound on $\E T_n^{2p}$ therefore makes that monomial uniformly integrable.
-    Each subsequential limit $Z$ consequently inherits all the prescribed factorial moments.
+    Since every ordinary power is a finite linear combination of falling factorials, $\sup_n \E{T_n^p} < \infty$ for every fixed non-negative $p$.
+    Every factorial monomial of total degree $p$ is bounded by $T_n^p$ and therefore the boundedness of $\E{T_n^{2p}}$ provides that these factorial monomials are uniformly integrable in our considered domain.
+    Consequently, each subsequential limit $Z$ inherits all the prescribed factorial moments.
     For $s_j\ge0$, Tonelli's theorem and the binomial expansion at integer values give
     \[
         \E{\prod_{j=1}^k(1+s_j)^{Z_j}}
