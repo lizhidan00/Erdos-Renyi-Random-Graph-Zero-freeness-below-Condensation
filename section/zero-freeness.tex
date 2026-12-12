@@ -190,18 +190,16 @@ The other kind of limits is about the following finite-cycle projections.
     \begin{equation} \label{eq:SSC-projection-residual}
         \limsup_{n \to \infty} \E[\bbP_n]{\abs{Y_n(x) - M_{n,L}(x)}^2} \le a(x)^2 \ab(\e^{S_\infty(x)}-\e^{S_L(x)}).
     \end{equation}
-    For every fixed list $x_1,\ldots,x_k\in I$,
-    \begin{equation}\label{eq:SSC-real-joint-limit}
-        (Y_n(x_1),\ldots,Y_n(x_k))
-        \dlimit (W(x_1),\ldots,W(x_k)).
+    Moreover, for every fixed list $x_1, \ldots, x_k \in I$,
+    \begin{equation} \label{eq:SSC-real-joint-limit}
+        (Y_n(x_1), \ldots, Y_n(x_k)) \dlimit (W(x_1), \ldots, W(x_k))
     \end{equation}
-    All coordinates on the right are defined using the same Poisson cycle variables.
+    where the limits on the right are defined using the same Poisson cycle variables.
 \end{lemma}
 \begin{proof}
-    For a count vector $c\in\mathbb N_0^{L-2}$, write
+    For a vector $c \in \mathbb N^{L - 2}$, define
     \[
-        p_n(c)=\bbP_n(X^{(L)}_n=c),\qquad
-        r_{n,x}(c)=\bbQ^Y_{n,x}(X^{(L)}_n=c).
+        p_n(c) = \bbP_n\ab(X_n^{(L)} = c), \qquad r_{n, x}(c) = \bbQ_{n, x}^Y\ab(X_n^{(L)} = c).
     \]
     The preceding lemma gives, for every fixed $c$,
     \[
