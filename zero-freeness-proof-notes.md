@@ -99,3 +99,11 @@ Separate read-only reviews checked the full SSC and typicality argument, the com
 ### Verification of the self-contained revision
 
 The new analytic derivations were independently reviewed without a blocking issue. The root TeX Live build succeeded after explicitly regenerating the bibliography and replacing the stale root `.bbl` file. The final PDF has 44 pages (535879 bytes). Text extraction confirms that the removed manuscript citation and description are absent from the compiled PDF. Pages 37–44 were rendered and visually inspected, including the expanded proofs and bibliography. The final log has no undefined references or citations and no new box warnings; the pre-existing 4.80713pt warning in the statistical-physics section remains. The root PDF and SyncTeX were synchronized with the verified build. The local-moment source is byte-for-byte unchanged from the revision snapshot.
+
+## Conditional means given short-cycle counts (2026-12-12)
+
+In Lemma 6.4, fixing the counts $c$ specifies an atom $A_{n,c}=\{X_n^{(L)}=c\}$ of the conditioning sigma-algebra whenever the event is nonempty. The weighted graph law has density $Y_n(x)/b_n(x)$, so $b_n(x)r_{n,x}(c)$ is the expectation of $Y_n(x)$ restricted to $A_{n,c}$. Dividing by the original probability $p_n(c)>0$ gives the conditional mean in (51).
+
+For fixed $L$ and $c$, the singleton indicator is bounded and continuous on the discrete count space. The two weak limits in Lemma 6.3 therefore give convergence of the two point probabilities. Since $p(c)>0$, the ratio is defined for all sufficiently large $n$. The revised proof combines the duplicate displays and uses the weighted Poisson factor $e^{-\lambda_\iota(x)}$. Dividing it by $e^{-\mu_\iota}$ produces the compensating exponential in $W_L(x)$.
+
+The root manuscript compiled with all citations and cross-references resolved. The rendered proof on pages 44–45 matched the independently compiled copy.
