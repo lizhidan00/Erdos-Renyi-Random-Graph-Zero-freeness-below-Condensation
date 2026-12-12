@@ -203,6 +203,10 @@ The other kind of limits is about the following finite-cycle projections.
     \[
         A_{n, c} \defeq \set{X_n^{(L)} = c} = \bigcap_{\iota = 3}^L \set{X_\iota = c_\iota}, \qquad p_n(c) \defeq \bbP_n(A_{n, c}), \qquad r_{n, x}(c) \defeq \bbQ^Y_{n, x}(A_{n, c}).
     \]
+    Whenever $p_n(c) > 0$, by \eqref{eq:Y-weighted-law}, on the event $A_{n, c}$ we have
+    \begin{equation} \label{eq:SSC-conditional-mean-cell}
+        M_{n, L}(x) = \E[\bbP_n]{Y_n(x) \mid A_{n, c}} = \frac{\E[\bbP_n]{Y_n(x) \id{A_{n, c}}}}{p_n(c)} = b_n(x)\frac{r_{n, x}(c)}{p_n(c)}.
+    \end{equation}
     Then by \Cref{lem:SSC-cycle-laws}, for every fixed vector $c$,
     \[
     \begin{aligned}
@@ -221,43 +225,33 @@ The other kind of limits is about the following finite-cycle projections.
     \]
     This is exactly $W_L(x)$ in \eqref{eq:finite-compensated-cycle-product} when $(C_3, \ldots, C_L)$ is prescribed as $c$.
 
-    To control the projected second moment without interchanging an infinite sum and a limit, fix a finite set $F\subset\mathbb N_0^{L-2}$.
-    For large $n$ all $p_n(c)$, $c\in F$, are positive, and
+    To control the projected second moment without interchanging an infinite sum and a limit, fix a finite set $F \subset \mathbb N^{L - 2}$.
+    For all sufficiently large $n$, all $p_n(c)$ are positive for every $c \in F$ and
     \[
-        \E[\bbP_n]{M_{n,L}(x)^2}
-        \ge b_n(x)^2\sum_{c\in F}\frac{r_{n,x}(c)^2}{p_n(c)}.
+        \E[\bbP_n]{M_{n, L}(x)^2} \ge b_n(x)^2 \sum_{c \in F} \frac{r_{n, x}(c)^2}{p_n(c)}.
     \]
-    First take $n\to\infty$, and then exhaust the count space by finite sets $F$.
-    This proves
-    \begin{equation}\label{eq:SSC-projected-second-moment}
-        \liminf_{n\to\infty}\E[\bbP_n]{M_{n,L}(x)^2}
-        \ge a(x)^2\sum_c\frac{r_x(c)^2}{p(c)}
-        =a(x)^2\e^{S_L(x)}.
+    We first take $n \to \infty$, exhaust the count space by finite sets $F$ and then prove that
+    \begin{equation} \label{eq:SSC-projected-second-moment}
+        \liminf_{n \to \infty} \E[\bbP_n]{M_{n, L}(x)^2} \ge a(x)^2 \sum_c \frac{r_x(c)^2}{p(c)} = a(x)^2 \e^{S_L(x)}.
     \end{equation}
     For the final identity, each independent coordinate contributes
     \[
-        \sum_{j\ge0}
-        \frac{(\e^{-\mu(1+\delta)}[\mu(1+\delta)]^j/j!)^2}
-             {\e^{-\mu}\mu^j/j!}
-        =\e^{-2\mu(1+\delta)+\mu}\exp\ab(\mu(1+\delta)^2)
-        =\e^{\mu\delta^2}.
+        \sum_{j \ge 0} \frac{(\e^{-\mu(1 + \delta)} (\mu(1 + \delta))^j/j!)^2}{\e^{-\mu} \mu^j/j!} = \e^{-2\mu(1 + \delta) + \mu}\exp\ab(\mu(1 + \delta)^2) = \e^{\mu\delta^2}.
     \]
-    Conditional expectation is an orthogonal projection in $L^2(\bbP_n)$, so
+    Observe that conditional expectation is an orthogonal projection in $L^2(\bbP_n)$.
+    Then
     \[
-        \E{|Y_n(x)-M_{n,L}(x)|^2}
-        =\E{Y_n(x)^2}-\E{M_{n,L}(x)^2}.
+        \E{\abs{Y_n(x) - M_{n, L}(x)}^2} = \E{Y_n(x)^2} - \E{M_{n, L}(x)^2}.
     \]
     Together with \eqref{eq:real-SSC-moment-inputs} and \eqref{eq:SSC-projected-second-moment}, this gives \eqref{eq:SSC-projection-residual}.
 
-    Next fix $L$ and $x_1,\ldots,x_k\in I$.
+    Next fix $L$ and $x_1, \ldots, x_k \in I$.
     On every finite count set, \eqref{eq:SSC-conditional-mean-cell} converges simultaneously at these $k$ real parameters.
     Since $X_n^{(L)}$ is tight under $\bbP_n$, testing against a bounded continuous function and restricting first to a finite count set of arbitrarily large probability gives
-    \begin{equation}\label{eq:SSC-projected-joint-limit}
-        (M_{n,L}(x_j))_{j=1}^k
-        \dlimit (W_L(x_j))_{j=1}^k.
+    \begin{equation} \label{eq:SSC-projected-joint-limit}
+        \ab(M_{n, L}(x_k))_{j = 1}^k \dlimit \ab(W_L(x_j))_{j = 1}^k
     \end{equation}
-    The limit uses the same count vector $(C_3,\ldots,C_L)$ in every coordinate.
-    No bound on the conditional means outside the finite set is needed for this bounded test.
+    where the limit uses the same count vector $(C_3, \ldots, C_L)$ in every coordinate.
 
     Put $D_L(x)=a(x)^2(\e^{S_\infty(x)}-\e^{S_L(x)})$.
     The expected squared Euclidean error between the two vectors on the left of \eqref{eq:SSC-real-joint-limit} and \eqref{eq:SSC-projected-joint-limit} has limsup at most $\sum_{j=1}^kD_L(x_j)$.
