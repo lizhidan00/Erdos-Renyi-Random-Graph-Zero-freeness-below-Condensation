@@ -260,16 +260,11 @@ The other kind of limits is about the following finite-cycle projections.
         \limsup_{n \to \infty} \abs{\E[\bbP_n]{f((Y_n(x_j))_j)} - \E[\bbP_\cyc]{f((W(x_j))_j)}} \le 2\ab(\sum_{j = 1}^k D_L(x_j))^{1/2}.
     \]
     As $L$ goes to $\infty$, $D_L(x)$ tends to $0$.
-    An explicit bound, valid for $x\in I$, is
-    \begin{equation}\label{eq:SSC-cycle-tail-budget}
-        S_\infty(x)-S_L(x)
-        \le\frac{(q-1)^2\vartheta^{L+1}}{2(L+1)(1-\vartheta)},
-        \qquad
-        D_L(x)\le a(x)^2\e^{S_\infty(x)}
-                         (S_\infty(x)-S_L(x)).
-    \end{equation}
-    Letting $L\to\infty$ proves the joint convergence.
-    The order of limits is fixed: first $n\to\infty$ at each fixed cycle cutoff $L$, then $L\to\infty$.
+    Explicitly, for every $x \in I$,
+    \[
+        S_\infty(x) - S_L(x) \le \frac{(q - 1)^2 \vartheta^{L + 1}}{2(L + 1)(1 - \vartheta)} \qquad D_L(x) \le a(x)^2 \e^{S_\infty(x)} \ab(S_\infty(x) - S_L(x)).
+    \]
+    Letting $L \to \infty$, we conclude the joint convergence.
 \end{proof}
 
 \begin{corollary}[The truncation event is typical under the original graph law]
