@@ -275,18 +275,13 @@ As a corollary, we are ready to show the graph event in the prescribed section i
     \]
 \end{corollary}
 \begin{proof}
-    Taking $x=t$ in \Cref{lem:SSC-real-joint-limit} gives $Y_n(t)\dlimit W(t)$, and \Cref{lem:analytic-cycle-limit} gives $W(t)>0$ almost surely.
-    Every edge weight at $t$ is strictly positive, so $P_G(t)>0$ on every graph and
+    By \Cref{lem:SSC-real-joint-limit} with $x = t$, $Y_n(t) \dlimit W(t)$ and by \Cref{lem:analytic-cycle-limit}, $W(t) > 0$ almost surely.
+    Observe that $P_G(t) > 0$ for every graph $G$ and $\calE_n^c = \set{Y_n(t) = 0}$.
+    The Portmanteau inequality (see \cite[Theorem 2.1]{Billingsley99}) for the closed set $\set{0}$ therefore provides that
     \[
-        \calE_n^c=\set{Y_n(t)=0}.
+        \limsup_{n \to \infty} \bbP_n\ab(\calE_n^c) \le \bbP_\cyc\ab(W(t) = 0) = 0.
     \]
-    The Portmanteau inequality for the closed set $\set0$ therefore yields
-    \[
-        \limsup_{n\to\infty}\bbP_n(\calE_n^c)
-        \le\bbP_{\rm cyc}(W(t)=0)=0;
-    \]
-    see \cite[Theorem~2.1]{Billingsley99}.
-    This proves the claim under $\bbP_n$, rather than just under a partition-function-weighted law.
+    Then we conclude that $\calE_n$ is typical under $\bbP_n$.
 \end{proof}
 
 \subsection{Analytic tightness and identification of the limit}
