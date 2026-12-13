@@ -107,3 +107,7 @@ In Lemma 6.4, fixing the counts $c$ specifies an atom $A_{n,c}=\{X_n^{(L)}=c\}$ 
 For fixed $L$ and $c$, the singleton indicator is bounded and continuous on the discrete count space. The two weak limits in Lemma 6.3 therefore give convergence of the two point probabilities. Since $p(c)>0$, the ratio is defined for all sufficiently large $n$. The revised proof combines the duplicate displays and uses the weighted Poisson factor $e^{-\lambda_\iota(x)}$. Dividing it by $e^{-\mu_\iota}$ produces the compensating exponential in $W_L(x)$.
 
 The root manuscript compiled with all citations and cross-references resolved. The rendered proof on pages 44–45 matched the independently compiled copy.
+
+## Closed neighborhoods in Lemma 6.6 (2026-12-13)
+
+The proof now defines $K^\varepsilon$ using $\operatorname{dist}(u,K)\le\varepsilon$, as in the area-mean lemma. For a nonempty compact $K\subset\Omega$, choosing $\varepsilon$ smaller than the distance from $K$ to the boundary of $\Omega$ keeps $K^\varepsilon$ compactly contained in $\Omega$. For every $z\in K$, the inequality $\operatorname{dist}(u,K)\le |u-z|$ puts the entire closed disk $\overline{D(z,\varepsilon)}$ in $K^\varepsilon$. This gives a single region of integration for all centers $z\in K$.
