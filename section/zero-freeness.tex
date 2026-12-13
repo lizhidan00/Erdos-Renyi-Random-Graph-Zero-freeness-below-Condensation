@@ -286,15 +286,15 @@ As a corollary, we are ready to show the graph event in the prescribed section i
 
 \subsection{Analytic tightness and identification of the limit}
 Let $\Hol(\Omega)$ carry the topology of locally uniform convergence and its Borel $\sigma$-field as in \Cref{sec:preparation}.
-For example, take the compact exhaustion
+Take the compact exhaustion
 \[
-    K_j=\set{z:|z-t|\le h(1-1/(j+1))},\qquad j\ge1.
+    \forall j \ge 1, \quad K_j \defeq \set{z \mid \abs{z - t} \le h\ab(1 - \frac{1}{j + 1})}
 \]
-A metric inducing this topology is
+and a metric inducing this topology as
 \[
-    d_{\rm hol}(f,g)=\sum_{j\ge1}2^{-j}
-                          \min\set{1,\sup_{z\in K_j}|f(z)-g(z)|}.
+    d_\hol(f, g) \defeq \sum_{j \ge 1} 2^{-j} \min \set{1, \sup_{z \in K_j} \abs{f(z) - g(z)}}.
 \]
+A $d_\hol$-Cauchy sequence is uniformly Cauchy on each $K_j$ and the resulting compatible limits define a function on $\Omega$, which is also holomorphic by Cauchy's integral formula \Cref{thm:prelim-cauchy}.
 This metric makes $\operatorname{Hol}(\Omega)$ a complete separable space.
 Indeed, a $d_{\rm hol}$-Cauchy sequence is uniformly Cauchy on each $K_j$; the resulting compatible limits define a function on $\Omega$, which is holomorphic by Cauchy's integral formula.
 Convergence on every $K_j$, together with the summable tail of the metric, gives convergence in $d_{\rm hol}$.
