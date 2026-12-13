@@ -317,18 +317,15 @@ The main lemma in this part is the following convergence result.
     \[
         \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z + s\e^{\i \theta})}^2 \d{\theta} = \sum_{k \ge 0} \abs{c_k}^2 s^{2k} \ge \abs{f(z)}^2.
     \]
-    Integrating against $2s\,\d s/\eps^2$ and using that the disk centered at $z$ lies in $K^\eps$ proves
+    Integrating against $2s\d{s}/\eps^2$ and using that the disk centered at $z$ entirely lies in $K^\eps$, we obtain
     \[
-        \sup_{z\in K}|f(z)|^2
-        \le\frac1{\pi\eps^2}\int_{K^\eps}|f(u)|^2\,\d A(u),
-        \qquad f\in\operatorname{Hol}(\Omega),
+        \forall f \in \Hol(\Omega), \quad \sup_{z \in K} \abs{f(z)}^2 \le \frac{1}{\pi \eps^2} \int_{K^\eps} \abs{f(u)}^2 \d A(u)
     \]
-    where $A$ is planar Lebesgue measure.
-    Tonelli's theorem and \Cref{cor:fixed-truncation-moments} give
-    \begin{equation}\label{eq:holomorphic-supremum-bound}
-        \sup_{n\ge n_0}\E[\bbP_n]{\sup_{z\in K}|Y_n(z)|^2}<\infty
+    where we use $A$ to denote the standard planar Lebesgue measure.
+    Tonelli's theorem and \Cref{cor:fixed-truncation-moments} give that there is a fixed sufficiently large integer $n_0$ such that
+    \begin{equation} \label{eq:holomorphic-supremum-bound}
+        \sup_{n \ge n_0} \E[\bbP_n]{\sup_{z \in K}\abs{Y_n(z)}^2} < \infty.
     \end{equation}
-    for a fixed sufficiently large $n_0$.
     For any $\eta>0$, Markov's inequality allows us to choose $M_j<\infty$ with
     \[
         \sup_{n\ge n_0}\bbP_n\ab(\sup_{z\in K_j}|Y_n(z)|>M_j)
