@@ -313,10 +313,9 @@ The main lemma in this part is the following convergence result.
         f(z + u) = \sum_{k \ge 0} c_k u^k
     \]
     on a neighborhood of the disk $\abs{u} \le \eps$.
-    Orthogonality of the functions $\e^{\mathrm i k\theta}$ on the circle gives
+    By orthogonality of the functions $\e^{\i k \theta}$ on the circle, it holds that
     \[
-        \frac1{2\pi}\int_0^{2\pi}|f(z+s\e^{\mathrm i\theta})|^2\,\d\theta
-        =\sum_{k\ge0}|c_k|^2s^{2k}\ge |f(z)|^2.
+        \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z + s\e^{\i \theta})}^2 \d{\theta} = \sum_{k \ge 0} \abs{c_k}^2 s^{2k} \ge \abs{f(z)}^2.
     \]
     Integrating against $2s\,\d s/\eps^2$ and using that the disk centered at $z$ lies in $K^\eps$ proves
     \[
