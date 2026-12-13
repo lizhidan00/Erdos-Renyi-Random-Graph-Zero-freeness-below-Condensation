@@ -308,8 +308,11 @@ The main lemma in this part is the following convergence result.
 \begin{proof}
     We apply \Cref{cor:prelim-holomorphic-tightness} to $Y_n$ and derive the area bound and compactness argument in this setting.
     For a compact $K \subset \Omega$, choose $\eps > 0$ such that its closed $\eps$-neighborhood $K^\eps = \set{u \in \mathbb C \;:\; \dist(u, K) \le \eps}$ lies in $\Omega$ where $\dist$ means the Euclidean distance from $u$ to $K$.
-    For $z\in K$ and $0<s\le\eps$, expand
-    $f(z+u)=\sum_{k\ge0}c_k u^k$ on a neighborhood of the disk $|u|\le\eps$.
+    For $z \in K$ and $0 < s \le \eps$, expand
+    \[
+        f(z + u) = \sum_{k \ge 0} c_k u^k
+    \]
+    on a neighborhood of the disk $\abs{u} \le \eps$.
     Orthogonality of the functions $\e^{\mathrm i k\theta}$ on the circle gives
     \[
         \frac1{2\pi}\int_0^{2\pi}|f(z+s\e^{\mathrm i\theta})|^2\,\d\theta
