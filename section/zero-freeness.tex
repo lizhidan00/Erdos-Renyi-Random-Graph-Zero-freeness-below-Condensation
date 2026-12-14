@@ -332,17 +332,15 @@ The main lemma in this part is the following convergence result.
     \]
     We verify compactness of the family
     \[
-        \mathcal H=\set{f\in\operatorname{Hol}(\Omega):
-                      \sup_{K_j}|f|\le M_j\text{ for all }j\ge1}.
+        \calH = \set{f \in \Hol(\Omega) \;:\; \sup_{K_j} \abs{f} \le M_j \text{ for all } j \ge 1}.
     \]
-    Put $\rho_j=h(1-1/(j+1))$ and $s_j=(\rho_{j+1}-\rho_j)/2>0$.
-    For $z\in K_j$, the circle of radius $s_j$ centered at $z$ lies in $K_{j+1}$, so Cauchy's derivative formula gives
+    Put $\rho_j = h(1 - 1/(j + 1))$ and $s_j = (\rho_{j + 1} - \rho_j)/2 > 0$.
+    For $z \in K_j$, the circle of radius $s_j$ centered at $z$ lies in $K_{j + 1}$, so Cauchy's derivative formula gives
     \[
-        \sup_{z\in K_j}|f'(z)|\le\frac{M_{j+1}}{s_j},
-        \qquad f\in\mathcal H.
+        \forall f \in \calH, \quad \sup_{z \in K_j} \abs{f'(z)} \le \frac{M_{j + 1}}{s_j}.
     \]
-    Thus $\mathcal H$ is uniformly bounded and equicontinuous on each disk $K_j$.
-    Arzel\`a--Ascoli and a diagonal extraction give, from any sequence in $\mathcal H$, a subsequence converging uniformly on every $K_j$.
+    Thus $\calH$ is uniformly bounded and equicontinuous on each disk $K_j$.
+    Arzel\'{a}--Ascoli and a diagonal extraction give, from any sequence in $\mathcal H$, a subsequence converging uniformly on every $K_j$.
     Its limit is holomorphic by Cauchy's integral formula and retains all the defining bounds, hence belongs to $\mathcal H$.
     Therefore $\mathcal H$ is sequentially compact, and so compact in the metric $d_{\rm hol}$.
     The union bound shows that $\mathcal H$ carries probability at least $1-\eta$ under every law of $Y_n$, $n\ge n_0$.
