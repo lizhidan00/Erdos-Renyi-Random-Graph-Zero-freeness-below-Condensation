@@ -345,13 +345,11 @@ The main lemma in this part is the following convergence result.
     Therefore $\calH$ is sequentially compact and thus compact in the metric $d_\hol$.
     By union bound, $\calH$ carries probability at least $1 - \eta$ under every law of $Y_n$ for $n \ge n_0$, which leads to tightness.
 
-    By Prokhorov's theorem \cite[Theorem~5.1]{Billingsley99}, any subsequence has a further subsequence converging in distribution to a random $V\in\operatorname{Hol}(\Omega)$.
-    Evaluation at any finite list of points is continuous in this topology.
-    Hence \Cref{lem:SSC-real-joint-limit} implies
+    By Prokhorov's theorem (see \cite[Theorem 5.1]{Billingsley99}), any subsequence has a further subsequence converging in distribution to a random $V \in \Hol(\Omega)$.
+    Meanwhile, evaluation at any finite list of points is continuous in this topology.
+    Then by \Cref{lem:SSC-real-joint-limit},
     \[
-        (V(x_1),\ldots,V(x_k))\stackrel{\mathrm d}{=}
-        (W(x_1),\ldots,W(x_k))
-        \qquad(x_1,\ldots,x_k\in I).
+        \forall x_1, \ldots, x_k \in I, \quad \ab(V(x_1), \ldots, V(x_k)) \stackrel{\mathrm{d}}{=} \ab(W(x_1), \ldots, W(x_k)).
     \]
     We spell out why these joint real evaluations determine the entire probability law, rather than only individual marginal laws.
     Set $x_m=t+h/(m+2)$.
