@@ -351,30 +351,27 @@ The main lemma in this part is the following convergence result.
     \[
         \forall x_1, \ldots, x_k \in I, \quad \ab(V(x_1), \ldots, V(x_k)) \stackrel{\mathrm{d}}{=} \ab(W(x_1), \ldots, W(x_k)).
     \]
-    We spell out why these joint real evaluations determine the entire probability law, rather than only individual marginal laws.
-    Set $x_m=t+h/(m+2)$.
-    For any $f\in\operatorname{Hol}(\Omega)$, its Taylor coefficients $c_j(f)=f^{(j)}(t)/j!$ are recovered recursively from the countable evaluations at $t,x_1,x_2,\ldots$ by
+    We spell out here why these joint real evaluations determine the entire probability law rather than only individual marginal laws.
+    Consider $x_m = t + h/(m + 2)$.
+    For every $f \in \Hol(\Omega)$, the Taylor coefficients of it $c_j(f) = f^{(j)}(t)/j!$ are recovered recursively from the countable evaluations at $t, x_1, \ldots$ by
     \[
-        c_0(f)=f(t),\qquad
-        c_j(f)=\lim_{m\to\infty}
-            \frac{f(x_m)-\sum_{k=0}^{j-1}c_k(f)(x_m-t)^k}
-                 {(x_m-t)^j}\quad(j\ge1).
+        c_0(f) = f(t), \qquad c_j(f) = \lim_{m \to \infty} \frac{f(x_m) - \sum_{k = 0}^{j - 1} c_k(f) (x_m - t)^k}{(x_m - t)^j}, \quad \forall j \ge 1.
     \]
-    Thus each coefficient is a measurable function of that evaluation sequence.
-    Cylinder sets generate the Borel sigma-field of the countable product of evaluation spaces.
-    The equality of all finite real-evaluation laws therefore gives equality of the sequence laws, and then equality of all finite coefficient-vector laws for $V$ and $W$.
+    These recursive form indicates that every coefficient is a measurable function of that evaluation sequence.
+    Cylinder sets generate the Borel $\sigma$-field of the countable product of evaluation spaces.
+    Therefore, the equality of all finite real-evaluation laws gives equality of the sequence laws and thus also equality of all finite coefficient-vector laws for $V$ and $W$.
     Their Taylor polynomials consequently have the same laws for every degree.
-    Since Taylor polynomials converge locally uniformly on the disk $\Omega$, testing against bounded continuous functions on $\operatorname{Hol}(\Omega)$ and applying bounded convergence gives $\Law(V)=\Law(W)$.
-    Every subsequential limit has this law; tightness therefore proves $Y_n\dlimit W$ in $\operatorname{Hol}(\Omega)$.
+    Note that Taylor polynomials converge locally uniformly on the dist $\Omega$.
+    Testing against bounded continuous functions on $\Hol(\Omega)$ and applying bounded convergence consequently provides $\Law(V) = \Law(W)$.
+    Every subsequential limit has this law.
+    Hence tightness leads to $Y_n \dlimit W$ in $\Hol(\Omega)$.
 
-    Finally, $Y_n=P_G$ as functions on $\Omega$ whenever $\calE_n$ occurs.
-    For a bounded continuous functional $F$ on $\operatorname{Hol}(\Omega)$,
+    To conclude this lemma, on $\calE_n$, $Y_n = P_G$ as functions on $\Omega$.
+    For any bounded continuous test functional $F$ on $\Hol(\Omega)$, by \Cref{cor:truncation-event-typical},
     \[
-        \abs{\E[\bbP_n]{F(P_G)}-\E[\bbP_n]{F(Y_n)}}
-        \le2\normsup F\,\bbP_n(\calE_n^c)\longrightarrow0
+        \abs{\E[\bbP_n]{F(P_G)} - \E[\bbP_n]{F(Y_n)}} \le 2\normsup{F} \bbP_n\ab(\calE_n^c) \longrightarrow 0.
     \]
-    by \Cref{cor:truncation-event-typical}.
-    This proves the same functional limit for $P_G$.
+    Then we obtain the same functional limit for $P_G$.
 \end{proof}
 
 \subsection{Minimum modulus and local zero-freeness}
