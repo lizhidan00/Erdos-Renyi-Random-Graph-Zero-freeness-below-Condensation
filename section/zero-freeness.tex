@@ -375,7 +375,7 @@ The main lemma in this part is the following convergence result.
 \end{proof}
 
 \subsection{Minimum modulus and local zero-freeness}
-
+Now we are ready to prove \Cref{thm:local-zero-freeness}.
 For a fixed closed disk $K \Subset \Omega$, the minimum modulus $m_K(Y_n)$ is the distance from the origin to the compact image $Y_n(K)$.
 This distance vanishes precisely when $\calE_n$ fails or $P_G$ has a zero in $K$.
 Since $m_K$ is continuous and $m_K(W) > 0$ almost surely, \Cref{lem:holomorphic-cycle-convergence} allows us to rule out both events with high probability.
@@ -385,8 +385,7 @@ Since $m_K$ is continuous and $m_K(W) > 0$ almost surely, \Cref{lem:holomorphic-
     Fix $0<h'<h$ and let $K=\set{z:|z-t|\le h'}$.
     By \Cref{lem:prelim-minimum-modulus}, for continuous functions on $K$,
     \[
-        \abs{\min_{z\in K}|f(z)|-\min_{z\in K}|g(z)|}
-        \le\sup_{z\in K}|f(z)-g(z)|.
+        \abs{\min_{z \in K} \abs{f(z)} - \min_{z \in K} \abs{g(z)}} \le \sup_{z \in K} \abs{f(z) - g(z)}.
     \]
     Thus the minimum-modulus map is continuous on $\operatorname{Hol}(\Omega)$.
     By \Cref{lem:holomorphic-cycle-convergence},
