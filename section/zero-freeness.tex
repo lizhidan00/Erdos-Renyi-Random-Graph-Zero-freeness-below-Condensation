@@ -391,24 +391,16 @@ Since the distance metric is continuous and $m_K(W) > 0$ almost surely, by \Cref
     \[
         \min_{z \in K} \abs{Y_n(z)} \dlimit \min_{z \in K} \abs{W(z)}.
     \]
-    The limiting minimum is strictly positive almost surely, since $W$ is continuous and nowhere zero on the compact set $K$.
-    The continuous mapping theorem and the closed-set form of Portmanteau \cite[Theorems~2.7 and~2.1]{Billingsley99} give
+    Since $W$ is continuous and nowhere zero on the compact set $K$, this limiting minimum is strictly positive almost surely.
+    By the continuous mapping theorem and then the closed-set form of Portmanteau theorem (see \cite[Theorems 2.7 and 2.1]{Billingsley99}),
     \[
-        \limsup_{n\to\infty}\bbP_n\ab(\min_{z\in K}|Y_n(z)|=0)
-        \le\bbP_{\rm cyc}\ab(\min_{z\in K}|W(z)|=0)=0.
+        \limsup_{n \to \infty} \bbP_n\ab(\min_{z \in K} \abs{Y_n(z)} = 0) \le \bbP_\cyc\ab(\min_{z \in K} 
+        \abs{W(z)} = 0) = 0.
     \]
-    On $\calE_n^c$, $Y_n$ is identically zero; on $\calE_n$, it equals $P_G$.
+    By definition of $Y_n$, on $\calE_n^c$, it is identically zero and otherwise equals $P_G$.
     Consequently
     \[
-        \set{\min_{z\in K}|Y_n(z)|>0}
-        =\calE_n\cap\set{P_G(z)\ne0\text{ for every }z\in K},
+        \set{\min_{z \in K} \abs{Y_n(z)} > 0} = \calE_n \cap \set{\forall z \in K, P_G(z) \neq 0}
     \]
-    which proves the claimed joint high-probability event.
+    which concludes that the claimed joint event occurs with high probability.
 \end{proof}
-
-\begin{remark}[Scope of the conclusion]
-    The high-probability conclusions above follow from the finite-temperature, strict-subcondensation inputs proved in the preceding sections.
-    They apply to each fixed compact disk inside $\Omega$; the proof does not assert simultaneous zero-freeness on all of the open domain, nor an exponential finite-$n$ bound for $\bbP_n(\calE_n^c)$.
-    In particular, the exponential weighted errors from \Cref{sec:local-moment} are not converted into an exponential unweighted probability estimate.
-    The zero-temperature endpoint is treated in \Cref{sec:proper-coloring}; the condensation boundary requires a separate argument.
-\end{remark}
