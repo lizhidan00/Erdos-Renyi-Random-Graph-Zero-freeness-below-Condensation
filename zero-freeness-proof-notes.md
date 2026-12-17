@@ -111,3 +111,7 @@ The root manuscript compiled with all citations and cross-references resolved. T
 ## Closed neighborhoods in Lemma 6.6 (2026-12-13)
 
 The proof now defines $K^\varepsilon$ using $\operatorname{dist}(u,K)\le\varepsilon$, as in the area-mean lemma. For a nonempty compact $K\subset\Omega$, choosing $\varepsilon$ smaller than the distance from $K$ to the boundary of $\Omega$ keeps $K^\varepsilon$ compactly contained in $\Omega$. For every $z\in K$, the inequality $\operatorname{dist}(u,K)\le |u-z|$ puts the entire closed disk $\overline{D(z,\varepsilon)}$ in $K^\varepsilon$. This gives a single region of integration for all centers $z\in K$.
+
+## Opening of Section 6.4 (2026-12-17)
+
+For each fixed closed disk $K$ inside $\Omega$, the distance from the origin to $Y_n(K)$ equals $m_K(Y_n)$. It is positive exactly on the joint event in Theorem 6.1 for the corresponding disk. The introduction connects this observation to Lemma 6.6 and the almost sure positivity of $m_K(W)$. The proof and theorem statement are unchanged.
