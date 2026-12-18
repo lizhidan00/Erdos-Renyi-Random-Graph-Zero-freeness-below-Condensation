@@ -29,28 +29,23 @@ The first step towards \Cref{thm:proper-coloring-zero-free} is about the Bethe f
 Recall the definition and note that all its factors are non-negative and bounded, and the Poisson series remains convergent as well.
 Therefore the variational definition of $d_\cond(q, 0)$ is well defined and consistent with \cite[Theorem 1.2]{COKPZ18}.
 The following argument gives the margin needed for positive-temperature anchors without assuming continuity of the threshold.
-\begin{lemma}[Softening and the quadratic stability margin] \label{lem:coloring-threshold-margin}
+\begin{lemma} \label{lem:coloring-threshold-margin}
     For $0 < w < 1$, it holds that $d_\cond(q, w) \ge d_\cond(q, 0)$ and $d_\cond(q, 0) \le (q - 1)^2$.
     Now we fix $d < d' < d_\cond(q, 0)$.
-    At every $s\in(t_*,0)$, let $w_s=(1+(q-1)s)/(1-s)$.
-    For the noisy likelihood $\ell$ with observation rate $u\in[0,1]$,
-    \begin{equation}\label{eq:coloring-uniform-noise-mean}
-        \limsup_{n\to\infty}\frac1n\E[\bbQ_{n,s}]{\ell}
-        \le K_*u^2,\qquad
-        K_*\defeq\frac{dq\e^{d'}}{d'-d}+\frac{\log q}{2}.
+    At every $s \in (t_*, 0)$, let $w_s \defeq (1 + (q - 1)s)/(1 - s)$.
+    Then for the noisy likelihood $\ell$ with observation rate $u \in [0, 1]$,
+    \begin{equation} \label{eq:coloring-uniform-noise-mean}
+        \limsup_{n \to \infty} \frac{1}{n} \E[\bbQ_{n, s}]{\ell} \le K_* u^2, \qquad \text{where } K_* \defeq \frac{dq\e^{d'}}{d' - d} + \frac{\log q}{2}.
     \end{equation}
-    The expectation includes the planted observations, and $K_*$ does not depend on $s$.
+    Here the expectation includes the planted observations, and $K_*$ does not depend on $s$.
 \end{lemma}
 \begin{proof}
-    For $s=\theta t_*$ with $0<\theta<1$, let $\pi_\theta$ be the law of
-    $\vecu+\theta(\mu-\vecu)$ when $\mu\sim\pi\in\scrP_{\vecu}$.
-    The vertex factors at $(s,\pi)$ agree exactly with those at $(t_*,\pi_\theta)$.
-    For two independent messages put
+    For every $s = \theta t_*$ with $\theta \in (0, 1)$, let $\pi_\theta$ denote the law of $\vecu + \theta(\mu - \vecu)$ where $\mu \sim \pi \in \scrP_{\vecu}$.
+    The vertex factors at $(s, \pi)$ do agree with those at $(t_*, \pi_\theta)$, and for two independent messages, set
     \[
-        X=qt_*\inner{\mu_1-\vecu}{\mu_2-\vecu},\qquad
-        g(a)=\E{\Lambda(1+aX)},\quad 0\le a\le1.
+        X \defeq q t_* \inner{\mu_1 - \vecu}{\mu_2 - \vecu}, \qquad g(a) \defeq \E{\Lambda(1 + aX)}, \quad a \in [0, 1].
     \]
-    We have $1+X\ge0$ and $\E{X}=0$.
+    Then it immediately holds $1 + X \ge 0$ and $\E{X} = 0$.
     By convexity of $\Lambda$, $g$ is convex; also $g(0)=0$ and $g(a)\ge0$ by Jensen's inequality.
     Hence $g$ is nondecreasing on $[0,1]$.
     The edge terms at $(s,\pi)$ and $(t_*,\pi_\theta)$ are respectively $g(\theta)$ and $g(\theta^2)$, so for every density $r\ge0$,
