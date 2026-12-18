@@ -523,13 +523,7 @@ Indeed, the independent Poisson generating functions give the martingale mean $a
     \]
     This step uses a positive-temperature evaluation; it does not assume $P_G(t_*)>0$.
 
-    The second absolute-moment bound in \Cref{prop:coloring-complex-truncation} gives tightness in $\operatorname{Hol}(\Omega_*)$ by the area-average and compactness proof of \Cref{lem:holomorphic-cycle-convergence}.
-    In detail, for $K\Subset\Omega_*$ and $a>0$ with $K^a\subset\Omega_*$,
-    \[
-        \E{\sup_K|Y_n^*|^2}
-        \le\frac1{\pi a^2}\int_{K^a}\E{|Y_n^*(z)|^2}\,\d A(z)\le C_K.
-    \]
-    Markov's inequality on a countable compact exhaustion, followed by the Cauchy derivative bounds and diagonal compactness established there, proves tightness.
+    By \Cref{cor:prelim-holomorphic-tightness}, the second absolute-moment bound in \Cref{prop:coloring-complex-truncation} implies that the laws of $Y_n^*$ are tight in $\Hol(\Omega_*)$.
 
     Let $V$ be any subsequential holomorphic limit.
     Its finite real-evaluation laws on $J$ equal those of $W_*$ by \eqref{eq:coloring-real-joint-limit}.

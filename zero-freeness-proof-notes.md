@@ -115,3 +115,9 @@ The proof now defines $K^\varepsilon$ using $\operatorname{dist}(u,K)\le\varepsi
 ## Opening of Section 6.4 (2026-12-17)
 
 For each fixed closed disk $K$ inside $\Omega$, the distance from the origin to $Y_n(K)$ equals $m_K(Y_n)$. It is positive exactly on the joint event in Theorem 6.1 for the corresponding disk. The introduction connects this observation to Lemma 6.6 and the almost sure positivity of $m_K(W)$. The proof and theorem statement are unchanged.
+
+## Tightness in Lemma 6.6 (2026-12-18)
+
+Taking $z'=\overline z$ in the uniform limit in Corollary 5.6 verifies the second-moment hypothesis of Corollary 2.6 for the tail of the sequence. The area estimate and compactness argument are already in the preliminaries. The proofs of Lemmas 7.7, 8.3 and 9.4 now cite the same tightness criterion where they previously referred to those steps in Lemma 6.6.
+
+The identity theorem gives uniqueness for each function. The proof retains the measurable recovery of the Taylor coefficients from countably many real evaluations to identify the law of every subsequential limit.

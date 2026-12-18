@@ -306,72 +306,42 @@ The main lemma in this part is the following convergence result.
     As $n$ goes to $\infty$, both $Y_n$ and $P_G$ converge in distribution to $W$ in $\Hol(\Omega)$.
 \end{lemma}
 \begin{proof}
-    We apply \Cref{cor:prelim-holomorphic-tightness} to $Y_n$ and derive the area bound and compactness argument in this setting.
-    For a compact $K \subset \Omega$, choose $\eps > 0$ such that its closed $\eps$-neighborhood $K^\eps = \set{u \in \mathbb C \;:\; \dist(u, K) \le \eps}$ lies in $\Omega$ where $\dist$ means the Euclidean distance from $u$ to $K$.
-    For $z \in K$ and $0 < s \le \eps$, expand
+    The polynomial $Y_n$ has real coefficients and the disk $\Omega \subset D_{h_0}$ is invariant under complex conjugation.
+    Taking $z' = \overline z$ in the uniform second-moment limit of \Cref{cor:fixed-truncation-moments} gives, for some $n_0$,
     \[
-        f(z + u) = \sum_{k \ge 0} c_k u^k
+        \sup_{n \ge n_0} \sup_{z \in K} \E[\bbP_n]{\abs{Y_n(z)}^2} < \infty
+        \qquad \text{for every } K \Subset \Omega.
     \]
-    on a neighborhood of the disk $\abs{u} \le \eps$.
-    By orthogonality of the functions $\e^{\i k \theta}$ on the circle, it holds that
-    \[
-        \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z + s\e^{\i \theta})}^2 \d{\theta} = \sum_{k \ge 0} \abs{c_k}^2 s^{2k} \ge \abs{f(z)}^2.
-    \]
-    Integrating against $2s\d{s}/\eps^2$ and using that the disk centered at $z$ entirely lies in $K^\eps$, we obtain
-    \[
-        \forall f \in \Hol(\Omega), \quad \sup_{z \in K} \abs{f(z)}^2 \le \frac{1}{\pi \eps^2} \int_{K^\eps} \abs{f(u)}^2 \d A(u)
-    \]
-    where we use $A$ to denote the standard planar Lebesgue measure.
-    Tonelli's theorem and \Cref{cor:fixed-truncation-moments} give that there is a fixed sufficiently large integer $n_0$ such that
-    \begin{equation} \label{eq:holomorphic-supremum-bound}
-        \sup_{n \ge n_0} \E[\bbP_n]{\sup_{z \in K} \abs{Y_n(z)}^2} < \infty.
-    \end{equation}
-    For any $\eta > 0$, use Markov's inequality to pick $M_j < \infty$ with
-    \[
-        \sup_{n \ge n_0} \bbP_n\ab(\sup_{z \in K_j} \abs{Y_n(z)} > M_j) \le \eta 2^{-j}.
-    \]
-    We verify compactness of the family
-    \[
-        \calH = \set{f \in \Hol(\Omega) \;:\; \sup_{K_j} \abs{f} \le M_j \text{ for all } j \ge 1}.
-    \]
-    Put $\rho_j = h(1 - 1/(j + 1))$ and $s_j = (\rho_{j + 1} - \rho_j)/2 > 0$.
-    For $z \in K_j$, the circle of radius $s_j$ centered at $z$ lies in $K_{j + 1}$, so Cauchy's derivative formula gives
-    \[
-        \forall f \in \calH, \quad \sup_{z \in K_j} \abs{f'(z)} \le \frac{M_{j + 1}}{s_j}.
-    \]
-    Thus $\calH$ is uniformly bounded and equicontinuous on each disk $K_j$.
-    Arzel\`{a}--Ascoli theorem and a diagonal extraction give that, from any sequence in $\calH$, there is a subsequence converging uniformly on every $K_j$.
-    Its limit is holomorphic by Cauchy's integral formula \Cref{thm:prelim-cauchy} and retains all the defining bounds, hence belongs to $\calH$.
-    Therefore $\calH$ is sequentially compact and thus compact in the metric $d_\hol$.
-    By union bound, $\calH$ carries probability at least $1 - \eta$ under every law of $Y_n$ for $n \ge n_0$, which leads to tightness.
+    Thus \Cref{cor:prelim-holomorphic-tightness}, proved using \Cref{lem:prelim-area-mean,thm:prelim-montel}, gives tightness of the laws of $Y_n$ in $\Hol(\Omega)$.
 
-    By Prokhorov's theorem (see \cite[Theorem 5.1]{Billingsley99}), any subsequence has a further subsequence converging in distribution to a random $V \in \Hol(\Omega)$.
-    Meanwhile, evaluation at any finite list of points is continuous in this topology.
-    Then by \Cref{lem:SSC-real-joint-limit},
+    By Prokhorov's theorem \cite[Theorem~5.1]{Billingsley99}, every subsequence has a further subsequence converging in distribution to a random $V \in \Hol(\Omega)$.
+    Since point evaluations are continuous in the locally uniform topology, \Cref{lem:SSC-real-joint-limit} gives
     \[
-        \forall x_1, \ldots, x_k \in I, \quad \ab(V(x_1), \ldots, V(x_k)) \stackrel{\mathrm{d}}{=} \ab(W(x_1), \ldots, W(x_k)).
+        \ab(V(x_1), \ldots, V(x_k)) \stackrel{\mathrm{d}}{=} \ab(W(x_1), \ldots, W(x_k))
+        \qquad \text{for every finite list } x_1, \ldots, x_k \in I.
     \]
-    We spell out here why these joint real evaluations determine the entire probability law rather than only individual marginal laws.
-    Consider $x_m = t + h/(m + 2)$.
-    For every $f \in \Hol(\Omega)$, the Taylor coefficients of it $c_j(f) = f^{(j)}(t)/j!$ are recovered recursively from the countable evaluations at $t, x_1, \ldots$ by
-    \[
-        c_0(f) = f(t), \qquad c_j(f) = \lim_{m \to \infty} \frac{f(x_m) - \sum_{k = 0}^{j - 1} c_k(f) (x_m - t)^k}{(x_m - t)^j}, \quad \forall j \ge 1.
-    \]
-    These recursive form indicates that every coefficient is a measurable function of that evaluation sequence.
-    Cylinder sets generate the Borel $\sigma$-field of the countable product of evaluation spaces.
-    Therefore, the equality of all finite real-evaluation laws gives equality of the sequence laws and thus also equality of all finite coefficient-vector laws for $V$ and $W$.
-    Their Taylor polynomials consequently have the same laws for every degree.
-    Note that Taylor polynomials converge locally uniformly on the dist $\Omega$.
-    Testing against bounded continuous functions on $\Hol(\Omega)$ and applying bounded convergence consequently provides $\Law(V) = \Law(W)$.
-    Every subsequential limit has this law.
-    Hence tightness leads to $Y_n \dlimit W$ in $\Hol(\Omega)$.
 
-    To conclude this lemma, on $\calE_n$, $Y_n = P_G$ as functions on $\Omega$.
-    For any bounded continuous test functional $F$ on $\Hol(\Omega)$, by \Cref{cor:truncation-event-typical},
+    Set $x_m = t + h/(m + 2)$ for $m \ge 1$.
+    Since $x_m \to t \in \Omega$, the identity theorem in \Cref{thm:prelim-holomorphic-limits} shows that the values at these points determine each $f \in \Hol(\Omega)$.
+    To see that the reconstruction is measurable, use the Taylor expansion at $t$ to write
+    \[
+        c_0(f) = f(t), \qquad
+        c_j(f) = \lim_{m \to \infty} \frac{f(x_m) - \sum_{k = 0}^{j - 1} c_k(f)(x_m - t)^k}{(x_m - t)^j},
+        \qquad j \ge 1,
+    \]
+    where $c_j(f) = f^{(j)}(t)/j!$.
+    Thus each $c_j(f)$ depends measurably on $(f(t), f(x_1), f(x_2), \ldots)$.
+    Since cylinder sets generate the product Borel $\sigma$-field, these sequences have the same law for $V$ and $W$.
+    Their Taylor polynomials therefore have the same law at each degree.
+    By \Cref{thm:prelim-cauchy}, the Taylor polynomials converge locally uniformly on the disk $\Omega$.
+    Applying bounded convergence to any bounded continuous functional on $\Hol(\Omega)$ gives $\Law(V) = \Law(W)$.
+    Tightness and uniqueness of the subsequential limit now yield $Y_n \dlimit W$ in $\Hol(\Omega)$.
+
+    Finally, $Y_n = P_G$ on $\calE_n$. For every bounded continuous functional $F$ on $\Hol(\Omega)$, \Cref{cor:truncation-event-typical} gives
     \[
         \abs{\E[\bbP_n]{F(P_G)} - \E[\bbP_n]{F(Y_n)}} \le 2\normsup{F} \bbP_n\ab(\calE_n^c) \longrightarrow 0.
     \]
-    Then we obtain the same functional limit for $P_G$.
+    Thus $P_G \dlimit W$ in $\Hol(\Omega)$ as well.
 \end{proof}
 
 \subsection{Minimum modulus and local zero-freeness}
