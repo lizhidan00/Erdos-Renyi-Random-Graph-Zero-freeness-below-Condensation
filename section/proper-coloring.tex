@@ -57,17 +57,17 @@ The following argument gives the margin needed for positive-temperature anchors 
     Then taking the supremum over $\pi$ immediately gives the threshold comparison and in particular $d' < d_\cond(q, w_s)$.
 
     We prove the stated upper bound on the endpoint threshold directly.
-    Let $A$ be uniform on $[q]$ and let $\nu_\tau$ be the law of
-    $\vecu+\tau(e_A-\vecu)$, where $e_A$ is the corresponding coordinate vector and $0<\tau<1$.
-    Write $B_{ab}=q\id{a=b}-1$.
-    With independent uniform $A_1,\ldots,A_k$, the vertex factor is
+    Let $A$ be uniform on $[q]$ and $\nu_\tau$ be the law of $\vecu + \tau(e_A - \vecu)$ where $e_A$ is the corresponding coordinate vector and $\tau \in (0, 1)$.
+    For convenience, set $B_{a, b} = q\id{a = b} - 1$.
+    Then with independent uniform $A_1, \ldots, A_k$, the vertex factor is
     \[
-        V_k=\frac1q\sum_a\prod_{i=1}^k(1+t_*\tau B_{aA_i})
-        =1+t_*^2\tau^2\sum_{i<j}B_{A_iA_j}+O_K(\tau^3)
-        \qquad(k\le K).
+        \forall k \le K, \quad V_k = \frac{1}{q} \sum_a \prod_{i = 1}^k \ab(1 + t_* \cdot \tau B_{a, A_i}) = 1 + t_*^2 \tau^2 \sum_{i < j} B_{A_i, A_j} + O_K(\tau^3)
     \]
-    The linear term vanishes because $\sum_aB_{ab}=0$, and
-    $q^{-1}\sum_aB_{ab}B_{ac}=B_{bc}$ gives the quadratic term.
+    by the fact that $\sum_a B_{a, b} = 0$ and $q^{-1} \sum_a B_{a, b} B_{a, c} = B_{b, c}$.
+    Orthogonality gives that
+    \[
+        \E{\ab(\sum_{i < j} B_{A_i, A_j})^2} = (q - 1) \binom{k}{2}.
+    \]
     Distinct pair terms are orthogonal, even if they share one index, and
     \[
         \E{\ab(\sum_{i<j}B_{A_iA_j})^2}=(q-1)\binom k2.
