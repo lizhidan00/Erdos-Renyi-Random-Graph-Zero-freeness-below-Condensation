@@ -345,32 +345,19 @@ The main lemma in this part is the following convergence result.
 \end{proof}
 
 \subsection{Minimum modulus and local zero-freeness}
-Now we are ready to prove \Cref{thm:local-zero-freeness}.
-We roughly state the idea here to help figure out the formal proof.
-For a fixed closed disk $K \Subset \Omega$, we define the minimum modulus $m_K(Y_n)$ as the distance from the origin to the compact image $Y_n(K)$.
-Note that this distance vanishes precisely when $\calE_n$ fails or $P_G$ has a zero in $K$.
-Since the distance metric is continuous and $m_K(W) > 0$ almost surely, by \Cref{lem:holomorphic-cycle-convergence}, we can rule out both events with high probability.
+To prove the joint assertion in \Cref{thm:local-zero-freeness}, we apply the minimum modulus criterion to the truncated polynomial $Y_n$, which vanishes identically whenever $\calE_n$ fails.
+
 \begin{proof}[Proof of \Cref{thm:local-zero-freeness}]
-    By \Cref{cor:truncation-event-typical}, $\bbP_n(\calE_n) \to 1$.
-    Fix $0 < h' < h$ and $K = \set{z \;:\; \abs{z - t} \le h'}$.
-    By \Cref{lem:prelim-minimum-modulus}, for every continuous function $f$ on $K$,
+    The first assertion follows from \Cref{cor:truncation-event-typical}.
+    Fix $0 < h' < h$ and set $K = \overline{D(t, h')} \Subset \Omega$.
+    By \Cref{lem:holomorphic-cycle-convergence}, $Y_n \dlimit W$ in $\Hol(\Omega)$, and by \Cref{lem:analytic-cycle-limit}, $W$ is almost surely nowhere zero on $\Omega$.
+    Applying \Cref{lem:prelim-minimum-modulus} to $Y_n$ on $K$ gives
     \[
-        \abs{\min_{z \in K} \abs{f(z)} - \min_{z \in K} \abs{g(z)}} \le \sup_{z \in K} \abs{f(z) - g(z)}.
+        \bbP_n\ab(Y_n(z) \ne 0 \text{ for every } z \in K) \longrightarrow 1.
     \]
-    This means the minimum-modulus map is continuous on $\Hol(\Omega)$ and therefore by \Cref{lem:holomorphic-cycle-convergence},
+    Since $Y_n = P_G \id{\calE_n}$ and $K$ is nonempty, this event is exactly
     \[
-        \min_{z \in K} \abs{Y_n(z)} \dlimit \min_{z \in K} \abs{W(z)}.
+        \calE_n \cap \set{P_G(z) \ne 0 \text{ for every } z \in K},
     \]
-    Since $W$ is continuous and nowhere zero on the compact set $K$, this limiting minimum is strictly positive almost surely.
-    By the continuous mapping theorem and then the closed-set form of Portmanteau theorem (see \cite[Theorems 2.7 and 2.1]{Billingsley99}),
-    \[
-        \limsup_{n \to \infty} \bbP_n\ab(\min_{z \in K} \abs{Y_n(z)} = 0) \le \bbP_\cyc\ab(\min_{z \in K} 
-        \abs{W(z)} = 0) = 0.
-    \]
-    By definition of $Y_n$, on $\calE_n^c$, it is identically zero and otherwise equals $P_G$.
-    Consequently
-    \[
-        \set{\min_{z \in K} \abs{Y_n(z)} > 0} = \calE_n \cap \set{\forall z \in K, P_G(z) \neq 0}
-    \]
-    which concludes that the claimed joint event occurs with high probability.
+    which proves the second assertion.
 \end{proof}

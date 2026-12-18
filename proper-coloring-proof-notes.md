@@ -126,3 +126,7 @@ Three separate read-only reviews checked the threshold and variational margin, t
 - Before-edit snapshots, the build report, extracted PDF text, and page renders are retained in `tmp/proper-coloring-20261206/`.
 
 Compilation and rendering check the document artifacts; the mathematical reviews recorded above separately check the endpoint argument and its explicit dependence on the preceding results.
+
+## Edge averaging at the coloring endpoint (2026-12-18)
+
+For fixed vertex types, the two replicas use the same edge indicator. Averaging the weight $1+Q_{u,v}$ over this indicator gives $1+(d/n)Q_{u,v}$, which equals $1-d/n$ when the edge weight vanishes. Lemma 7.3 now defines the logarithm of the product by summing the individual logarithms normalized at $1$. The uniform $O(n^{-3})$ remainder for each pair gives $O(n^{-1})$ after summation. Prescribing an edge replaces its averaged factor by $(d/n)K_x(a,b)$, so a vanishing edge weight never appears in a denominator.

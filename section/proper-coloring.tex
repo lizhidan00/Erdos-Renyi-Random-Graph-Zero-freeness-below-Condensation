@@ -100,19 +100,42 @@ The following argument gives the margin needed for positive-temperature anchors 
     Thus we conclude \eqref{eq:coloring-uniform-noise-mean}.
 \end{proof}
 
-\subsection{Local moments and concentration near the endpoint}
-
-\begin{lemma}[Endpoint polynomial moments]\label{lem:coloring-endpoint-moments}
-    There are an open disk $U_*$ centered at $t_*$ and a fixed open Frobenius ball $B$ about $\rho_0$, with closure in the interior of the simplex, on which all conclusions
-    \eqref{eq:ER-local-moment-limits} and \eqref{eq:ER-cycle-mixed-moments} hold.
+\subsection{Local moments and concentration}
+Now we establish the local moments and concentration near the critical endpoint $t_*$.
+\begin{lemma}[Endpoint polynomial moments] \label{lem:coloring-endpoint-moments}
+    There are an open disk $U_*$ centered at $t_*$ and a fixed open Frobenius ball $B$ about $\rho_0$, with closure in the interior of the simplex, on which all conclusions \eqref{eq:ER-local-moment-limits} and \eqref{eq:ER-cycle-mixed-moments} hold.
     The profile bound \eqref{eq:ER-weighted-type-bound} holds with constants uniform on compact subsets of $U_*^2$.
 \end{lemma}
 \begin{proof}
-    We verify that the proof of \Cref{lem:Erdos-Renyi-local-moments} applies at this endpoint.
-    Its finite-profile expansion takes logarithms of the graph-averaged factors
-    $1+(d/n)Q_{uv}$, which are uniformly close to $1$ for bounded $Q$.
-    It never takes the logarithm of an individual $K_z(a,b)$.
-    Thus zero diagonal entries at $t_*$ cause no singularity in that expansion.
+    To conclude the lemma, it suffices to verify that the proof of \Cref{lem:Erdos-Renyi-local-moments} applies at this critical endpoint.
+    We first explain why the finite-profile expansion \eqref{eq:ER-finite-profile-expansion} remains valid when $K_{t_*}(a,a) = 0$.
+    Fix the vertex types $s_1, \ldots, s_n$ and let $p$ be their empirical distribution.
+    Write $1 + Q_{u,v}$ for the weight of an edge joining types $u$ and $v$.
+    For the first moment, $u = a$, $v = a'$ and $1 + Q_{u,v} = K_z(a,a') = 1 + z A_{a,a'}$.
+    For the pair moment, $u = (a,b)$, $v = (a',b')$ and $1 + Q_{u,v} = K_z(a,a') K_{z'}(b,b')$.
+    A pair of vertices contributes $1$ if the edge is absent, so its expected contribution is
+    \[
+        \ab(1 - \frac{d}{n}) \cdot 1 + \frac{d}{n} (1 + Q_{u,v})
+        = 1 + \frac{d}{n} Q_{u,v}.
+    \]
+    In particular, when $z = t_*$ and $a = a'$, the edge weight vanishes in both cases, but the expected contribution is $1 - d/n > 0$ for $n > d$.
+    By independence of the edges,
+    \[
+        \E[\bbP_n]{\prod_{\set{i,j} \in E(G)} (1 + Q_{s_i,s_j})}
+        = \prod_{i < j} \ab(1 + \frac{d}{n} Q_{s_i,s_j})
+        = W_{n,Q}(p).
+    \]
+
+    We define $\log W_{n,Q}(p)$ as the sum of the logarithms of the averaged factors, using the branch that vanishes at $1$.
+    For $z,z'$ in a fixed bounded neighborhood of $t_*$, there is a constant $C$ such that $\max_{u,v} \abs{Q_{u,v}} \le C$.
+    For $n \ge 2dC$, we have $\abs{(d/n) Q_{u,v}} \le 1/2$, so the power series of $\log(1+w)$ at $w = 0$ gives, uniformly in the types and parameters,
+    \[
+        \log\ab(1 + \frac{d}{n} Q_{u,v})
+        = \frac{d}{n} Q_{u,v} - \frac{d^2}{2n^2} Q_{u,v}^2 + O(n^{-3}).
+    \]
+    Summing over the $\binom{n}{2}$ pairs and grouping by type gives \eqref{eq:ER-finite-profile-expansion} with a uniform $O(n^{-1})$ remainder.
+    This calculation never requires $\log K_z(a,a')$.
+
     The first-moment domination uses only $\Re z<0$, and this holds on a small disk about $t_*$.
     For the pair moment the three quadratic coefficients in
     \eqref{eq:ER-local-rate-expansion} are
@@ -122,11 +145,12 @@ The following argument gives the margin needed for positive-temperature anchors 
     Their real parts are strictly positive at $(t_*,t_*)$, by $dt_*^2<1$.
     Choose $U_*$ so that these real parts have a common positive lower bound and $d|zz'|<1$ on its closure.
     Absorbing the cubic entropy remainder then gives the same fixed ball $B$ and uniform quadratic profile bound as in \eqref{eq:ER-local-quadratic-gap}.
-    The Stirling bounds, Gaussian tail integral, and Gaussian determinant computation in Steps~3--4 of that proof therefore apply unchanged, giving the first two asserted moment limits and the profile bound.
-    For the mixed cycle moments, the forced-edge calculation divides only by the background factors $1+(d/n)xA_{ab}$, which remain bounded away from zero.
-    Each forced edge contributes the bounded polynomial $K_x(a,b)$; it is never divided out.
+    The Stirling bounds, Gaussian tail integral, and Gaussian determinant computation in the proof of \Cref{lem:Erdos-Renyi-local-moments} therefore apply unchanged, giving the first two asserted moment limits and the profile bound.
+
+    For the mixed cycle moments, prescribing an edge between colors $a,b$ in \eqref{eq:ER-prescribed-subgraph} replaces its averaged factor $1 + (d/n)xA_{a,b}$ by $(d/n)K_x(a,b)$.
+    The only factor divided out is the averaged one, whose modulus is at least $1/2$ for all sufficiently large $n$.
     The cycle trace is still $1+(q-1)x^\iota$, and intersecting cycle lists still contribute $O(n^{-1})$.
-    This proves the mixed-moment limit by Step~5 of the same proof.
+    The same cycle enumeration thus gives \eqref{eq:ER-cycle-mixed-moments}.
     These arguments concern polynomial moments only and do not define a Gibbs law at a graph with $P_G(t_*)=0$.
 \end{proof}
 

@@ -121,3 +121,7 @@ For each fixed closed disk $K$ inside $\Omega$, the distance from the origin to 
 Taking $z'=\overline z$ in the uniform limit in Corollary 5.6 verifies the second-moment hypothesis of Corollary 2.6 for the tail of the sequence. The area estimate and compactness argument are already in the preliminaries. The proofs of Lemmas 7.7, 8.3 and 9.4 now cite the same tightness criterion where they previously referred to those steps in Lemma 6.6.
 
 The identity theorem gives uniqueness for each function. The proof retains the measurable recovery of the Taylor coefficients from countably many real evaluations to identify the law of every subsequential limit.
+
+## Direct application of Lemma 2.8 in Section 6.4 (2026-12-18)
+
+Lemma 6.6 gives convergence in distribution in $\operatorname{Hol}(\Omega)$ and Lemma 6.2 gives almost sure nonvanishing of $W$. Lemma 2.8 therefore applies to $Y_n$ on each fixed closed disk $K=\overline{D(t,h')}$ with $0<h'<h$. Since $K$ is nonempty, nonvanishing of $Y_n$ on $K$ is exactly the joint event in Theorem 6.1. The minimum modulus and weak convergence estimates are proved in Lemma 2.8.
