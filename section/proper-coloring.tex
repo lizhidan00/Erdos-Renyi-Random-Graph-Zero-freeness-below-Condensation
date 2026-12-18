@@ -93,14 +93,11 @@ The following argument gives the margin needed for positive-temperature anchors 
     \[
         \kappa(s) = \frac{d(d' - d) \e^{-d'} q^2 s^4}{4(1 + (q - 1) s^2)(q - 1)}.
     \]
-    The factors $s^4$ cancel:
+    Hence the factors $s^4$ cancel as
     \[
-        \frac{L_0(s)^2}{4\kappa(s)}
-        =\frac{d(q-1)(1+(q-1)s^2)\e^{d'}}{d'-d}
-        \le\frac{dq\e^{d'}}{d'-d}.
+        \frac{L_0(s)^2}{4\kappa(s)} = \frac{d(q - 1)(1 + (q - 1) s^2) \e^{d'}}{d' - d} \le \frac{d q \e^{d'}}{d' - d}.
     \]
-    This proves \eqref{eq:coloring-uniform-noise-mean}.
-    The estimate is uniform in its constant; the finite-$n$ threshold may depend on the fixed $s$ and $u$.
+    Thus we conclude \eqref{eq:coloring-uniform-noise-mean}.
 \end{proof}
 
 \subsection{Local moments and concentration near the endpoint}
