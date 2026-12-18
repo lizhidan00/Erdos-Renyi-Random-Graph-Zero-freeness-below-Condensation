@@ -30,11 +30,8 @@ Recall the definition and note that all its factors are non-negative and bounded
 Therefore the variational definition of $d_\cond(q, 0)$ is well defined and consistent with \cite[Theorem 1.2]{COKPZ18}.
 The following argument gives the margin needed for positive-temperature anchors without assuming continuity of the threshold.
 \begin{lemma}[Softening and the quadratic stability margin] \label{lem:coloring-threshold-margin}
-    For $0<w<1$, $d_\cond(q,w)\ge d_\cond(q,0)$, and
-    \[
-        d_\cond(q,0)\le(q-1)^2.
-    \]
-    Fix $d<d'<d_\cond(q,0)$.
+    For $0 < w < 1$, it holds that $d_\cond(q, w) \ge d_\cond(q, 0)$ and $d_\cond(q, 0) \le (q - 1)^2$.
+    Now we fix $d < d' < d_\cond(q, 0)$.
     At every $s\in(t_*,0)$, let $w_s=(1+(q-1)s)/(1-s)$.
     For the noisy likelihood $\ell$ with observation rate $u\in[0,1]$,
     \begin{equation}\label{eq:coloring-uniform-noise-mean}
