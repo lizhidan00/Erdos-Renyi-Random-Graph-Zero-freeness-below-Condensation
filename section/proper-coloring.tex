@@ -68,15 +68,9 @@ The following argument gives the margin needed for positive-temperature anchors 
     \[
         \E{\ab(\sum_{i < j} B_{A_i, A_j})^2} = (q - 1) \binom{k}{2}.
     \]
-    Distinct pair terms are orthogonal, even if they share one index, and
+    Since $\E{V_k} = 1$, the expansion $\Lambda(1 + x) - x = x^2/2 + O(x^3)$ provides that
     \[
-        \E{\ab(\sum_{i<j}B_{A_iA_j})^2}=(q-1)\binom k2.
-    \]
-    Since $\E{V_k}=1$, the expansion
-    $\Lambda(1+x)-x=x^2/2+O(x^3)$ yields
-    \[
-        f_k\defeq\E{\Lambda(V_k)}
-        =\frac{q-1}{2}t_*^4\tau^4\binom k2+O_K(\tau^5),\qquad k\le K.
+        f_k \defeq \E{\Lambda(V_k)} = \frac{q - 1}{2} t_*^4 \tau^4 \binom{k}{2} + O_K(\tau^5), \qquad k \le K.
     \]
     All remainders are uniform for this finite set of $k$.
     The edge factor is $1+t_*\tau^2B_{A_1A_2}$, and consequently
