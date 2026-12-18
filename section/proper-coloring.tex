@@ -125,14 +125,13 @@ Now we establish the local moments and concentration near the critical endpoint 
 
     Now we consider the logarithm $\log W_{n, Q}(p)$ as the sum of the logarithms of the averaged factors.
     We convention here that the logarithm is the branch vanishing at $1$.
-    For $z,z'$ in a fixed bounded neighborhood of $t_*$, there is a constant $C$ such that $\max_{u,v} \abs{Q_{u,v}} \le C$.
-    For $n \ge 2dC$, we have $\abs{(d/n) Q_{u,v}} \le 1/2$, so the power series of $\log(1+w)$ at $w = 0$ gives, uniformly in the types and parameters,
+    For $z, z'$ in a fixed bounded neighborhood of $t_*$, there is a constant $C > 0$ such that $\max_{u, v} \abs{Q_{u, v}} \le C$.
+    Pick $n \ge 2dC$ such that $\abs{(d/n)Q_{u, v}} \le 1/2$.
+    The power series of $\log(1 + w)$ at $w = 0$ satisfies that uniformly in the types and parameters,
     \[
-        \log\ab(1 + \frac{d}{n} Q_{u,v})
-        = \frac{d}{n} Q_{u,v} - \frac{d^2}{2n^2} Q_{u,v}^2 + O(n^{-3}).
+        \log\ab(1 + \frac{d}{n} Q_{u,v}) = \frac{d}{n} Q_{u, v} - \frac{d^2}{2n^2} Q_{u, v}^2 + O(n^{-3}).
     \]
-    Summing over the $\binom{n}{2}$ pairs and grouping by type gives \eqref{eq:ER-finite-profile-expansion} with a uniform $O(n^{-1})$ remainder.
-    This calculation never requires $\log K_z(a,a')$.
+    Summing over the $\binom{n}{2}$ pairs and grouping by type we conclude \eqref{eq:ER-finite-profile-expansion} with a uniform $O(n^{-1})$ remainder.
 
     The first-moment domination uses only $\Re z<0$, and this holds on a small disk about $t_*$.
     For the pair moment the three quadratic coefficients in
