@@ -133,15 +133,14 @@ Now we establish the local moments and concentration near the critical endpoint 
     \]
     Summing over the $\binom{n}{2}$ pairs and grouping by type we conclude \eqref{eq:ER-finite-profile-expansion} with a uniform $O(n^{-1})$ remainder.
 
-    The first-moment domination uses only $\Re z<0$, and this holds on a small disk about $t_*$.
-    For the pair moment the three quadratic coefficients in
-    \eqref{eq:ER-local-rate-expansion} are
+    The first-moment domination uses only $\Re z < 0$ and this holds on a disk about $t_*$ with a small constant radius.
+    For the pair moment, the three quadratic coefficients in \eqref{eq:ER-local-rate-expansion} are respectively
     \[
-        1-dz,\qquad 1-dz',\qquad 1-dzz'.
+        1 - dz, \qquad 1 - dz', \qquad \text{and} \qquad 1 - dzz'.
     \]
-    Their real parts are strictly positive at $(t_*,t_*)$, by $dt_*^2<1$.
-    Choose $U_*$ so that these real parts have a common positive lower bound and $d|zz'|<1$ on its closure.
-    Absorbing the cubic entropy remainder then gives the same fixed ball $B$ and uniform quadratic profile bound as in \eqref{eq:ER-local-quadratic-gap}.
+    Their real parts are strictly positive at $(t_*, t_*)$ by the above setting $dt_*^2 < 1$.
+    Choose $U_*$ so that these real parts have a common positive lower bound and $d \abs{z z'} < 1$ on its closure $\overline{U_*}$.
+    Then absorbing the cubic entropy remainder, we show that uniform quadratic profile bound holds on the same fixed ball $B$ as in \Cref{eq:ER-local-quadratic-gap}.
     The Stirling bounds, Gaussian tail integral, and Gaussian determinant computation in the proof of \Cref{lem:Erdos-Renyi-local-moments} therefore apply unchanged, giving the first two asserted moment limits and the profile bound.
 
     For the mixed cycle moments, prescribing an edge between colors $a,b$ in \eqref{eq:ER-prescribed-subgraph} replaces its averaged factor $1 + (d/n)xA_{a,b}$ by $(d/n)K_x(a,b)$.
