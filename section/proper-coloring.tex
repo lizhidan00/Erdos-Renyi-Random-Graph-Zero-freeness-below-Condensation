@@ -37,7 +37,7 @@ The following argument gives the margin needed for positive-temperature anchors 
     \begin{equation} \label{eq:coloring-uniform-noise-mean}
         \limsup_{n \to \infty} \frac{1}{n} \E[\bbQ_{n, s}]{\ell} \le K_* u^2, \qquad \text{where } K_* \defeq \frac{dq\e^{d'}}{d' - d} + \frac{\log q}{2}.
     \end{equation}
-    Here the expectation includes the planted observations, and $K_*$ does not depend on $s$.
+    Here the expectation includes the planted observations.
 \end{lemma}
 \begin{proof}
     For every $s = \theta t_*$ with $\theta \in (0, 1)$, let $\pi_\theta$ denote the law of $\vecu + \theta(\mu - \vecu)$ where $\mu \sim \pi \in \scrP_{\vecu}$.
@@ -46,14 +46,15 @@ The following argument gives the margin needed for positive-temperature anchors 
         X \defeq q t_* \inner{\mu_1 - \vecu}{\mu_2 - \vecu}, \qquad g(a) \defeq \E{\Lambda(1 + aX)}, \quad a \in [0, 1].
     \]
     Then it immediately holds $1 + X \ge 0$ and $\E{X} = 0$.
-    By convexity of $\Lambda$, $g$ is convex; also $g(0)=0$ and $g(a)\ge0$ by Jensen's inequality.
-    Hence $g$ is nondecreasing on $[0,1]$.
-    The edge terms at $(s,\pi)$ and $(t_*,\pi_\theta)$ are respectively $g(\theta)$ and $g(\theta^2)$, so for every density $r\ge0$,
-    \begin{equation}\label{eq:coloring-Bethe-softening}
-        \calB_{r,s}(\pi)\le\calB_{r,t_*}(\pi_\theta).
+    By convexity of $\Lambda$, $g$ is convex with $g(0) = 0$ and $g(a) \ge 0$ by Jensen's inequality.
+    Hence $g$ is non-decreasing on the interval $[0, 1]$.
+    Observe that the edge terms at $(s, \pi)$ and $(t_*, \pi_\theta)$ are respectively $g(\theta)$ and $g(\theta^2)$.
+    Thus for every density $r \ge 0$, the definition of the Bethe free-energy provides that
+    \begin{equation} \label{eq:coloring-Bethe-softening}
+        \calB_{r, s}(\pi) \le \calB_{r, t_*}(\pi_\theta).
     \end{equation}
-    For every $r<d_\cond(q,0)$ the right side is at most zero.
-    Taking the supremum over $\pi$ proves the threshold comparison, and in particular $d'<d_\cond(q,w_s)$.
+    Under condensation, for every $r < d_\cond(q, 0)$, the right side is at most zero.
+    Then taking the supremum over $\pi$ immediately gives the threshold comparison and in particular $d' < d_\cond(q, w_s)$.
 
     We prove the stated upper bound on the endpoint threshold directly.
     Let $A$ be uniform on $[q]$ and let $\nu_\tau$ be the law of
