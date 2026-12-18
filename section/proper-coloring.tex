@@ -141,13 +141,12 @@ Now we establish the local moments and concentration near the critical endpoint 
     Their real parts are strictly positive at $(t_*, t_*)$ by the above setting $dt_*^2 < 1$.
     Choose $U_*$ so that these real parts have a common positive lower bound and $d \abs{z z'} < 1$ on its closure $\overline{U_*}$.
     Then absorbing the cubic entropy remainder, we show that uniform quadratic profile bound holds on the same fixed ball $B$ as in \Cref{eq:ER-local-quadratic-gap}.
-    The Stirling bounds, Gaussian tail integral, and Gaussian determinant computation in the proof of \Cref{lem:Erdos-Renyi-local-moments} therefore apply unchanged, giving the first two asserted moment limits and the profile bound.
+    Therefore the Stirling bounds, Gaussian tail integral and Gaussian determinant computation in the proof of \Cref{lem:Erdos-Renyi-local-moments} are unchanged, proving the first two asserted moment limits and the profile bound.
 
-    For the mixed cycle moments, prescribing an edge between colors $a,b$ in \eqref{eq:ER-prescribed-subgraph} replaces its averaged factor $1 + (d/n)xA_{a,b}$ by $(d/n)K_x(a,b)$.
+    Lastly, for the mixed cycle moments, prescribing an edge between colors $a,b$ in \eqref{eq:ER-prescribed-subgraph} replaces its averaged factor $1 + (d/n)xA_{a, b}$ by $(d/n)K_x(a, b)$.
     The only factor divided out is the averaged one, whose modulus is at least $1/2$ for all sufficiently large $n$.
-    The cycle trace is still $1+(q-1)x^\iota$, and intersecting cycle lists still contribute $O(n^{-1})$.
+    The cycle trace then remains $1 + (q - 1)x^\iota$ and intersecting cycle lists still contribute $O(n^{-1})$.
     The same cycle enumeration thus gives \eqref{eq:ER-cycle-mixed-moments}.
-    These arguments concern polynomial moments only and do not define a Gibbs law at a graph with $P_G(t_*)=0$.
 \end{proof}
 
 Fix this $B$, and let its radius be $r_B>0$.
