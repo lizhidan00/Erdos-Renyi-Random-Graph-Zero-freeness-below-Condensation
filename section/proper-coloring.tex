@@ -108,25 +108,23 @@ Now we establish the local moments and concentration near the critical endpoint 
 \end{lemma}
 \begin{proof}
     To conclude the lemma, it suffices to verify that the proof of \Cref{lem:Erdos-Renyi-local-moments} applies at this critical endpoint.
-    We first explain why the finite-profile expansion \eqref{eq:ER-finite-profile-expansion} remains valid when $K_{t_*}(a,a) = 0$.
+    We first explain why the finite-profile expansion \eqref{eq:ER-finite-profile-expansion} remains valid when $K_{t_*}(a, a) = 0$.
     Fix the vertex types $s_1, \ldots, s_n$ and let $p$ be their empirical distribution.
-    Write $1 + Q_{u,v}$ for the weight of an edge joining types $u$ and $v$.
-    For the first moment, $u = a$, $v = a'$ and $1 + Q_{u,v} = K_z(a,a') = 1 + z A_{a,a'}$.
-    For the pair moment, $u = (a,b)$, $v = (a',b')$ and $1 + Q_{u,v} = K_z(a,a') K_{z'}(b,b')$.
-    A pair of vertices contributes $1$ if the edge is absent, so its expected contribution is
+    Write $1 + Q_{u, v}$ for the weight of an edge joining types $u$ and $v$.
+    For the first moment, $u = a, v = a'$ and $1 + Q_{u, v} = K_z(a, a') = 1 + z A_{a, a'}$ and for the pair moment, $u = (a, b), v = (a', b')$ and $1 + Q_{u, v} = K_z(a, a') K_{z'}(b, b')$.
+    A pair of vertices contributes $1$ if the edge is absent.
+    Therefore its expected contribution is
     \[
-        \ab(1 - \frac{d}{n}) \cdot 1 + \frac{d}{n} (1 + Q_{u,v})
-        = 1 + \frac{d}{n} Q_{u,v}.
+        \ab(1 - \frac{d}{n}) \cdot 1 + \frac{d}{n} (1 + Q_{u, v}) = 1 + \frac{d}{n} Q_{u, v}.
     \]
     In particular, when $z = t_*$ and $a = a'$, the edge weight vanishes in both cases, but the expected contribution is $1 - d/n > 0$ for $n > d$.
-    By independence of the edges,
+    Then by independence of the edges,
     \[
-        \E[\bbP_n]{\prod_{\set{i,j} \in E(G)} (1 + Q_{s_i,s_j})}
-        = \prod_{i < j} \ab(1 + \frac{d}{n} Q_{s_i,s_j})
-        = W_{n,Q}(p).
+        \E[\bbP_n]{\prod_{\set{i, j} \in E(G)} (1 + Q_{s_i, s_j})} = \prod_{i < j} \ab(1 + \frac{d}{n} Q_{s_i, s_j}) = W_{n, Q}(p).
     \]
 
-    We define $\log W_{n,Q}(p)$ as the sum of the logarithms of the averaged factors, using the branch that vanishes at $1$.
+    Now we consider the logarithm $\log W_{n, Q}(p)$ as the sum of the logarithms of the averaged factors.
+    We convention here that the logarithm is the branch vanishing at $1$.
     For $z,z'$ in a fixed bounded neighborhood of $t_*$, there is a constant $C$ such that $\max_{u,v} \abs{Q_{u,v}} \le C$.
     For $n \ge 2dC$, we have $\abs{(d/n) Q_{u,v}} \le 1/2$, so the power series of $\log(1+w)$ at $w = 0$ gives, uniformly in the types and parameters,
     \[
