@@ -72,36 +72,26 @@ The following argument gives the margin needed for positive-temperature anchors 
     \[
         f_k \defeq \E{\Lambda(V_k)} = \frac{q - 1}{2} t_*^4 \tau^4 \binom{k}{2} + O_K(\tau^5), \qquad k \le K.
     \]
-    All remainders are uniform for this finite set of $k$.
-    The edge factor is $1+t_*\tau^2B_{A_1A_2}$, and consequently
+    For edge factors, it is $1 + t_* \tau^2 B_{A_1, A_2}$ and consequently
     \[
-        \E{\Lambda(E_{1,2})}
-          =\frac{q-1}{2}t_*^2\tau^4+O(\tau^6).
+        \E{\Lambda(E_{1, 2})} = \frac{q - 1}{2} t_*^2 \tau^4 + O(\tau^6).
     \]
-    Fix $r>t_*^{-2}$ and $D\sim\Poisson(r)$.
-    Each $f_k$ is nonnegative by Jensen's inequality, so discarding $D>K$ gives
+    Fix $r > t_*^{-2}$ and $D \sim \Poisson(r)$.
+    Each $f_k$ is nonnegative by Jensen's inequality and so discarding $D > K$ gives
     \[
-        \calB_{r,t_*}(\nu_\tau)
-        \ge\frac{q-1}{2}\tau^4
-           \ab(t_*^4\E{\binom D2\id{D\le K}}-\frac{rt_*^2}{2})
-           +O_K(\tau^5).
+        \calB_{r, t_*}(\nu_\tau) \ge \frac{q - 1}{2} \tau^4 \ab(t_*^4 \cdot \E{\binom{D}{2} \id{D \le K}} - \frac{r t_*^2}{2}) + O_K(\tau^5).
     \]
-    As $K\to\infty$ the expression in parentheses tends to
-    $rt_*^2(rt_*^2-1)/2>0$.
-    First fix such a sufficiently large $K$ and then take $\tau$ small.
-    This gives a positive Bethe value and proves $d_\cond(q,0)\le t_*^{-2}$.
-    In particular, our strict density assumption implies $dt_*^2<1$.
+    As $K \to \infty$, the expression in parentheses tends to $r t_*^2(rt_*^2 - 1)/2 > 0$.
+    Then we firstly fix such a sufficiently large $K$ and then take $\tau$ sufficiently small, and obtain a positive Bethe value, leading to $d_\cond(q, 0) \le t_*^{-2}$.
+    In particular, our strict density assumption implies $dt_*^2 < 1$.
 
-    Finally, at each fixed positive-temperature $s$, the already proved variational and ensemble-transfer bounds
-    (\Cref{lem:space-property,lem:noisy-variational-functional,thm:free-energy-transfer}) give
+    Finally, at each fixed positive-temperature $s$, \Cref{lem:space-property,lem:noisy-variational-functional,thm:free-energy-transfer} together give
     \[
-        \limsup_n\frac1n\E{\ell}
-        \le\ab(\frac{L_0(s)^2}{4\kappa(s)}+\frac{\log q}{2})u^2.
+        \limsup_n \frac{1}{n} \E{\ell} \le \ab(\frac{L_0(s)^2}{4 \kappa(s)} + \frac{\log q}{2}) u^2
     \]
-    Here $L_0(s)=dqs^2$, and the constant in the variational bound is
+    where we recall that $L_0(s) = dqs^2$ and the constant in the variational bound is
     \[
-        \kappa(s)=\frac{d(d'-d)\e^{-d'}q^2s^4}
-                    {4(1+(q-1)s^2)(q-1)}.
+        \kappa(s) = \frac{d(d' - d) \e^{-d'} q^2 s^4}{4(1 + (q - 1) s^2)(q - 1)}.
     \]
     The factors $s^4$ cancel:
     \[
