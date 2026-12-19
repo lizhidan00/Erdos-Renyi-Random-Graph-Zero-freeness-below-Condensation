@@ -224,25 +224,24 @@ Provided concepts above, we state the following uniform concentration phenomenon
     Applying \eqref{eq:coloring-conditional-concentration} at $v = \beta n/2$ and using $\beta \le 1 \le  L_\eps$ prove \eqref{eq:coloring-uniform-concentration}.
 
     For the overlap, we spell out the explicit choice of the observation rate.
-    In the two-replica observation experiment used in \Cref{lem:strong-overlap-tail}, the same locations are used for both replicas, with independent label noises.
-    The channel is $C=\frac12\bfI+\frac1{2q}\one\one^\top$.
-    It maps the overlap to $C^\top\rho C$ and satisfies
-    $\normF{C^\top(\rho-\rho_0)C}\ge\normF{\rho-\rho_0}/4$.
-    At observation rate $u$, the counts $N_v$ are independent $\Poisson(u)$ variables, so the probability that a vertex is observed exactly once is $p_u=u\e^{-u}$.
-    Testing the empirical noisy pair counts at these vertices, with threshold $np_u\eta/(8q)$, gives an observable event $\mathcal H$ and $c_0=c_0(q,\eta)>0$ such that
+    Recall that in the two-replica observation experiment used in \Cref{lem:strong-overlap-tail}, the same locations are used for both replicas with independent label noises.
+    The channel there is $C = \frac{1}{2} \bfI + \frac{1}{2q} \one \one^\top$ and it maps the overlap to $C^\top \rho C$ and satisfies
     \[
-        \bbT(\{\normF{\rho-\rho_0}>\eta\}\cap\mathcal H^c)
-             \le\e^{-c_0p_un},\qquad
-        \bbU(\mathcal H)\le\e^{-c_0p_un}.
+        \normF{C^\top \ab(\rho - \rho_0) C} \ge \frac{1}{4} \normF{\rho - \rho_0}.
     \]
-    Here $\bbT$ is the planted two-replica experiment, and $\bbU$ keeps its graph and location laws but uses independent uniform labels.
-    To justify the count bound, write
+    At observation rate $u$, the counts $N_v$ are independent $\Poisson(u)$ variables.
+    Then the probability that a vertex is observed exactly once is $p_u = u\e^{-u}$.
+    Testing the empirical noisy pair counts at these vertices with threshold $np_u\eta/(8q)$ gives an observable event $\calH$ and $c_0 = c_0(q, \eta) > 0$ such that
     \[
-        S_{ab}=\sum_v J_v\ab(\id{B_v=a,B'_v=b}-q^{-2}),\qquad
-        J_v=\id{N_v=1}.
+        \bbT\ab(\set{\normF{\rho - \rho_0} > \eta} \cap \calH^c) \le \e^{-c_0 p_u n}, \qquad \bbU(\calH) \le \e^{-c_0 p_u n}
     \]
-    The test is $\mathcal H=\{\max_{a,b}|S_{ab}|\ge np_u\eta/(8q)\}$.
-    Conditional on $G,\sigma,\tau$, these vertex contributions are independent, each lies in an interval of length $1$, and each has variance at most $\E{J_v}=p_u$.
+    where similar to \Cref{lem:strong-overlap-tail}, $\bbT$ is the planted two-replica experiment and $\bbU$ keeps its graph and location laws but uses independent uniform labels.
+    To justify the count bound, consider
+    \[
+        S_{a, b} \defeq \sum_v J_v \ab(\id{B_v = a, B_v' = b} - q^{-2}), \quad \text{where} \quad J_v \defeq \id{N_v = 1}.
+    \]
+    The test is $\calH = \set{\max_{a, b} \abs{S_{a, b}} \ge n p_u \eta/(8q)}$.
+    Conditional on revealing the graph $G$ and two replicas $\sigma$ and $\tau$, these vertex have independent contributions and each lies in an interval of length $1$ with variance at most $\E{J_v} = p_u$.
     Their conditional mean sums to $np_u[(C^\top\rho C)_{ab}-q^{-2}]$.
     Under $\bbU$, the same variance bound holds conditional on $G$, and the mean is zero.
     Exposing the vertices gives a martingale with increments bounded by $1$ and variance sum at most $np_u$.
