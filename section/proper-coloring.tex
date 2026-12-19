@@ -201,20 +201,18 @@ Provided concepts above, we state the following uniform concentration phenomenon
     with a uniform $O(1)$ term and normalizer bounded below.
     Since $s_\eps < 0$, this density is uniformly bounded above.
     Then a direct multinomial concentration gives a bound $C\exp(-c a^2 n)$ for a profile deviation exceeding $a$, and $\E{\norm{p - \vecu}_1} \le Cn^{-1/2}$.
-    In the pair case, the uniform bound from \Cref{lem:coloring-endpoint-moments} gives
+    For the pair case, by the uniform bound from \Cref{lem:coloring-endpoint-moments},
     \[
-        \Pr{p=p'}\le Cn^{-(q^2-1)/2}
-                         \exp(-cn\normF{p'-\rho_0}^2),\qquad p'\in B.
+        \forall p' \in B, \quad \Pr{p = p'} \le Cn^{-(q^2 - 1)/2} \exp\ab(-cn \normF{p' - \rho_0}^2).
     \]
-    Summing it over lattice cells, as in Step~3 of \Cref{lem:Erdos-Renyi-local-moments}, gives $\E{\norm{p-\rho_0}_1}\le Cn^{-1/2}$.
-    For each fixed $a>0$, counting at most $(n+1)^{q^2}$ profiles also gives
-    $\Pr{\norm{p-\rho_0}_1>a}\le\exp(-c a^2n)$ for all sufficiently large $n$.
-    The constants in these bounds do not depend on $\eps$.
-
-    The conditional mean $m_n(p)=\E{X\mid u}$ depends only on the profile, by vertex-permutation symmetry.
-    If two latent assignments differ at $h$ vertices, coupling their conditional edges by common uniform random variables produces at most $C_3h$ differing edges in expectation.
-    In the observation case, using the same observation positions adds at most $C_3h$ differing marks in expectation.
-    Hence
+    Summing it over lattice cells, as in the analysis of \Cref{lem:Erdos-Renyi-local-moments}, we obtain $\E{\norm{p - \rho_0}_1} \le Cn^{-1/2}$.
+    Now given a fixed $a > 0$, there are at most $(n + 1)^{q^2}$ possible profiles and therefore for all sufficiently large $n$,
+    \[
+        \Pr{\norm{p - \rho_0}_1 > a} \le \exp\ab(-c a^2 n).
+    \]
+    By symmetry of permuting vertices, the conditional mean $m_n(p) \defeq \E{X \mid u}$ depends only on the profile.
+    Meanwhile, if two latent assignments differ at $h$ vertices, coupling their conditional edges by common uniform random variables only produces at most $C_3 h$ differing edges in expectation for some constant $C_3 > 0$.
+    Then in the observation case, we use the same observation positions and add at most $C_3h$ differing marks in expectation, leading to the following Lipschitz property of $m_n$:
     \[
         |m_n(p)-m_n(p')|\le C_4L_\eps n\norm{p-p'}_1.
     \]

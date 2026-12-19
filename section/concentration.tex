@@ -258,7 +258,7 @@ Now we state the planted concentration for our \Erdos-\Renyi random models.
         \bbQ(\norm{\alpha - \vecu}_1 > \delta) \le \e^{-c_\delta n}.
     \end{equation}
 
-    Next, we show that $m(\sigma)$ is Lipchitz.
+    Next, we show that $m(\sigma)$ is Lipschitz.
     Observe that $m(\sigma)$ depends only on the profile $\alpha(\sigma)$.
     For two assignments $\sigma, \sigma'$ differing at $h$ vertices, we couple their conditional graph laws using the same independent uniform random variables for each possible edge.
     To bound the discrepancy, only edges incident to vertices with different colors in two assignments can have different probabilities.
@@ -278,7 +278,7 @@ Now we state the planted concentration for our \Erdos-\Renyi random models.
 
     We pick a deterministic assignment $\sigma_0$ such that its color counts differ by at most one and set $c_n \defeq m(\sigma_0)$.
     For a profile $\alpha$, after matching vertices of the same color, an assignment with profile $\alpha$ can be changed into one with the profile $\alpha_0 \defeq \alpha(\sigma_0)$ using $h = \frac{n}{2} \norm{\alpha - \alpha_0}_1$ recolorings.
-    Since $\norm{\alpha_0 - \vecu}_1 = O(1/n)$, by the Lipchitz property of $m(\sigma)$,
+    Since $\norm{\alpha_0 - \vecu}_1 = O(1/n)$, by the Lipschitz property of $m(\sigma)$,
     \[
         \abs{m(\sigma) - c_n} \le C n\norm{\alpha - \vecu}_1 + O(1)
     \]
