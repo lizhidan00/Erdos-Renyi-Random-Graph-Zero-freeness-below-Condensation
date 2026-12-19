@@ -267,28 +267,21 @@ Provided concepts above, we state the following uniform concentration phenomenon
     We take $n$ sufficiently large and then conclude \eqref{eq:coloring-uniform-overlap-tail}.
 \end{proof}
 
-\subsection{A fixed truncation whose errors survive the endpoint limit}
+\subsection{The fixed truncation limiting the endpoint}
 Now we construct the graph event for truncation at $s_\eps = t_* + \eps$ as in \Cref{lem:fixed-graph-truncation-real}.
 Observe that taking $t = s_\eps$ in \eqref{eq:complex-edge-weight-comparison} gives $L_t = 1/\eps$.
 Thus by \eqref{eq:fixed-truncation-radius-budget}, $h \le \eps/2 < \abs{s_\eps - t_*}$ and the resulting disk does not contain $t_*$.
 On the other hand, for every $\abs{z - t_*} \le \eps$, we have $\abs{K_z(a, a)} \le (q - 1)\eps = K_{s_\eps}(a, a)$.
 Since the off-diagonal entries of $K_{s_\eps}$ are bounded away from zero, comparing the configuration weights on a graph with $O(n)$ edges only introduces a factor of $\e^{O(\eps n)}$.
 To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentration} to estimate how the exponent $\gamma$ in \eqref{eq:three-real-truncation-errors} depends on $\eps$.
-\begin{lemma}[Quantitative truncation at a positive-temperature anchor]
-\label{lem:coloring-quantitative-truncation}
-    There are constants $a_0,c_*,C_{\rm e}>0$, independent of $\eps$, such that, with
+\begin{lemma} \label{lem:coloring-quantitative-truncation}
+    There are constants $a_0, c_*, C_{\e} > 0$ independent of $\eps$ such that with
     \[
-        \alpha_\eps=\frac{a_0}{L_\eps^2},\qquad
-        \gamma_\eps=\frac{c_*}{L_\eps^6},\qquad
-        \calE_{n,\eps}=\set{R_{G,\eps}\le\e^{-\alpha_\eps n/2},\
-                            |E(G)|\le C_{\rm e}n},
+        \alpha_\eps \defeq \frac{a_0}{L_\eps^2}, \qquad \gamma_\eps \defeq \frac{c_*}{L_\eps^6}, \qquad \calE_{n, \eps} \defeq \set{R_{G, \eps} \le \e^{-\alpha_\eps n/2}, \abs{E(G)} \le C_{\e} n},
     \]
-    for every fixed $0<\eps\le\eps_0$ and all sufficiently large $n$,
-    \begin{equation}\label{eq:coloring-three-real-errors}
-        \E{P_\eps\id{\calE_{n,\eps}^c}}
-        +\E{H_\eps\id{\calE_{n,\eps}^c}}
-        +\E{(P_\eps^2-H_\eps)\id{\calE_{n,\eps}}}
-        \le\e^{-\gamma_\eps n}.
+    for every fixed $\eps \in (0, \eps_0]$ and all sufficiently large $n$,
+    \begin{equation} \label{eq:coloring-three-real-errors}
+        \E{P_\eps \id{\calE_{n, \eps}^c}} + \E{H_\eps \id{\calE_{n, \eps}^c}} + \E{(P_\eps^2 - H_\eps) \id{\calE_{n,\eps}}} \le \e^{-\gamma_\eps n}.
     \end{equation}
 \end{lemma}
 \begin{proof}
