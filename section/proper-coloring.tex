@@ -242,11 +242,10 @@ Provided concepts above, we state the following uniform concentration phenomenon
     \]
     The test is $\calH = \set{\max_{a, b} \abs{S_{a, b}} \ge n p_u \eta/(8q)}$.
     Conditional on revealing the graph $G$ and two replicas $\sigma$ and $\tau$, these vertex have independent contributions and each lies in an interval of length $1$ with variance at most $\E{J_v} = p_u$.
-    Their conditional mean sums to $np_u[(C^\top\rho C)_{ab}-q^{-2}]$.
-    Under $\bbU$, the same variance bound holds conditional on $G$, and the mean is zero.
-    Exposing the vertices gives a martingale with increments bounded by $1$ and variance sum at most $np_u$.
-    Applying \Cref{lem:Freedman-inequality} and taking a union bound over the $q^2$ coordinates proves the displayed test bounds.
-    Their constants depend on $q,\eta$ only.
+    Summing over all edges gives their conditional mean $n p_u ((C^\top \rho C)_{a, b} - q^{-2})$.
+    Under $\bbU$, the same variance bound holds conditional on $G$ with zero mean.
+    It allows us to construct the Doob's martingale by exposing vertices one by one with increments bounded by $1$ and variance sum at most $n p_u$.
+    By \Cref{lem:Freedman-inequality} together with a union bound over the $q^2$ coordinates, the displayed test bounds is shown with constants depending only on $q$ and $\eta$.
 
     Choose a fixed $0<u\le1$ with $K_*u^2\le c_0p_u/32$.
     This choice is independent of $\eps$ by \eqref{eq:coloring-uniform-noise-mean}.
