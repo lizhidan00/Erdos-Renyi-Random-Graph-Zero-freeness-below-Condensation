@@ -214,16 +214,16 @@ Provided concepts above, we state the following uniform concentration phenomenon
     Meanwhile, if two latent assignments differ at $h$ vertices, coupling their conditional edges by common uniform random variables only produces at most $C_3 h$ differing edges in expectation for some constant $C_3 > 0$.
     Then in the observation case, we use the same observation positions and add at most $C_3h$ differing marks in expectation, leading to the following Lipschitz property of $m_n$:
     \[
-        |m_n(p)-m_n(p')|\le C_4L_\eps n\norm{p-p'}_1.
+        \abs{m_n(p) - m_n(p')} \le C_4 L_\eps n\norm{p - p'}_1.
     \]
-    Let $p_n^0$ be a feasible rounded uniform profile and put $c_n=m_n(p_n^0)$.
-    The profile mean bounds imply $|\E{X}-c_n|\le C_5L_\eps\sqrt n$.
-    For fixed $\eps,\beta$ this is at most $\beta n/4$ for large $n$.
-    On a profile ball of radius $\beta/(8C_4L_\eps)$ the same coupling bound gives $|m_n(p)-c_n|\le\beta n/4$ for large $n$.
-    Its complement has probability at most $C\exp(-c\beta^2n/L_\eps^2)$.
-    Applying \eqref{eq:coloring-conditional-concentration} at $v=\beta n/2$ and using $\beta\le1\le L_\eps$ proves \eqref{eq:coloring-uniform-concentration}.
+    Here $C_4$ is a uniform constant.
+    Let $p_n^0$ be a feasible rounded uniform profile and put $c_n = m_n(p_n^0)$.
+    The profile mean bounds imply $\abs{\E{X} - c_n} \le C_5 L_\eps \sqrt n$ for some constant $C_5 > 0$.
+    For fixed $\eps, \beta$ and sufficiently large $n$, this is at most $\beta n/4$.
+    That is to say, on a profile ball of radius $\beta/(8 C_4 L_\eps)$, this coupling bound gives $\abs{m_n(p) - c_n} \le \beta n/4$ for all sufficiently large $n$, and its complement has probability at most $C\exp(-c \beta^2 n/L_\eps^2)$.
+    Applying \eqref{eq:coloring-conditional-concentration} at $v = \beta n/2$ and using $\beta \le 1 \le  L_\eps$ prove \eqref{eq:coloring-uniform-concentration}.
 
-    For the overlap bound we spell out the choice of the observation rate.
+    For the overlap, we spell out the explicit choice of the observation rate.
     In the two-replica observation experiment used in \Cref{lem:strong-overlap-tail}, the same locations are used for both replicas, with independent label noises.
     The channel is $C=\frac12\bfI+\frac1{2q}\one\one^\top$.
     It maps the overlap to $C^\top\rho C$ and satisfies
