@@ -154,36 +154,27 @@ Pick a small $\eps_0 > 0$ such that
 \[
     \eps_0 \le \min\;\set{\frac{1}{4}, \frac{1}{2(q - 1)}}, \qquad \set{z \;:\; \abs{z - t_*} \le 2\eps_0} \subset U_*.
 \]
-For $0<\eps\le\eps_0$, put
-\begin{equation}\label{eq:coloring-soft-anchor}
-    s_\eps=t_*+\eps,\qquad L_\eps=1+\log(1/\eps),\qquad
-    P_\eps=P_G(s_\eps),\qquad H_\eps=H_{G,B}(s_\eps,s_\eps).
+For simplicity, for every $\eps \in (0, \eps_0]$, write
+\begin{equation} \label{eq:coloring-soft-anchor}
+    s_\eps = t_* + \eps, \qquad L_\eps = 1 + \log(1/\eps), \qquad P_\eps = P_G(s_\eps), \qquad H_\eps = H_{G, B}(s_\eps, s_\eps).
 \end{equation}
-Every such anchor has strictly positive weights.
-Define $R_{G,\eps}$ by \eqref{eq:soft-overlap-truncation} at $s_\eps$, and let
+Clearly every such anchor has strictly positive weights, and define $R_{G, \eps}$ by \eqref{eq:soft-overlap-truncation} at $s_\eps$ and let
 \[
-    \frac{\d\bbQ_{n,\eps}}{\d\bbP_n}
-       =\frac{P_\eps}{a_n(s_\eps)},\qquad
-    \frac{\d\bbQ_{n,B,\eps}}{\d\bbP_n}
-       =\frac{H_\eps}{b_{n,\eps}},\qquad b_{n,\eps}=\E{H_\eps}.
+    \frac{\d\bbQ_{n, \eps}}{\d\bbP_n} = \frac{P_\eps}{a_n(s_\eps)}, \qquad \frac{\d\bbQ_{n, B, \eps}}{\d\bbP_n} = \frac{H_\eps}{b_{n,\eps}}, \qquad b_{n, \eps} \defeq \E{H_\eps}.
 \]
-By \Cref{lem:coloring-endpoint-moments}, these normalizers are bounded above and away from zero uniformly in $0<\eps\le\eps_0$ for all sufficiently large $n$.
-
-\begin{lemma}[Uniform dependence of the concentration exponent]
-\label{lem:coloring-logarithmic-concentration}
-    There are constants $c,C>0$, independent of $\eps$, such that for each fixed $0<\eps\le\eps_0$ and $0<\beta\le1$, and all sufficiently large $n$,
-    \begin{equation}\label{eq:coloring-uniform-concentration}
-        \Pr{|X-\E{X}|>\beta n}
-        \le C\exp\ab(-\frac{c\beta^2 n}{L_\eps^2}).
+We mention here that \Cref{lem:coloring-endpoint-moments} clarifies that these normalizers are bounded above and away from zero uniformly in $(0, \eps_0]$ for all sufficiently large $n$.
+Provided concepts above, we state the following uniform concentration phenomenon on $(0, \eps_0]$.
+\begin{lemma} \label{lem:coloring-logarithmic-concentration}
+    There are constants $c, C > 0$ independent of $\eps$ such that for each fixed $0 < \eps \le \eps_0$ and $0 < \beta \le 1$, and all sufficiently large $n$,
+    \begin{equation} \label{eq:coloring-uniform-concentration}
+        \Pr{\abs{X - \E{X}} > \beta n} \le C\exp\ab(-\frac{c\beta^2 n}{L_\eps^2}).
     \end{equation}
-    This holds for $X=\ell$ under the single-replica planted law with any fixed observation rate in $[0,1]$, and for $X=\log R_{G,\eps}$ under $\bbQ_{n,B,\eps}$.
-    For every fixed $\eta>0$, there is also $c_\eta>0$, independent of $\eps$, such that
-    \begin{equation}\label{eq:coloring-uniform-overlap-tail}
-        \E[\bbQ_{n,\eps}]{\mu_{G,s_\eps}^{\otimes2}
-             (\normF{\rho-\rho_0}>\eta)}
-        \le\exp\ab(-\frac{c_\eta n}{L_\eps^2})
+    This holds for $X = \ell$ under the single-replica planted law with any fixed observation rate in $[0, 1]$, and for $X = \log R_{G, \eps}$ under $\bbQ_{n, B, \eps}$.
+    Meanwhile, for every fixed $\eta > 0$, there is also $c_\eta > 0$ independent of $\eps$ such that
+    \begin{equation} \label{eq:coloring-uniform-overlap-tail}
+        \E[\bbQ_{n, \eps}]{\mu_{G, s_\eps}^{\otimes 2}\ab(\normF{\rho - \rho_0} > \eta)} \le \exp\ab(-\frac{c_\eta n}{L_\eps^2})
     \end{equation}
-    for all sufficiently large $n$ depending on the fixed $\eps,\eta$.
+    for all sufficiently large $n$ depending on the fixed $\eps, \eta$.
 \end{lemma}
 \begin{proof}
     We make the parameter dependence in the concentration proofs explicit.
