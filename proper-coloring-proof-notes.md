@@ -70,6 +70,8 @@ A common weighted edge-count tail controls both lost masses outside `M<=C_e n`. 
 
 ## The comparison that reaches zero temperature
 
+At `t = s_epsilon`, Section 5 gives `L_t = (q-1)/((q-1)epsilon) = 1/epsilon`. Its condition `2 L_t h <= 1` forces `h <= epsilon/2`, whereas the endpoint is at distance `epsilon` from the center. This explains why Section 7.3 compares weights on a disk centered at the endpoint itself.
+
 For `|z-t_*|<=epsilon`, the diagonal edge factor obeys
 
 `|K_z(a,a)| <= K_{s_epsilon}(a,a)`.
@@ -82,7 +84,7 @@ Hence the single and pair configuration comparisons cost only `exp(2epsilon M)` 
 
 `4epsilon<=1`, `4epsilon C_e <= gamma_epsilon/2`.
 
-This is possible because `epsilon (1+log(1/epsilon))^6 -> 0`. The generic positive-anchor derivative bound would instead lose a factor `1/k_-`, so it would not establish an endpoint neighborhood; the separate diagonal/off-diagonal comparison is essential.
+This is possible because `epsilon (1+log(1/epsilon))^6 -> 0`.
 
 The resulting estimates control expected suprema of the absolute first and pair truncation errors over the entire endpoint disk. They transfer all needed moments and give local second absolute-moment bounds for the truncated random polynomial.
 

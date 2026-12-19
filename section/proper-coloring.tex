@@ -268,7 +268,12 @@ Provided concepts above, we state the following uniform concentration phenomenon
 \end{proof}
 
 \subsection{A fixed truncation whose errors survive the endpoint limit}
-
+Now we construct the graph event for truncation at $s_\eps = t_* + \eps$ as in \Cref{lem:fixed-graph-truncation-real}.
+Observe that taking $t = s_\eps$ in \eqref{eq:complex-edge-weight-comparison} gives $L_t = 1/\eps$.
+Thus by \eqref{eq:fixed-truncation-radius-budget}, $h \le \eps/2 < \abs{s_\eps - t_*}$ and the resulting disk does not contain $t_*$.
+On the other hand, for every $\abs{z - t_*} \le \eps$, we have $\abs{K_z(a, a)} \le (q - 1)\eps = K_{s_\eps}(a, a)$.
+Since the off-diagonal entries of $K_{s_\eps}$ are bounded away from zero, comparing the configuration weights on a graph with $O(n)$ edges only introduces a factor of $\e^{O(\eps n)}$.
+To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentration} to estimate how the exponent $\gamma$ in \eqref{eq:three-real-truncation-errors} depends on $\eps$.
 \begin{lemma}[Quantitative truncation at a positive-temperature anchor]
 \label{lem:coloring-quantitative-truncation}
     There are constants $a_0,c_*,C_{\rm e}>0$, independent of $\eps$, such that, with
