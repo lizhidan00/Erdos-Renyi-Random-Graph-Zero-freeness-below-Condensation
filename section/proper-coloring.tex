@@ -177,29 +177,29 @@ Provided concepts above, we state the following uniform concentration phenomenon
     for all sufficiently large $n$ depending on the fixed $\eps, \eta$.
 \end{lemma}
 \begin{proof}
-    We make the parameter dependence in the concentration proofs explicit.
-    The minimum and maximum edge weights are
+    Set
     \[
-        k_-=(q-1)\eps,\qquad k_+=b_*-\eps\le b_*.
+        k_- \defeq (q - 1) \eps, \qquad k_+ \defeq b_* - \eps \le b_*.
     \]
-    Thus the change in either observable under one edge edit is at most $C_0L_\eps$, with $C_0$ depending only on $q$.
-    For $\log R_{G,\eps}$ this follows from the cost $2\log(k_+/k_-)$; for $\ell$ it follows by subtracting the two log partition functions.
-    An observation edit has cost bounded in terms of $q$ alone, since its weights lie in $[1/2,(q+1)/2]$.
-    Conditional on the full latent assignment or pair assignment, the edge probabilities are at most $C_1/n$ and their sum is at most $C_1n$, uniformly in $\eps$.
+    Then each edge weights lie in the interval $[k_-, k_+]$.
+    Thus the change in either observable under one edge edit is at most $C_0 L_\eps$ with $C_0$ depending only on $q$.
+    For $\log R_{G, \eps}$ this follows from the cost $2\log(k_+/k_-)$; for $\ell$ it follows by subtracting the two log partition functions.
+    Additionally, an observation edit has cost bounded in terms of $q$ alone since its weights lie in $[1/2, (q + 1)/2]$.
+    Then conditional on the full latent assignment or pair assignment, the edge probabilities are at most $C_1/n$ and their sum is at most $C_1 n$ where $C_1$ has no independence on $\eps$.
     Observation counts have total mean at most $n$.
-    Therefore \Cref{lem:sparse-product-concentration} gives, conditional on the latent assignment $u$,
-    \begin{equation}\label{eq:coloring-conditional-concentration}
-        \Pr{|X-\E{X\mid u}|>v\mid u}
-        \le2\exp\ab(-\frac{v^2}{C_2(nL_\eps^2+L_\eps v)}).
+    Hence by \Cref{lem:sparse-product-concentration}, conditional on the latent assignment $u$,
+    \begin{equation} \label{eq:coloring-conditional-concentration}
+        \Pr{\abs{X - \E{X \mid u}} > v \mid u} \le 2 \exp\ab(-\frac{v^2}{C_2\ab(n L_\eps^2 + L_\eps v)})
     \end{equation}
+    for some uniform constant $C_2 > 0$.
 
-    We next control the latent profile $p$.
-    In the single-replica case its density relative to uniform spins is proportional to
+    Next we control the latent profile $p$.
+    In the single-replica case, its density relative to uniform spins is proportional to
     \[
-        \exp\ab(\frac{dqs_\eps n}{2}\norm{p-\vecu}_2^2+O(1)),
+        \exp\ab(\frac{d q s_\eps n}{2} \norm{p - \vecu}_2^2 + O(1))
     \]
     with a uniform $O(1)$ term and normalizer bounded below.
-    Since $s_\eps<0$, this density is uniformly bounded above.
+    Since $s_\eps < 0$, this density is uniformly bounded above.
     Multinomial concentration gives a bound $C\exp(-c a^2n)$ for a profile deviation exceeding $a$, and $\E{\norm{p-\vecu}_1}\le Cn^{-1/2}$.
     In the pair case, the uniform bound from \Cref{lem:coloring-endpoint-moments} gives
     \[
