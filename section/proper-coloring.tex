@@ -247,28 +247,24 @@ Provided concepts above, we state the following uniform concentration phenomenon
     It allows us to construct the Doob's martingale by exposing vertices one by one with increments bounded by $1$ and variance sum at most $n p_u$.
     By \Cref{lem:Freedman-inequality} together with a union bound over the $q^2$ coordinates, the displayed test bounds is shown with constants depending only on $q$ and $\eta$.
 
-    Choose a fixed $0<u\le1$ with $K_*u^2\le c_0p_u/32$.
-    This choice is independent of $\eps$ by \eqref{eq:coloring-uniform-noise-mean}.
-    For each fixed $\eps$ and large $n$, both log likelihoods have mean at most $c_0p_un/16$.
-    Let $\mathcal D=\{\ell,\ell'\le c_0p_un/4\}$.
-    Applying \eqref{eq:coloring-uniform-concentration} at deviation $\beta_0n$, where $\beta_0=\min\{c_0p_u/8,1\}$, gives
+    Choose a fixed $u \in (0, 1]$ such that $K_* u^2 \le c_0 p_u/32$.
+    We mention here that by \eqref{eq:coloring-uniform-noise-mean}, $u$ is independent of $\eps$.
+    For each fixed $\eps$ and sufficiently large $n$, both log-likelihoods have mean at most $c_0 p_u n/16$.
+    Let $\calD = \set{\ell, \ell' \le c_0 p_un/4}$.
+    By \eqref{eq:coloring-uniform-concentration} at $\beta = \min\set{c_0 p_u/8, 1}$,
     \[
-        \bbT(\mathcal D^c)\le C\exp(-c_6n/L_\eps^2).
+        \bbT\ab(\calD^c) \le C \exp(-c_6 n/L_\eps^2)
     \]
-    After integrating out the two hidden replicas, the observable density is exactly
-    $\d\bbT_{\rm obs}/\d\bbU=\exp(\ell+\ell')$.
-    It is at most $\exp(c_0p_un/2)$ on $\mathcal D$.
-    Therefore
+    for some uniform constant $c_6 > 0$.
+    After integrating out the two hidden replicas, the observable density is exactly $\d\bbT_\obs/\d\bbU = \exp(\ell + \ell')$.
+    It is at most $\exp(c_0 p_u n/2)$ on $\calD$, and therefore
     \[
     \begin{aligned}
-        \bbT(\normF{\rho-\rho_0}>\eta)
-        &\le\bbT(\{\normF{\rho-\rho_0}>\eta\}\cap\mathcal H^c)
-             +\bbT(\mathcal D^c)+\bbT(\mathcal H\cap\mathcal D)\\
-        &\le\e^{-c_0p_un}+C\e^{-c_6n/L_\eps^2}
-                         +\e^{-c_0p_un/2}.
+        \bbT\ab(\normF{\rho - \rho_0} > \eta) &\le \bbT\ab(\set{\normF{\rho - \rho_0} > \eta} \cap \calH^c) + \bbT(\calD^c) + \bbT(\calH \cap \calD) \\
+        &\le \e^{-c_0 p_u n} + C\e^{-c_6n/L_\eps^2} + \e^{-c_0p_un/2}.
     \end{aligned}
     \]
-    Reducing a constant and taking $n$ large proves \eqref{eq:coloring-uniform-overlap-tail}.
+    We take $n$ sufficiently large and then conclude \eqref{eq:coloring-uniform-overlap-tail}.
 \end{proof}
 
 \subsection{A fixed truncation whose errors survive the endpoint limit}
