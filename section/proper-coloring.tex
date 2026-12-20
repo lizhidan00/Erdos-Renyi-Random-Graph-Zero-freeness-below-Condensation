@@ -398,15 +398,12 @@ We provide the following proposition on absolute truncation errors across zero t
 
 \subsection{Small-subgraph conditioning and the endpoint analytic limit}
 We finish the proof without assuming in advance that the graph is colorable or that $\calE_n^*$ is typical.
-On an auxiliary space, take independent $C_\iota\sim\Poisson(\mu_\iota)$ and define
-\begin{equation}\label{eq:coloring-cycle-limit}
-\begin{aligned}
-    W_*(z)=a(z)\exp\Bigg\{&\sum_{\iota\ge3}(C_\iota-\mu_\iota)\delta_\iota(z)\\
-            &+\sum_{\iota\ge3}C_\iota
-               [\log(1+\delta_\iota(z))-\delta_\iota(z)]\Bigg\}.
-\end{aligned}
+On an auxiliary space, take independent $C_\iota \sim \Poisson(\mu_\iota)$ and define
+\begin{equation} \label{eq:coloring-cycle-limit}
+    W_*(z) \defeq a(z) \exp\ab(\sum_{\iota \ge 3} (C_\iota - \mu_\iota) \delta_\iota(z) + \sum_{\iota \ge 3} C_\iota \ab(\log(1 + \delta_\iota(z)) - \delta_\iota(z))).
 \end{equation}
-The constants in \eqref{eq:coloring-endpoint-radius-budget} give $\vartheta=dr^2<1$ and $\kappa=(q-1)r^3<1$.
+In addition, set $\vartheta \defeq d r^2$ and $\kappa \defeq (q - 1) r^3$.
+By \eqref{eq:coloring-endpoint-radius-budget}, $\vartheta, \kappa < 1$.
 As in the direct estimates \eqref{eq:cycle-series-absolute-bounds}, the expected sums of absolute supremum norms on $D_*$ are bounded by
 \[
     (q-1)\sum_{\iota\ge3}\frac{(\sqrt d\,r)^\iota}{\sqrt{2\iota}},\qquad
