@@ -384,25 +384,19 @@ We provide the following proposition on absolute truncation errors across zero t
     The first term is always under the edge cap while the second can be split at that cap.
     Thus its expected supremum is at most
     \[
-    \begin{aligned}
-        &\e^{2\lambda C_{\rm e}n}
-          \ab(\E{(P_\eps^2-H_\eps)\id{\calE_n^*}}
-                    +\E{H_\eps\id{(\calE_n^*)^c}})
-          +b_{n,\eps}\e^{-2n}\\
-        &\hspace{25mm}\le\e^{-\gamma_\eps n/2}+b_{n,\eps}\e^{-2n}.
-    \end{aligned}
+        \e^{2\lambda C_\e n} \ab(\E{\ab(P_\eps^2 - H_\eps) \id{\calE_n^*}} + \E{H_\eps \id{\ab(\calE_n^*)^c}}) + b_{n, \eps} \e^{-2n} \le \e^{-\gamma_e n/2} + b_{n, \eps} \e^{-2n}.
     \]
-    Here $2\lambda\le1$ permits the weighted tail bound, and
-    $2\lambda C_{\rm e}\le\gamma_\eps/2$ pays for the capped comparison.
-    Bounded normalizers prove the two asserted absolute errors.
-    The first and pair moments follow from \Cref{lem:coloring-endpoint-moments}.
-    Any fixed product of factorial cycle counts is bounded by $n^k$ for a fixed $k$, so multiplying \eqref{eq:coloring-first-absolute-error} by $n^k$ proves the mixed-moment transfer as well.
+    To simply explain this upper bound, $2\lambda \le 1$ permits the weighted tail bound and $2\lambda C_\e \le \gamma_\eps/2$ pays for the capped comparison.
+    Then the two asserted absolute errors are concluded by bounded normalizers.
+    
+    With above arguments, the first and pair moments follow from \Cref{lem:coloring-endpoint-moments}.
+    For the cycle moment, any fixed product of factorial cycle counts is bounded by $n^k$ for a fixed $k$.
+    Multiplying \eqref{eq:coloring-first-absolute-error} by $n^k$ then proves the mixed-moment transfer.
     Finally, $Y_n^*$ has real coefficients and $D_*$ is conjugation invariant.
-    Set $z'=\overline z$ in its pair moment to obtain the uniform second absolute-moment bound.
+    Letting $z' = \overline z$ in its pair moment obtains the uniform second absolute-moment bound, which completes the proof of the full proposition.
 \end{proof}
 
 \subsection{Small-subgraph conditioning and the endpoint analytic limit}
-
 We finish the proof without assuming in advance that the graph is colorable or that $\calE_n^*$ is typical.
 On an auxiliary space, take independent $C_\iota\sim\Poisson(\mu_\iota)$ and define
 \begin{equation}\label{eq:coloring-cycle-limit}
