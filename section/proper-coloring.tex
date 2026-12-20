@@ -329,32 +329,25 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
     Therefore, choosing $0 < c_* < \frac{1}{4} \min\set{a_0/2, c_2, 1}$ absorbs the fixed prefactors for sufficiently and thus leads to \eqref{eq:coloring-three-real-errors}.
 \end{proof}
 
-We now choose a single $\eps>0$ and keep it fixed for the rest of the proof.
-First choose
+Now we choose $\eps > 0$ and keep it fixed for the rest of the proof.
+Pick
 \[
-    |t_*|<r<\min\{1,d^{-1/2},(q-1)^{-1/3}\}.
+    \abs{t_*} < r < \min \set{1, d^{-1/2}, (q - 1)^{-1/3}}.
 \]
-This is possible because $q\ge3$ and $dt_*^2<1$.
-Then take $0<\eps\le\eps_0$ sufficiently small that
-\begin{equation}\label{eq:coloring-endpoint-radius-budget}
-    |t_*|+\eps<r,\qquad
-    4\eps\le1,\qquad
-    4\eps C_{\rm e}\le\frac{\gamma_\eps}{2}
-                       =\frac{c_*}{2L_\eps^6}.
+This is possible because $q \ge 3$ and $d t_*^2 < 1$.
+Then pick $\eps \in (0, \eps_0]$ sufficiently small such that
+\begin{equation} \label{eq:coloring-endpoint-radius-budget}
+    \abs{t_*} + \eps < r, \qquad 4\eps \le 1, \qquad 4\eps C_\e \le \frac{\gamma_\eps}{2} = \frac{c_*}{2L_\eps^6}.
 \end{equation}
-The last choice is possible since $\eps(1+\log(1/\eps))^6\to0$.
+We mark here that the last choice is possible since $\eps (1 + \log(1/\eps))^6 \to 0$ as $\eps \downarrow 0$.
+
 Define
 \[
-    D_* =\set{z:|z-t_*|\le\eps},\quad
-    \Omega_* =\set{z:|z-t_*|<\eps},\quad
-    \calE_n^*=\calE_{n,\eps},\quad
-    Y_n^*(z)=P_G(z)\id{\calE_n^*}.
+    D_* \defeq \set{z \;:\; \abs{z - t_*} \le \eps}, \qquad \Omega_* \defeq \set{z \;:\; \abs{z - t_*} < \eps}, \qquad \calE_n^* \defeq \calE_{n, \eps}, \qquad Y_n^*(z) \defeq P_G(z) \id{\calE_n^*}.
 \]
-The parameter $\eps$ and the graph event are chosen before taking $n\to\infty$.
-
-\begin{proposition}[Absolute truncation errors across zero temperature]
-\label{prop:coloring-complex-truncation}
-    For some fixed $c,C>0$ and all sufficiently large $n$,
+We provide the following proposition on absolute truncation errors across zero temperature.
+\begin{proposition} \label{prop:coloring-complex-truncation}
+    For some fixed $c, C > 0$ and all sufficiently large $n$,
     \begin{align}
         \E{\sup_{z\in D_*}|P_G(z)-Y_n^*(z)|}&\le C\e^{-cn},
             \label{eq:coloring-first-absolute-error}\\
