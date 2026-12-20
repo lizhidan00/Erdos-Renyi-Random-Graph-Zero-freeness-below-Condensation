@@ -285,12 +285,12 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
     \end{equation}
 \end{lemma}
 \begin{proof}
-    On the overlap ball of radius $r_B/2$, the soft distance $\psi_B$ is at least $r_B/2$.
-    Applying \eqref{eq:coloring-uniform-overlap-tail} gives a constant $c_{\rm ov}>0$ independent of $\eps$ with
+    Recall the definition of $\psi_B$ and observe that on the overlap ball of radius $r_B/2$, the soft distance $\psi_B$ is at least $r_B/2$.
+    By \eqref{eq:coloring-uniform-overlap-tail}, there is a constant $c_\ov > 0$ independent of $\eps$ such that
     \[
-        \E[\bbQ_{n,\eps}]{R_{G,\eps}}
-        \le\e^{-r_Bn/2}+\e^{-c_{\rm ov}n/L_\eps^2}.
+        \E[\bbQ_{n, \eps}]{R_{G, \eps}} \le \e^{-r_B n/2} + \e^{-c_\ov n / L_\eps^2}.
     \]
+    Choose $0 < a_0 \le \frac{1}{4} \min\set{r_B/2, c_\ov, 1}$ and define $\calT_{n, \eps} = \set{R_{G, \eps} \le \e^{-\alpha_\eps n}}$.
     Choose $0<a_0\le\frac14\min\{r_B/2,c_{\rm ov},1\}$ and define
     $\mathcal T_{n,\eps}=\{R_{G,\eps}\le\e^{-\alpha_\eps n}\}$.
     Markov's inequality gives
