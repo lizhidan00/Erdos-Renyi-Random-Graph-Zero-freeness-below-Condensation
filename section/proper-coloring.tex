@@ -291,23 +291,16 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
         \E[\bbQ_{n, \eps}]{R_{G, \eps}} \le \e^{-r_B n/2} + \e^{-c_\ov n / L_\eps^2}.
     \]
     Choose $0 < a_0 \le \frac{1}{4} \min\set{r_B/2, c_\ov, 1}$ and define $\calT_{n, \eps} = \set{R_{G, \eps} \le \e^{-\alpha_\eps n}}$.
-    Choose $0<a_0\le\frac14\min\{r_B/2,c_{\rm ov},1\}$ and define
-    $\mathcal T_{n,\eps}=\{R_{G,\eps}\le\e^{-\alpha_\eps n}\}$.
-    Markov's inequality gives
+    By Markov's inequality, for all sufficiently large $n$,
     \[
-        \bbQ_{n,\eps}(\mathcal T_{n,\eps}^c)
-        \le2\e^{-3\alpha_\eps n}\le\e^{-2\alpha_\eps n}
+        \bbQ_{n, \eps}\ab(\calT_{n, \eps}^c) \le 2\e^{-3\alpha_\eps n} \le \e^{-2\alpha_\eps n}.
     \]
-    for large $n$.
-    Thus the lost single mass on $\{R_{G,\eps}>\e^{-\alpha_\eps n/2}\}$ is at most
-    $a_n(s_\eps)\e^{-2\alpha_\eps n}$.
+    Thus the lost single mass on $\set{R_{G, \eps} > \e^{-\alpha_\eps n/2}}$ is at most $a_n(s_\eps) \e^{-2\alpha_\eps n}$.
 
-    On $\mathcal T_{n,\eps}$, $H_\eps\ge(1-\e^{-\alpha_\eps n})P_\eps^2$.
-    Cauchy--Schwarz consequently gives
+    Conditional on $\calT_{n, \eps}$, $H_\eps \ge (1 - \e^{-\alpha_\eps n}) P_\eps^2$.
+    Consequently, by Cauchy-Schwarz inequality,
     \[
-        \bbQ_{n,B,\eps}(\mathcal T_{n,\eps})
-        \ge\frac{(1-\e^{-\alpha_\eps n})a_n(s_\eps)^2
-                          (1-\e^{-2\alpha_\eps n})^2}{b_{n,\eps}}.
+        \bbQ_{n, B, \eps}\ab(\calT_{n, \eps}) \ge \frac{\ab(1 - \e^{-\alpha_\eps n}) a_n(s_\eps)^2 \ab(1 - \e^{-2\alpha_\eps n})^2}{b_{n, \eps}}.
     \]
     The uniform normalizer bounds make this at least a constant $c_1>0$, for large $n$.
     Apply \eqref{eq:coloring-uniform-concentration} to $F=\log R_{G,\eps}$ at deviation $\alpha_\eps n/4$.
