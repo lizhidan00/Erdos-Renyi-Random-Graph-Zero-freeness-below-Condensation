@@ -318,18 +318,15 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
 
     It remains to impose a uniform edge cap.
     Set $K_\e \defeq db_*^2$ and $C_\e \defeq K_\e \ab(\e^2 - 1) + 2$.
-    Under either planted law, conditional on the latent assignment the sum of the independent edge probabilities is at most $K_{\rm e}n$ for $n\ge2d$.
-    Consequently, for $0\le v\le1$ and $M=|E(G)|$,
-    \begin{equation}\label{eq:coloring-weighted-edge-tail}
-        \E[\nu_n]{\e^{vM}\id{M>C_{\rm e}n}}
-        \le\exp\ab([K_{\rm e}(\e^{v+1}-1)-C_{\rm e}]n)
-        \le\e^{-2n},
+    Then for every $n \ge 2d$, under either planted law, conditional on the latent assignment, the sum of independent edge probabilities is at most $K_\e n$.
+    Hence, for $v \in [0, 1]$ with $M = \abs{E(G)}$, multiplying the conditional Bernoulli generating functions together with $\id{M > C_\e n} \le \e^{M - C_\e n}$ gives
+    \begin{equation} \label{eq:coloring-weighted-edge-tail}
+        \E[\nu_n]{\e^{v M} \id{M > C_\e n}} \le \exp\ab((K_\e(\e^{v + 1} - 1) - C_\e)n) \le \e^{-2n},
     \end{equation}
-    where $\nu_n$ is either $\bbQ_{n,\eps}$ or $\bbQ_{n,B,\eps}$.
-    This follows by multiplying the conditional Bernoulli generating functions and using $\id{M>C_{\rm e}n}\le\e^{M-C_{\rm e}n}$.
-    At $v=0$ the added losses are at most $a_n(s_\eps)\e^{-2n}$ and $b_{n,\eps}\e^{-2n}$, respectively; the surviving noncentral mass can only decrease.
+    for $\nu_n$ being either $\bbQ_{n, \eps}$ or $\bbQ_{n, B, \eps}$.
+    At $v = 0$, the added losses are at most $a_n(s_\eps)\e^{-2n}$ and $b_{n,\eps}\e^{-2n}$, respectively, and the surviving non-central mass can only decrease.
     All normalizers are uniformly bounded.
-    Choosing, for example, $0<c_*<\frac14\min\{a_0/2,c_2,1\}$ absorbs the fixed prefactors for large $n$ and proves \eqref{eq:coloring-three-real-errors}.
+    Therefore, choosing $0 < c_* < \frac{1}{4} \min\set{a_0/2, c_2, 1}$ absorbs the fixed prefactors for sufficiently and thus leads to \eqref{eq:coloring-three-real-errors}.
 \end{proof}
 
 We now choose a single $\eps>0$ and keep it fixed for the rest of the proof.
