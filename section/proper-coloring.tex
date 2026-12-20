@@ -372,22 +372,16 @@ We provide the following proposition on absolute truncation errors across zero t
         \sup_{D_*^2} \abs{P_G(z) P_G(z') - H_{G, B}(z, z')} &\le \e^{2\lambda M}\ab(P_\eps^2 - H_\eps).
     \end{aligned}
     \end{equation}
-
-    Split the lost first mass at $M=C_{\rm e}n$.
-    Equations \eqref{eq:coloring-three-real-errors} and \eqref{eq:coloring-weighted-edge-tail} give
+    Split the lost first mass at $M = C_\e n$.
+    By \eqref{eq:coloring-three-real-errors} and \eqref{eq:coloring-weighted-edge-tail},
     \[
-        \E{\sup_{D_*}|P_G-Y_n^*|}
-        \le\e^{\lambda C_{\rm e}n-\gamma_\eps n}
-             +a_n(s_\eps)\e^{-2n}
-        \le\e^{-\gamma_\eps n/2}+a_n(s_\eps)\e^{-2n}.
+        \E{\sup_{D_*} \abs{P_G - Y_n^*}} \le \e^{\lambda C_\e n - \gamma_\eps n} + a_n(s_\eps) \e^{-2n} \le \e^{-\gamma_\eps n/2} + a_n(s_\eps) \e^{-2n}.
     \]
     For the pair error use the exact identity
     \[
-        Y_n^*(z)Y_n^*(z')-H_{G,B}(z,z')
-        =\id{\calE_n^*}(P_G(z)P_G(z')-H_{G,B}(z,z'))
-          -\id{(\calE_n^*)^c}H_{G,B}(z,z').
+        Y_n^*(z) Y_n^*(z') - H_{G, B}(z, z') = \id{\calE_n^*} (P_G(z) P_G(z') - H_{G, B}(z, z')) - \id{(\calE_n^*)^c}H_{G, B}(z, z').
     \]
-    The first term is always under the edge cap, while the second can be split at that cap.
+    The first term is always under the edge cap while the second can be split at that cap.
     Thus its expected supremum is at most
     \[
     \begin{aligned}
