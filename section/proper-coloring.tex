@@ -304,23 +304,20 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
     \]
     For all sufficiently large $n$, the uniform normalizer bounds make this at least a constant $c_1 > 0$.
     By \eqref{eq:coloring-uniform-concentration} with $F = \log R_{G, \eps}$ at deviation $\alpha_\eps n/4$, the upper bound is $C\exp\ab(-\frac{c a_0^2 n}{16 L_\eps^6})$.
-    If $\E[\bbQ_{n,B,\eps}]{F}>-3\alpha_\eps n/4$, this same bound would apply to $\mathcal T_{n,\eps}$, contradicting the positive lower bound for large $n$.
-    Hence the mean is at most $-3\alpha_\eps n/4$, and a second application gives
+    If $\E[\bbQ_{n, B, \eps}]{F} > -3 \alpha_\eps n/4$, this same bound would apply to $\calT_{n, \eps}$ contradicting the positive lower bound for large $n$.
+    Hence the mean is at most $-3\alpha_\eps n/4$ and a second application shows that there exists a constant $c_2 > 0$ independent of $\eps$ such that
     \[
-        \bbQ_{n,B,\eps}(R_{G,\eps}>\e^{-\alpha_\eps n/2})
-        \le C\exp(-c_2n/L_\eps^6)
+        \bbQ_{n, B, \eps}\ab(R_{G, \eps} > \e^{-\alpha_\eps n/2}) \le C\exp(-c_2 n/L_\eps^6).
     \]
-    with $c_2>0$ independent of $\eps$.
-    Multiplying by $b_{n,\eps}$ bounds the lost central-pair mass.
+    Multiplying by $b_{n, \eps}$ bounds the lost central-pair mass.
     On the retained soft event,
     \[
-        P_\eps^2-H_\eps
-        \le\frac{\e^{-\alpha_\eps n/2}}{1-\e^{-\alpha_\eps n/2}}H_\eps,
+        P_\eps^2 - H_\eps \le \frac{\e^{-\alpha_\eps n/2}}{1 - \e^{-\alpha_\eps n/2}} H_\eps,
     \]
-    so its expectation is at most $2b_{n,\eps}\e^{-\alpha_\eps n/2}$ for large $n$.
+    so its expectation is at most $2 b_{n, \eps} \e^{-\alpha_\eps n/2}$ for all sufficiently large $n$.
 
     It remains to impose a uniform edge cap.
-    Set $K_{\rm e}=db_*^2$ and $C_{\rm e}=K_{\rm e}(\e^2-1)+2$.
+    Set $K_\e \defeq db_*^2$ and $C_\e \defeq K_\e \ab(\e^2 - 1) + 2$.
     Under either planted law, conditional on the latent assignment the sum of the independent edge probabilities is at most $K_{\rm e}n$ for $n\ge2d$.
     Consequently, for $0\le v\le1$ and $M=|E(G)|$,
     \begin{equation}\label{eq:coloring-weighted-edge-tail}
