@@ -356,28 +356,22 @@ We provide the following proposition on absolute truncation errors across zero t
     In particular, there exists an integer $n_0 > 0$ such that $\sup_{n \ge n_0} \sup_{z \in D_*} \E{\abs{Y_n^*(z)}^2} < \infty$.
 \end{proposition}
 \begin{proof}
-    For $z\in D_*$, diagonal and off-diagonal edge factors satisfy different bounds:
+    For each $z \in D_*$, we have
     \[
     \begin{aligned}
-        |K_z(a,a)|&=(q-1)|z-t_*|\le(q-1)\eps=K_{s_\eps}(a,a),\\
-        \frac{|K_z(a,b)|}{K_{s_\eps}(a,b)}
-            &=\frac{|1-z|}{b_*-\eps}
-              \le1+\frac{2\eps}{b_*-\eps}\le\e^{2\eps}
-                 \quad(a\ne b).
+        \abs{K_z(a, a)} &= (q - 1) \abs{z - t_*} \le (q - 1) \eps = K_{s_\eps}(a, a), \\
+        \frac{\abs{K_z(a, b)}}{K_{s_\eps}(a, b)} &= \frac{\abs{1 - z}}{b_* - \eps} \le 1 + \frac{2\eps}{b_* - \eps} \le \e^{2\eps},
     \end{aligned}
     \]
-    In the last inequality $b_*-\eps>1$.
-    Hence, writing $\lambda=2\eps$, comparison of each configuration weight gives
-    \begin{equation}\label{eq:coloring-edge-domination}
+    where the last inequality uses $b_* - \eps > 1$.
+    Hence with $\lambda = 2\eps$, comparing each configuration weights gives
+    \begin{equation} \label{eq:coloring-edge-domination}
     \begin{aligned}
-        \sup_{D_*}|P_G|&\le\e^{\lambda M}P_\eps,\\
-        \sup_{D_*^2}|H_{G,B}|&\le\e^{2\lambda M}H_\eps,\\
-        \sup_{D_*^2}|P_G(z)P_G(z')-H_{G,B}(z,z')|
-            &\le\e^{2\lambda M}(P_\eps^2-H_\eps).
+        \sup_{D_*} \abs{P_G} &\le \e^{\lambda M} P_\eps, \\
+        \sup_{D_*^2} \abs{H_{G, B}} &\le \e^{2\lambda M} H_\eps, \\
+        \sup_{D_*^2} \abs{P_G(z) P_G(z') - H_{G, B}(z, z')} &\le \e^{2\lambda M}\ab(P_\eps^2 - H_\eps).
     \end{aligned}
     \end{equation}
-    The third line compares precisely the spin pairs outside the fixed ball $B$.
-    This is a bound by a positive-temperature weight, even when $z=t_*$ or $\Re z<t_*$.
 
     Split the lost first mass at $M=C_{\rm e}n$.
     Equations \eqref{eq:coloring-three-real-errors} and \eqref{eq:coloring-weighted-edge-tail} give
