@@ -349,13 +349,11 @@ We provide the following proposition on absolute truncation errors across zero t
 \begin{proposition} \label{prop:coloring-complex-truncation}
     For some fixed $c, C > 0$ and all sufficiently large $n$,
     \begin{align}
-        \E{\sup_{z\in D_*}|P_G(z)-Y_n^*(z)|}&\le C\e^{-cn},
-            \label{eq:coloring-first-absolute-error}\\
-        \E{\sup_{z,z'\in D_*}|Y_n^*(z)Y_n^*(z')-H_{G,B}(z,z')|}
-            &\le C\e^{-cn}.\label{eq:coloring-pair-absolute-error}
+        \E{\sup_{z \in D_*}\abs{P_G(z) - Y_n^*(z)}} &\le C\e^{-cn}, \label{eq:coloring-first-absolute-error} \\
+        \E{\sup_{z, z' \in D_*} \abs{Y_n^*(z)Y_n^*(z') - H_{G, B}(z, z')}} &\le C\e^{-cn}. \label{eq:coloring-pair-absolute-error}
     \end{align}
-    The first, pair, and mixed cycle moments of $Y_n^*$ therefore have the limits in \Cref{lem:coloring-endpoint-moments}, uniformly on $D_*$.
-    In particular, $\sup_{n\ge n_0}\sup_{z\in D_*}\E{|Y_n^*(z)|^2}<\infty$.
+    As a consequence, the first, pair and mixed cycle moments of $Y_n^*$ have the limits in \Cref{lem:coloring-endpoint-moments} uniformly on $D_*$.
+    In particular, there exists an integer $n_0 > 0$ such that $\sup_{n \ge n_0} \sup_{z \in D_*}\E{\abs{Y_n^*(z)}^2} < \infty$.
 \end{proposition}
 \begin{proof}
     For $z\in D_*$, diagonal and off-diagonal edge factors satisfy different bounds:
