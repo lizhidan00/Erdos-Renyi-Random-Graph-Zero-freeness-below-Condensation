@@ -98,7 +98,11 @@ The second moment bound in Proposition 7.6 gives tightness by Corollary 2.6. At 
 
 These are measurable functions of the countable evaluation sequence. Taylor polynomials reconstruct the function throughout the centered disk. Thus the entire probability law is identified without having first established a real Gibbs law or an SSC theorem at `t_*` itself.
 
-For `q>=3`, both `d|t_*|^2<1` and `(q-1)|t_*|^3<1`. The compensated logarithmic cycle series therefore converges absolutely uniformly on a neighborhood of the endpoint. Its exponential is nowhere zero. The minimum modulus on a fixed smaller disk gives the required high-probability event. At `q=2`, odd-cycle factors vanish, which explains the restriction.
+For `q>=3`, both `d|t_*|^2<1` and `(q-1)|t_*|^3<1`. The compensated logarithmic cycle series therefore converges absolutely uniformly on a neighborhood of the endpoint. Its exponential is nowhere zero. At `q=2`, odd-cycle factors vanish, which explains the restriction.
+
+In Theorem 7.1, Lemma 2.8 applies to the truncated polynomial from Lemma 7.7 on the closed disk of radius `h_* = epsilon/2` centered at `t_*`. Its nonvanishing is equivalent to the joint event that `E_n^*` holds and `P_G` has no zero on this disk. Evaluating at the center gives colorability.
+
+The same event also gives nonvanishing for complex activities. The bound `|zeta| <= (q-1)/2` keeps the normalization factor nonzero and gives `|t(zeta)-t_*| <= 2q|zeta|/(q-1)^2`. The second bound `|zeta| <= h_*(q-1)^2/(2q)` places every image point in the closed disk.
 
 ## Corrections to directly used earlier formulas
 

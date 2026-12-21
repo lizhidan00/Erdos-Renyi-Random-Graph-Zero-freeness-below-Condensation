@@ -488,44 +488,43 @@ We are ready to present the lemma to show that the fixed event is typical and th
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:proper-coloring-zero-free}]
-    Take $h_*=\eps/2$ and $K=\{z:|z-t_*|\le h_*\}$.
-    For continuous functions on $K$,
+    Set $h_* = \eps/2$ and let $K = \overline{D(t_*, h_*)} \Subset \Omega_*$.
+    By \Cref{lem:coloring-functional-limit}, $Y_n^* \dlimit W_*$ in $\Hol(\Omega_*)$.
+    Recall that $W_*$ defined in \eqref{eq:coloring-cycle-limit} is almost surely nowhere zero on $\Omega_*$.
+    Then applying \Cref{lem:prelim-minimum-modulus} to $Y_n^*$ on $K$ gives
     \[
-        \abs{\min_K|f|-\min_K|g|}\le\sup_K|f-g|.
+        \bbP_n\ab(Y_n^*(z) \ne 0 \text{ for every } z \in K) \longrightarrow 1.
     \]
-    Thus \Cref{lem:coloring-functional-limit} gives
-    $\min_K|Y_n^*|\dlimit\min_K|W_*|$.
-    The limiting minimum is strictly positive almost surely by compactness of $K$ and nonvanishing of $W_*$.
-    The closed-set inequality at $0$ yields
+    Observe that $Y_n^*(z) = P_G(z) \id{\calE_n^*}$ and $\calE_n^*$ is independent of $z$.
+    Thus
     \[
-        \bbP_n(\min_K|Y_n^*|=0)\longrightarrow0.
+        \set{Y_n^*(z) \ne 0 \text{ for every } z \in K}
+        = \calE_n^* \cap \set{P_G(z) \ne 0 \text{ for every } z \in K},
     \]
-    Since $Y_n^*$ is identically zero off $\calE_n^*$, the complementary event is precisely
-    $\calE_n^*\cap\{P_G\ne0\text{ on }K\}$.
-    This proves the first assertion.
-    In particular $P_G(t_*)>0$ there by its nonnegative configuration sum, and \eqref{eq:coloring-endpoint-normalization} gives a proper coloring.
+    which proves the first assertion.
 
-    To express the result in the original activity, use the algebraic identities
+    Now we show that both remaining assertions hold on the above event.
+    Since $t_* \in K$, we have $P_G(t_*) \ne 0$ and hence $Z_G(q, 0) \ne 0$ by \eqref{eq:coloring-endpoint-normalization}.
+    Recall that $Z_G(q, 0)$ counts the proper $q$-colorings of $G$.
+    Thus $G$ is $q$-colorable.
+
+    Lastly, for every complex $\zeta \ne -(q - 1)$, let $t(\zeta) \defeq (\zeta - 1)/(q - 1 + \zeta)$.
+    As in the proof of \Cref{prop:partition-function-reformulation}, for every $a, b \in [q]$ we have
     \[
-        t(\zeta)=\frac{\zeta-1}{q-1+\zeta},\qquad
-        t(\zeta)-t_*=
-             \frac{q\zeta}{(q-1)(q-1+\zeta)},\qquad
-        Z_G(q,\zeta)=q^n\ab(\frac{q-1+\zeta}{q})^{M}P_G(t(\zeta)).
+        \frac{q - 1 + \zeta}{q} K_{t(\zeta)}(a, b) = 1 + (\zeta - 1) \id{a = b}.
     \]
-    They hold for complex $\zeta\ne-(q-1)$ by direct multiplication of edge factors.
-    Choose
+    Taking the product over all edges and summing over all configurations gives
     \[
-        r_* =\min\set{\frac{q-1}{2},\frac{h_*(q-1)^2}{2q}}>0.
+        Z_G(q, \zeta) = q^n \ab(\frac{q - 1 + \zeta}{q})^{\abs{E(G)}} P_G(t(\zeta)).
     \]
-    For $|\zeta|\le r_*$, the prefactor is nonzero and
-    $|t(\zeta)-t_*|\le2q|\zeta|/(q-1)^2\le h_*$.
-    Nonvanishing of $P_G$ on $K$ proves the final assertion.
+    Set
+    \[
+        r_* \defeq \min \set{\frac{q - 1}{2}, \frac{h_* (q - 1)^2}{2q}}.
+    \]
+    Then for every $\abs{\zeta} \le r_*$, we have $\abs{q - 1 + \zeta} \ge (q - 1)/2$ and thus
+    \[
+        \abs{t(\zeta) - t_*} = \frac{q \abs{\zeta}}{(q - 1) \abs{q - 1 + \zeta}} \le \frac{2q \abs{\zeta}}{(q - 1)^2} \le h_*.
+    \]
+    Hence $t(\zeta) \in K$ and $P_G(t(\zeta)) \ne 0$.
+    Together with $q - 1 + \zeta \ne 0$, this gives $Z_G(q, \zeta) \ne 0$ for every $\abs{\zeta} \le r_*$ and concludes the proof.
 \end{proof}
-
-\begin{remark}[Order of choices and scope]
-    The ball $B$, the uniform concentration constants, and the edge cap are fixed first.
-    A single positive-temperature anchor is then chosen using \eqref{eq:coloring-endpoint-radius-budget}, and only afterwards is $n$ sent to infinity.
-    No Gibbs law is evaluated at zero temperature before colorability is obtained.
-    The conclusion assumes $d<d_\cond(q,0)$; it does not include the condensation boundary or assert an exponential bound on the unweighted failure probability.
-    The restriction $q\ge3$ is essential to this proof: at $q=2$, the odd-cycle factor $1+(q-1)t_*^\iota$ vanishes, so the strictly positive cycle limit used above is unavailable.
-\end{remark}
