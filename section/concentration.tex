@@ -622,13 +622,13 @@ Now we give an upper bound on $\E{\ell}$ for the actual binomial planted law.
 \end{proof}
 
 \subsection{Planted overlap concentration}
-Now we provide the following overlap concentration for the Gibbs distribution $\mu_{G, t}$.
-For two independent Gibbs replicas $\sigma, \tau$, write
+For two independent replicas $\sigma, \tau$ drawn from the Gibbs distribution $\mu_{G, t}$, write
 \[
     \rho_{a, b} \defeq \frac{1}{n} \abs{\set{v \mid \sigma(v) = a, \tau(v) = b}}, \qquad \rho_0 \defeq \vecu \otimes \vecu.
 \]
-Assuming $d < d_\cond(q, w)$ as in the last part of \Cref{thm:free-energy-transfer}, we obtain the following concentration bound for overlaps.
+We use \Cref{thm:free-energy-transfer} to prove the following concentration bound for the overlap.
 \begin{lemma} \label{lem:strong-overlap-tail}
+    Suppose that $d < d_\cond(q, w)$.
     For every fixed $\eta > 0$, there is $c = c_\eta > 0$ such that for all sufficiently large $n$,
     \[
         \E[G \sim \bbQ_{n, t}]{\mu_{G, t}^{\otimes 2}\ab(\normF{\rho - \rho_0} > \eta)} \le \e^{-cn}.
@@ -674,8 +674,8 @@ Assuming $d < d_\cond(q, w)$ as in the last part of \Cref{thm:free-energy-transf
     \[
         \calE_\eta \defeq \set{\normF{\rho - \rho_0} > \eta}.
     \]
-    For a $q \times q$ matrix $A$, it is trivial to see $\normF{A} \le q \max_{a, b} \abs{A_{a, b}}$.
-    Together with \eqref{eq:Frobenius-norm-transfer}, conditional on $\calE_\eta$, there exists some coordinate $(a, b)$ satisfying that
+    For a $q \times q$ matrix $A$, we have $\normF{A} \le q \max_{a, b} \abs{A_{a, b}}$.
+    Thus, by \eqref{eq:Frobenius-norm-transfer}, on $\calE_\eta$ there is a coordinate $(a, b)$ such that
     \begin{equation} \label{eq:overlap-coordinate-bad-event}
         \abs{\nu_{a, b} - q^{-2}} > \frac{\theta^2 \eta}{q}.
     \end{equation}
@@ -691,7 +691,7 @@ Assuming $d < d_\cond(q, w)$ as in the last part of \Cref{thm:free-energy-transf
     \[
         \E[\bbT]{S_{a, b} \mid G, \sigma, \tau} = n p_s \ab(\nu_{a, b} - q^{-2}).
     \]
-    A simple application of Freedman's inequality \Cref{lem:Freedman-inequality} shows that
+    By Freedman's inequality (\Cref{lem:Freedman-inequality}), for every $r > 0$,
     \[
         \bbT\ab(\abs{S_{a, b} - \E[\bbT]{S_{a, b} \mid G, \sigma, \tau}} \ge r \mid G, \sigma, \tau) \le 2 \exp\ab(-\frac{r^2}{2(np_s + r/3)}).
     \]

@@ -14,6 +14,11 @@
 
 \usepackage{notation}
 
+% Let microtype configure the math fonts before the abstract uses them at a smaller size.
+\makeatletter
+\AtBeginDocument{\check@mathfonts}
+\makeatother
+
 \begin{document}
 
 \begin{abstract}
