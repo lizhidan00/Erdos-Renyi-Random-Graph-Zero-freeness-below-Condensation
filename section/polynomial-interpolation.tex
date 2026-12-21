@@ -181,7 +181,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     We first show that the second absolute moment of $P_G(z)$ is uniformly bounded on $\abs z \le a$.
     Here we can work directly with $P_G$ without truncation.
 
-    Recall that $J = \one \one^\top$ is the $q \times q$ all-ones matrix and $A = q \bfI - J$.
+    Recall the matrices $A = q \sfI - J$ where $J = \one \one^\top$ is the $q \times q$ all-ones matrix.
     As in the proof of \Cref{lem:Erdos-Renyi-local-moments}, taking $z' = \overline z$, we set
     \[
         Q_z \defeq z (A \otimes J) + \overline z (J \otimes A) + \abs z^2 (A \otimes A).
@@ -189,7 +189,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     Let $U_1, \ldots, U_n$ be independent uniform elements of $[q]^2$, representing the colors of the two replicas at each vertex.
     By independence of the edges, we have
     \[
-        \E[\bbP_n]{\abs{P_G(z)}^2} = \E{ \prod_{i < j} \ab(1 + \frac{d}{n} (Q_z)_{U_i, U_j}) }.
+        \E[\bbP_n]{\abs{P_G(z)}^2} = \E{\prod_{i < j} \ab(1 + \frac{d}{n} (Q_z)_{U_i, U_j})}.
     \]
     Write $h = q^2$ and let $\Delta_n \defeq \sum_{i = 1}^n (e_{U_i} - \one/h)$, where $e_u$ is the $u$-th coordinate vector in $\mathbb R^h$.
     Observe that $Q_z \one = 0$ and the eigenvalues of $Q_z$ on $T_\row, T_\col$ and $T_\itr$ are $hz, h\overline z$ and $h\abs z^2$, respectively.
