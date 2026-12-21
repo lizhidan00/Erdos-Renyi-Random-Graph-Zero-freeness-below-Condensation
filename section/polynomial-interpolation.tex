@@ -166,13 +166,11 @@ We choose the same event for all $s$ since the number of coefficients to be comp
 \end{proof}
 
 \subsection{Zero-freeness along the whole segment}
-
-To interpolate from $0$ to $t$, we need a fixed zero-free neighborhood of $[t, 0]$.
+To interpolate from $0$ to $t$, we in addition need a fixed zero-free neighborhood of the interval $[t, 0]$.
 For every $s \in [t, 0)$, we will verify that the assumptions of \Cref{thm:local-zero-freeness} or \Cref{thm:proper-coloring-zero-free} hold at $s$.
 We first consider the remaining point $s = 0$.
-Although $P_G(0) = 1$ for every $G$, we still need a disk around zero whose radius is independent of $n$.
-
-\begin{lemma}[Zero-freeness at the product point] \label{lem:interpolation-product-point}
+The following lemma provides a nowhere-zero dist of radius independent of $n$ around the origin.
+\begin{lemma} \label{lem:interpolation-product-point}
     For every fixed $q \ge 2$ and $d > 0$, let $a \defeq 1/(4q(1 + dq))$.
     Then for $G \sim \calG(n, d/n)$, we have
     \[
