@@ -1,12 +1,58 @@
 % !TEX root = ../random-graph-condensation.tex
 \section{Introduction} \label{sec:introduction}
 
-Given a graph $G = (V, E)$, a color number $q \ge 2$ and a real number $w \in [0, 1]$, 
+Given a graph $G = (V, E)$ and an integer $q \ge 2$, a proper $q$-coloring of $G$ is an assignment $\sigma \in [q]^V$ such that $\sigma(u) \ne \sigma(v)$ for every $\set{u, v} \in E$.
+Counting proper colorings is a fundamental problem in combinatorics and theoretical computer science.
+A natural generalization of this problem is to assign a weight $w \in [0, 1]$ to each monochromatic edge.
+The partition function of the $q$-state Potts antiferromagnet is defined by
 \[
     Z_G(q, w) \defeq \sum_{\sigma \in [q]^V} w^{H_G(\sigma)} \qquad \text{where} \qquad H_G(\sigma) \defeq \sum_{\set{u, v} \in E} \id{\sigma(u) = \sigma(v)}.
 \]
+When $w = 0$, with the convention $0^0 = 1$, $Z_G(q, 0)$ is exactly the number of proper $q$-colorings of $G$.
+When $w = 1$, we simply have $Z_G(q, 1) = q^{\abs V}$.
 
-\subsection{Algorithmic result}
+In this paper, we study deterministic approximate counting for the Potts antiferromagnet on sparse \Erdos--\Renyi random graphs.
+For a fixed constant $d > 0$, let $\calG(n, d/n)$ denote the random graph on $[n]$ in which each pair of vertices forms an edge independently with probability $d/n$.
+With high probability, the average degree of $\calG(n, d/n)$ is $d + o(1)$, while its maximum degree is $\Theta(\log n/\log\log n)$.
+Thus even for counting proper colorings, a bound on the number of colors in terms of the maximum degree may require $q$ to grow with $n$.
+Throughout this paper, $d$ and $q$ are fixed as $n$ tends to infinity, and we assume $q \ge 3$ when $w = 0$.
+
+For sufficiently large $d$ and $0 \le w < 1$, Yin and Zhang \cite[Theorems~7 and~19]{YZ16} gave a fully polynomial-time approximation scheme (FPTAS) for the Potts antiferromagnet on $\calG(n, d/n)$ when $q > 3(1 - w)d + 4$.
+For proper colorings, this gives an FPTAS when $q > 3d + 4$.
+Recently, Li and Yang \cite[Theorem~1.7]{LY26b} improved the bound to $q \ge (2 + \eta)d$ for any fixed $\eta > 0$ and sufficiently large $d$ by combining strong spatial mixing with linear-fractional programming.
+For the closely related problem of sampling a uniformly random proper coloring, Li and Yang \cite{LY26a} and Schiller \cite{Schiller26} established rapid mixing of the single-site Glauber dynamics when $q \ge (1 + \eta)d$ for any fixed $\eta > 0$ and sufficiently large $d$.
+In view of the gap between these two bounds, Li and Yang \cite[Section~1.2]{LY26a} asked whether one can approximately count proper colorings of sparse random graphs deterministically without assuming strong spatial mixing.
+
+To what extent can we reduce the number of colors if we dispense with strong spatial mixing?
+A natural benchmark for approximate counting comes from the study of the free energy of the Potts antiferromagnet.
+To see this, observe that for every forest $G$ with $n$ vertices and $m$ edges,
+\[
+    Z_G(q, w) = q^n \ab(1 - \frac{1 - w}{q})^m.
+\]
+Indeed, after fixing the color of the parent of a vertex, the total weight of the $q$ choices for the color of this vertex is $q - 1 + w$.
+For $G \sim \calG(n, d/n)$, the same expression gives the correct exponential order of the partition function up to the \emph{condensation threshold} $d_\cond(q, w)$.
+More precisely, for $d < d_\cond(q, w)$, with high probability,
+\[
+    \frac{1}{n} \log Z_G(q, w) = \log q + \frac{d}{2} \log \ab(1 - \frac{1 - w}{q}) + o(1).
+\]
+This prediction of the cavity method was established by Coja-Oghlan, Krzakala, Perkins, and Zdeborov\'a \cite{COKPZ18}.
+We give the precise definition of $d_\cond(q, w)$ in \Cref{sec:statistical-physics-benchmark}.
+In particular, for proper colorings, it follows from \cite{BCHRV16,COKPZ18} that
+\[
+    d_\cond(q, 0) = (2q - 1) \log q - 2 \log 2 + o_q(1).
+\]
+Thus the condensation threshold corresponds to a number of colors of order $d/\log d$.
+
+The above estimate of the free energy allows an additive error of $o(n)$ in $\log Z_G(q, w)$.
+For approximate counting, we would like to compute $\log Z_G(q, w)$ up to an arbitrarily prescribed additive error $\eps > 0$ in time polynomial in $n$ and $1/\eps$.
+This motivates the following question.
+\begin{center}
+    \itshape
+    Is there an FPTAS for the Potts antiferromagnet on $\calG(n, d/n)$\\
+    throughout the regime below the condensation threshold?
+\end{center}
+We answer this question affirmatively.
+
 \begin{theorem} \label{thm:counting-condensation}
     Fix an integer $q \ge 2$, $d > 0$ and a rational $w \in [0, 1]$ with $q \ge 3$ if $w = 0$.
     Suppose that $d < d_\cond(q, w)$.
@@ -24,3 +70,163 @@ Given a graph $G = (V, E)$, a color number $q \ge 2$ and a real number $w \in [0
         \e^{-\eps} Z_G(q, w) \le \widehat Z_G(q, w, \eps) \le \e^\eps Z_G(q, w).
     \]
 \end{theorem}
+
+Note that the running time bound in \Cref{thm:counting-condensation} holds for every input graph.
+The randomness only comes from the choice of $G$, and the same graph event guarantees the correctness of the algorithm for all choices of $\eps$.
+
+For proper colorings, we have the following immediate consequence.
+\begin{corollary} \label{cor:counting-colorings}
+    Fix $\eta > 0$.
+    For all sufficiently large constants $d$ and every fixed integer
+    \[
+        q \ge (1 + \eta) \frac{d}{2 \log d},
+    \]
+    there is an FPTAS for counting proper $q$-colorings of $G$ with high probability over $G \sim \calG(n, d/n)$.
+\end{corollary}
+\begin{proof}
+    By the asymptotic formula for $d_\cond(q, 0)$ and the assumption on $q$, we have
+    \[
+        d_\cond(q, 0) = (2 - o_q(1))q \log q
+        \ge (1 + \eta - o_d(1))d > d
+    \]
+    for all sufficiently large $d$, where we use $\log q \ge \log d - \log\log d - O(1)$.
+    The result follows by taking $w = 0$ in \Cref{thm:counting-condensation}.
+\end{proof}
+
+\subsection{Proof overview}
+We prove \Cref{thm:counting-condensation} via the polynomial interpolation method of Barvinok \cite{Barvinok2016}.
+Recall that $Z_G(q, 1) = q^n$ is easy to compute.
+In order to approximate $Z_G(q, w)$ starting from $Z_G(q, 1)$, our main technical result is the following zero-freeness property.
+
+\begin{theorem} \label{thm:intro-zero-freeness}
+    Under the assumptions of \Cref{thm:counting-condensation} with $w < 1$, there is a constant $r = r(q, d, w) > 0$ such that with high probability over $G \sim \calG(n, d/n)$,
+    \[
+        Z_G(q, \zeta) \ne 0 \qquad \text{for every } \zeta \in \mathbb C \text{ with } \dist(\zeta, [w, 1]) \le r.
+    \]
+\end{theorem}
+
+Recently, Bencs, Huang, Lee, Liu, and Regts \cite{BHLLR26} established zero-freeness for the Ising antiferromagnet on random regular graphs up to the Kesten--Stigum threshold.
+Chen, Wang, and Zhang \cite{CWZ26} obtained zero-freeness and an FPTAS for the Potts antiferromagnet on random regular graphs up to the replica symmetry breaking threshold, including the case of proper colorings.
+Our proof builds on the small subgraph conditioning approach in these two works.
+We illustrate the main ideas and the difficulties in applying this approach to $\calG(n, d/n)$ below.
+
+\subsubsection*{The contribution of short cycles}
+Recall that we have an exact formula for the partition function on forests.
+What happens if we add one edge to a tree?
+To see the contribution of the resulting cycle, let $t = (w - 1)/(q - 1 + w)$ and define
+\[
+    P_G(z) \defeq q^{-n} \sum_{\sigma \in [q]^V}
+    \prod_{\set{u, v} \in E} \ab(1 + z \ab(q \id{\sigma(u) = \sigma(v)} - 1)).
+\]
+By \Cref{prop:partition-function-reformulation}, we have
+\[
+    Z_G(q, w) = q^n \ab(1 - \frac{1 - w}{q})^m P_G(t).
+\]
+Observe that deleting a leaf does not change $P_G(z)$, since averaging the factor on its incident edge over the color of the leaf gives $1$.
+Thus, if $G$ is a connected graph with a unique cycle of length $\iota$, then
+\[
+    P_G(z) = 1 + (q - 1)z^\iota.
+\]
+Indeed, after deleting all the leaves successively, we are left with a cycle, whose contribution is the trace of the $\iota$-th power of the matrix with entries $(1 + z(q \id{a = b} - 1))/q$, whose eigenvalues are $1$ and $z$ with multiplicities $1$ and $q - 1$, respectively.
+
+For $G \sim \calG(n, d/n)$, the numbers of cycles of any fixed collection of distinct lengths $\iota \ge 3$ converge jointly in distribution to independent Poisson random variables with means $d^\iota/(2\iota)$.
+This suggests that we may recover the fluctuations of $P_G$ by conditioning on the numbers of short cycles.
+The main difficulty in applying the small subgraph conditioning method \cite{Janson1995} is to control the variance left after conditioning on the short cycles.
+A direct second moment calculation gives each graph a weight proportional to $P_G(t)^2$.
+Consequently, even a small set of graphs with unusually large $P_G(t)$ may contribute substantially to the second moment.
+
+\subsubsection*{Concentration of the overlap}
+We first consider the case $0 < w < 1$.
+Let $\bbP_n$ denote the law of $\calG(n, d/n)$ and let $\bbQ_{n, t}$ be the planted graph distribution given by
+\[
+    \bbQ_{n, t}(G) = \frac{P_G(t)}{\E[\bbP_n]{P_G(t)}} \bbP_n(G).
+\]
+Given $G \sim \bbQ_{n, t}$, independently sample two colorings $\sigma$ and $\tau$ from the Gibbs distribution on $G$, where the probability of a coloring $\sigma$ is proportional to $w^{H_G(\sigma)}$.
+The overlap $\rho$ of $\sigma$ and $\tau$ is the $q \times q$ matrix whose $(a, b)$-th entry is the fraction of vertices $v$ with $\sigma(v) = a$ and $\tau(v) = b$.
+We show that for every fixed $\eta > 0$, the probability that $\rho$ is at Frobenius distance at least $\eta$ from the matrix with all entries equal to $1/q^2$ is exponentially small in $n$.
+
+It is in this step that we use the assumption $d < d_\cond(q, w)$.
+At each vertex $v$, we independently draw $N_v \sim \Poisson(s)$ for some small $s > 0$ and make $N_v$ noisy observations of its color.
+Each observation returns the planted color with probability $1/2$ and an independent uniformly random color otherwise.
+We use the free energy of this model to bound the probability of an atypical overlap.
+The variational formula of \cite{COKPZ18} applies to an auxiliary model in which the number of edges is Poisson and loops and multiple edges are allowed.
+On the other hand, the second moment calculation requires the planted distribution $\bbQ_{n, t}$ on simple graphs.
+In particular, the normalization of $Z_G(q, w)$ depends on the number of edges, which is itself random in $\calG(n, d/n)$.
+We transfer the free energy bound for the noisy observations to the latter model in \Cref{thm:free-energy-transfer} and use it to establish exponential concentration of the overlap in \Cref{lem:strong-overlap-tail}.
+
+\subsubsection*{From real parameters to complex zeros}
+The overlap estimate allows us to discard graphs on which pairs of colorings with atypical overlap have too much weight.
+There is a subtlety in doing so.
+If we choose a different set of graphs for each $z$, the resulting function of $z$ may no longer be analytic.
+We choose a single graph event $\calE_n$ at the real parameter $t$ and consider the random polynomial
+\[
+    Y_n(z) \defeq P_G(z) \id{\calE_n}.
+\]
+We show that throughout a complex neighborhood of $t$, the second moment of $Y_n$ can be computed by restricting the overlap to a small neighborhood of the uniform matrix, up to an exponentially small error.
+
+For real $x$ close to $t$, small subgraph conditioning now gives the joint limiting distribution of $Y_n(x)$ at any fixed number of points.
+In particular, the limit at $t$ is strictly positive almost surely.
+Since $P_G(t) > 0$ for every $G$, this also shows that $\bbP_n(\calE_n) \to 1$.
+The second moment bound gives tightness of the random analytic functions $Y_n$, and their joint distributions on the real interval determine the limiting law.
+More precisely, let $C_\iota$ be independent Poisson random variables with means $\mu_\iota = d^\iota/(2\iota)$ and write $\delta_\iota(z) = (q - 1)z^\iota$.
+The limiting random analytic function is
+\[
+    W(z) = a(z) \prod_{\iota \ge 3} \ab[\ab(1 + \delta_\iota(z))^{C_\iota} \e^{-\mu_\iota \delta_\iota(z)}],
+    \qquad a(z) = \lim_{n \to \infty} \E[\bbP_n]{P_G(z)}.
+\]
+Here $1 + \delta_\iota(z)$ is exactly the contribution of a cycle of length $\iota$ computed above.
+The exponential factor normalizes its random power to have mean one.
+Since $d < d_\cond(q, w)$ implies $dt^2 < 1$, the series $\sum_{\iota \ge 3} \mu_\iota \abs{\delta_\iota(z)}^2$ converges in a neighborhood of $t$.
+We show in \Cref{lem:analytic-cycle-limit} that the product converges locally uniformly and $W$ is almost surely nowhere zero in this neighborhood.
+Taking the minimum modulus on a smaller closed disk gives local zero-freeness with high probability.
+
+For proper colorings, $t_* = -1/(q - 1)$ and $P_G(t_*)$ may vanish if $G$ is not $q$-colorable.
+We choose the graph event at a fixed real point slightly to the right of $t_*$ and show that the same moment estimates hold in a disk containing $t_*$ in its interior.
+In this way, we obtain zero-freeness at the coloring endpoint without assuming that $G$ is $q$-colorable.
+
+\begin{proof}[Proof of \Cref{thm:intro-zero-freeness}]
+    Combining the local estimates along $[t, 0]$, we show in \Cref{lem:interpolation-zero-free-tube} that with high probability $P_G$ has no zeros in a fixed neighborhood of $[t, 0]$.
+    The map $\zeta \mapsto (\zeta - 1)/(q - 1 + \zeta)$ sends $[w, 1]$ onto $[t, 0]$.
+    By compactness, we can choose $r > 0$ such that the map is well defined and takes the closed $r$-neighborhood of $[w, 1]$ into this zero-free region.
+    The result follows from \Cref{prop:partition-function-reformulation}.
+\end{proof}
+
+\subsubsection*{Computing the Taylor coefficients}
+The zero-free neighborhood of $[t, 0]$ may be too narrow for the Taylor series of $\log P_G$ at $0$ to converge at $t$.
+We construct a polynomial $\psi$ mapping a disk of radius $R > 1$ centered at $0$ into this neighborhood, with $\psi(0) = 0$ and $\psi(1) = t$.
+It then suffices to evaluate the first $k = O(\log(n/\eps))$ terms of the Taylor series of $\log P_G(\psi(z))$ at $z = 1$.
+Since $\psi(0) = 0$, these terms only depend on the first $k$ coefficients of $\log P_G$ at $0$.
+Following Patel and Regts \cite{PR17}, we express the $j$-th coefficient as a sum over connected induced subgraphs on at most $j$ vertices.
+For a graph of maximum degree $\Delta$, the usual enumeration bound is $n \cdot \Delta^{O(k)}$, which does not give a polynomial running time for $\calG(n, d/n)$.
+Instead, we show that with high probability, for every $s \ge 1$, the number of connected vertex sets of size $s$ is at most $n^2 B^s$ for some constant $B = B(d)$.
+We stop the enumeration as soon as this bound is exceeded.
+Together with a bound on the bit complexity of the final exponentiation, this gives the desired running time on every input graph.
+
+\subsection{Discussion}
+We conclude the introduction with two applications and a question on sampling.
+
+\subsubsection*{The Ising antiferromagnet and the Viana--Bray model}
+When $q = 2$, we can bound the second moment of $P_G$ directly.
+The same argument applies when we assign an independent uniform sign to each edge, which gives the Viana--Bray model \cite{VB85,GT04} on a simple random graph.
+For the Ising antiferromagnet, with high probability our FPTAS works simultaneously for all rational $w \in [w_*, 1]$ whenever $0 < w_* < 1$ and $d((1 - w_*)/(1 + w_*))^2 < 1$.
+For the Viana--Bray model, the analogous guarantee holds for all rational inverse temperatures $\beta \in [-\beta_*, \beta_*]$ whenever $\beta_* > 0$ and $d \tanh^2 \beta_* < 1$.
+We refer to \Cref{thm:applications-Ising-VB} for the precise statements.
+
+\subsubsection*{From approximate counting to sampling}
+A standard way of sampling a proper coloring is to color the vertices one by one according to their conditional marginals.
+To implement this procedure via approximate counting, we need to count the extensions of a partial coloring.
+Even fixing the color of one vertex removes this color from the lists of all its neighbors.
+Our zero-freeness result concerns the original partition function, and it is unclear how to extend it to the resulting list-coloring instances.
+This raises the following question.
+\begin{center}
+    \itshape
+    Is there a fully polynomial-time almost uniform sampler for proper $q$-colorings\\
+    of $\calG(n, d/n)$ whenever $d < d_\cond(q, 0)$?
+\end{center}
+
+\subsection{Organization of this paper}
+\Cref{sec:preparation} introduces the notation and preliminaries.
+In \Cref{sec:statistical-physics-benchmark,sec:concentration}, we review the condensation threshold and establish concentration of the overlap in the planted model.
+\Cref{sec:local-moment,sec:zero-freeness} establish the local moment estimates and zero-freeness at positive temperature.
+We handle proper colorings in \Cref{sec:proper-coloring} and prove \Cref{thm:counting-condensation} in \Cref{sec:polynomial-interpolation}.
+Finally, \Cref{sec:applications} gives the applications to the Ising antiferromagnet and the Viana--Bray model.
