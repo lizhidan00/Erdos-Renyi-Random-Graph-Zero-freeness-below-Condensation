@@ -97,25 +97,22 @@ Fix an integer $B > 2\e(d + 1)$ and define
 \end{equation}
 We choose the same event for all $s$ since the number of coefficients to be computed depends on $\eps$.
 
-\begin{lemma}[Computation of the coefficients] \label{lem:interpolation-coefficient-oracle}
+\begin{lemma} \label{lem:interpolation-coefficient-oracle}
     Under $\bbP_n = \calG(n, d/n)$, we have $\bbP_n(\calA_n) = 1 - O_d(n^{-1})$.
-    There is a deterministic algorithm which, given a graph $G$ and an integer $k \ge 1$, either computes $\ell_1(G), \ldots, \ell_k(G)$ exactly or reports failure.
+    Moreover, there is a deterministic algorithm which, given a graph $G$ and an integer $k \ge 1$, either computes $\ell_1(G), \ldots, \ell_k(G)$ exactly or reports failure.
     On $\calA_n$, the algorithm succeeds for every $k \ge 1$.
     On every input, the number of bit operations is at most
     \[
-        \operatorname{poly}_{q, B}(n, k) \big[B(q + 1)\big]^k.
+        \operatorname{poly}_{q, B}(n, k) \ab(B(q + 1))^k.
     \]
 \end{lemma}
 \begin{proof}
     We first show that $\calA_n$ is typical under $\bbP_n$.
-    For every fixed set $S$ of size $s \ge 2$, if $G[S]$ is connected, then it contains a spanning tree.
-    Recall that there are $s^{s - 2}$ labeled trees on $S$.
-    Indeed, successively deleting the smallest labeled leaf and recording its neighbor until two vertices remain gives the Pr\"ufer code in $S^{s - 2}$.
-    Conversely, at each step we join the smallest remaining label absent from the remaining code to the first label in the code, delete the former vertex and the first entry of the code, and finally join the last two vertices.
+    For every fixed set $S$ of size $s \ge 2$, if $G[S]$ is connected, pick a spanning tree as its certificate.
+    Recall that there are at most $s^{s - 2}$ labeled trees on $S$ by Cayley's formula.
     Thus by a union bound, for every $2 \le s \le n$,
     \[
-        \E[\bbP_n]{N_s(G)} \le \binom{n}{s} s^{s - 2} \ab(\frac{d}{n})^{s - 1}
-        \le \frac{n \e^s d^{s - 1}}{s^2} \le n \big[\e(d + 1)\big]^s.
+        \E[\bbP_n]{N_s(G)} \le \binom{n}{s} s^{s - 2} \ab(\frac{d}{n})^{s - 1} \le \frac{n \e^s d^{s - 1}}{s^2} \le n \ab(\e(d + 1))^s.
     \]
     Since $N_1(G) = n$, by Markov's inequality we have
     \[
