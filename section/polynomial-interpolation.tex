@@ -4,7 +4,7 @@
 With the local zero-freeness results in \Cref{sec:zero-freeness,sec:proper-coloring} in hand, we are ready to prove \Cref{thm:counting-condensation}.
 Recall that $P_G(0) = 1$ and our goal is to approximate $P_G(t)$.
 Following the polynomial interpolation method of \cite{Barvinok2016}, we will show that once we have zero-freeness in a neighborhood of $[t, 0]$, it suffices to compute the first $O(\log(n/\eps))$ Taylor coefficients of $\log P_G$ at zero.
-To compute these coefficients, we follow the approach of \cite{PatelRegts2017} and enumerate small connected induced subgraphs of $G$.
+To compute these coefficients, we follow the approach of \cite{PR17} and enumerate small connected induced subgraphs of $G$.
 The major challenge is, typically the maximum degree of $G \sim \calG(n, d/n)$ is not bounded by a constant (indeed, $\Theta(\log n/\log\log n)$ with high probability).
 Instead, we will bound the number of connected vertex sets of each size.
 
@@ -90,6 +90,7 @@ Therefore we have the following connected-set form of the coefficients $\ell_j(G
 \end{proof}
 
 It remains to enumerate the sets $S$ in \eqref{eq:interpolation-mobius-coefficients}.
+We follow the connected-subset framework as in \cite{PR17}.
 For every $1 \le s \le n$, let $N_s(G)$ be the number of sets $S \subseteq V(G)$ of size $s$ such that $G[S]$ is connected.
 Fix an integer $B > 2\e(d + 1)$ and define
 \begin{equation} \label{eq:interpolation-enumeration-event}
@@ -126,7 +127,7 @@ We choose the same event for all $s$ since the number of coefficients to be comp
     Every connected set of size $s$ can be obtained in this way since deleting a leaf of a spanning tree leaves a connected set of size $s - 1$.
 
     Once we have found more than $n^2 B^s$ distinct sets of size $s$, we stop and report failure.
-    Clearly this never happens on $\calA_n$.
+    Conditional on $\calA_n$, this never happens.
     Observe that whenever we start the enumeration for size $s$, we have found at most $n^2 B^{s - 1}$ sets of size $s - 1$.
     Thus even if we report failure at size $s$, we try at most $n^3 B^{s - 1}$ extensions, each taking polynomial time in $n, k$ including the adjacency test and the search in the tree.
 
