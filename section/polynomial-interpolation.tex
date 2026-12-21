@@ -5,19 +5,18 @@ With the local zero-freeness results in \Cref{sec:zero-freeness,sec:proper-color
 Recall that $P_G(0) = 1$ and our goal is to approximate $P_G(t)$.
 Following the polynomial interpolation method of \cite{Barvinok2016}, we will show that once we have zero-freeness in a neighborhood of $[t, 0]$, it suffices to compute the first $O(\log(n/\eps))$ Taylor coefficients of $\log P_G$ at zero.
 To compute these coefficients, we follow the approach of \cite{PatelRegts2017} and enumerate small connected induced subgraphs of $G$.
-The major challenge is, typically the maximum degree of $G \sim \calG(n, d/n)$ is bounded by a constant.
+The major challenge is, typically the maximum degree of $G \sim \calG(n, d/n)$ is not bounded by a constant (indeed, $\Theta(\log n/\log\log n)$ with high probability).
 Instead, we will bound the number of connected vertex sets of each size.
 
 Throughout this section, we fix $q, d, w$ as in \Cref{thm:counting-condensation} and let $n = \abs{V(G)}$ and $m = \abs{E(G)}$.
 By \Cref{prop:partition-function-reformulation}, we have
 \[
-    Z_G(q, w) = q^n \xi^m P_G(t), \qquad \text{where } t = \frac{w - 1}{q - 1 + w}, \qquad \xi = \frac{q - 1 + w}{q}.
+    Z_G(q, w) = q^n \xi^m P_G(t) \qquad \text{where } t = \frac{w - 1}{q - 1 + w}, \quad \xi = \frac{q - 1 + w}{q}.
 \]
 When $w = 1$ or $m = 0$, we simply output $q^n$.
 Hence in the following we assume $w < 1$ and $m \ge 1$, and in particular $t < 0$.
 
 \subsection{Computing the Taylor coefficients of the logarithm}
-
 We first explain why a coefficient of degree $j$ can be computed by considering connected induced subgraphs on at most $j$ vertices.
 For every finite simple graph $H$, write
 \[
@@ -29,13 +28,13 @@ For every $F \subseteq E(H)$, let $V(F)$ be the set of vertices incident to the 
 \[
     b(F) \defeq q^{-\abs{V(F)}} \sum_{\sigma \in [q]^{V(F)}} \prod_{\set{u, v} \in F} A_{\sigma(u), \sigma(v)}
 \]
-with the convention that $b(\varnothing) = 1$.
+with the convention that $b(\emptyset) = 1$.
 Expanding the product in the definition of $P_H$ and summing over the colors outside $V(F)$ gives
 \[
     P_H(z) = \sum_{F \subseteq E(H)} b(F) z^{\abs F}.
 \]
-
-\begin{lemma}[Cancellation and connected support] \label{lem:interpolation-connected-support}
+Therefore we have the following connected-set form of the coefficients $\ell_j(G)$ in $\log P_H$.
+\begin{lemma} \label{lem:interpolation-connected-support}
     If $(V(F), F)$ has a vertex of degree one, then $b(F) = 0$.
     For every $j \ge 1$, define
     \[
@@ -49,27 +48,25 @@ Expanding the product in the definition of $P_H$ and summing over the colors out
     Moreover, $a_j(H) \in q^{-j} \mathbb Z$ and $\ell_j(H) \in (j! q^j)^{-1} \mathbb Z$ for every $H$.
 \end{lemma}
 \begin{proof}
-    Let $u$ be a vertex of degree one in $(V(F), F)$ and $v$ be its unique neighbor.
+    When $(V(F), F)$ has a vertex of degree one, let $u$ be the very vertex and $v$ be its unique neighbor.
     Fix the colors of all vertices except $u$.
     Observe that the only factor depending on $\sigma(u)$ is $A_{\sigma(u), \sigma(v)}$ and
     \[
         \frac{1}{q} \sum_{a \in [q]} A_{a, \sigma(v)} = 0.
     \]
     Thus $b(F) = 0$.
-    In particular, if $b(F) \ne 0$, then $2 \abs F \ge 2 \abs{V(F)}$ by summing the degrees.
+    In particular, if $b(F) \neq 0$, then $2 \abs{F} \ge 2 \abs{V(F)}$ by summing the degrees.
     Since $q^{\abs{V(F)}} b(F)$ is an integer, summing over all $F$ of size $j$ gives $q^j a_j(H) \in \mathbb Z$.
 
     Now by the formal power series of $\log(1 + z)$, we have
     \begin{equation} \label{eq:interpolation-log-tuples}
-        \ell_j(H) = \sum_{r = 1}^j \frac{(-1)^{r + 1}}{r}
-        \sum_{\substack{F_1, \ldots, F_r \subseteq E(H),\, F_i \ne \varnothing \\ \abs{F_1} + \cdots + \abs{F_r} = j}}
-        \prod_{i = 1}^r b(F_i).
+        \ell_j(H) = \sum_{r = 1}^j \frac{(-1)^{r + 1}}{r} \sum_{\substack{F_1, \ldots, F_r \subseteq E(H),\, F_i \neq \emptyset \\ \abs{F_1} + \cdots + \abs{F_r} = j}} \prod_{i = 1}^r b(F_i).
     \end{equation}
-    The inner sum is over ordered tuples and the edge sets may intersect or even coincide.
+    The inner sum takes over ordered tuples and the edge sets may intersect or even coincide.
     For every nonzero summand, let $U = \bigcup_{i = 1}^r V(F_i)$.
     By the above argument,
     \[
-        \abs U \le \sum_{i = 1}^r \abs{V(F_i)} \le \sum_{i = 1}^r \abs{F_i} = j.
+        \abs{U} \le \sum_{i = 1}^r \abs{V(F_i)} \le \sum_{i = 1}^r \abs{F_i} = j.
     \]
     Meanwhile, $q^j \prod_{i = 1}^r b(F_i)$ is an integer and $r$ divides $j!$, which gives the assertion on the denominator of $\ell_j(H)$.
 
@@ -88,8 +85,8 @@ Expanding the product in the definition of $P_H$ and summing over the colors out
         \ell_j(H[T_1 \cup T_2]) = \ell_j(H[T_1]) + \ell_j(H[T_2]).
     \]
     In the definition of $\omega_j(H)$, the first term vanishes after summing over $T_2 \subseteq V_2$ and similarly the second term vanishes after summing over $T_1 \subseteq V_1$.
-    Lastly, by M\"obius inversion, $\ell_j(G) = \sum_{S \subseteq V(G)} \omega_j(G[S])$.
-    Together with $\ell_j(G[\varnothing]) = 0$, this gives \eqref{eq:interpolation-mobius-coefficients}.
+    Lastly, by \Mobius inversion, $\ell_j(G) = \sum_{S \subseteq V(G)} \omega_j(G[S])$.
+    Together with $\ell_j(G[\emptyset]) = 0$, this gives \eqref{eq:interpolation-mobius-coefficients}.
 \end{proof}
 
 It remains to enumerate the sets $S$ in \eqref{eq:interpolation-mobius-coefficients}.
