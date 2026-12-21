@@ -2,7 +2,7 @@
 \section{Complex Local Moments and a Fixed Graph Truncation} \label{sec:local-moment}
 
 With the concentration estimates in \Cref{sec:concentration} in hand, we calculate the local moments for Potts antiferromagnets on sparse \Erdos-\Renyi random graphs $\calG(n, d/n)$.
-These local moments play a central role to show that truncating the Taylor series at a fixed depth suffices to approximate the partition function with the help of short cycles.
+These local moments play a central role in the proof of zero-freeness in \Cref{sec:zero-freeness}.
 
 Recall that $\rho_0 = \vecu \otimes \vecu$ and, for two replicas $\sigma$ and $\tau$,
 \[
@@ -12,7 +12,7 @@ For a small convex ball $B$ around $\rho_0$ in the probability simplex on $[q]^2
 \[
     H_{G, B}(z, z') \defeq q^{-2n} \sum_{\sigma, \tau \in[q]^n : \rho(\sigma, \tau) \in B} \prod_{\set{u, v} \in E} K_z(\sigma(u), \sigma(v)) K_{z'}(\tau(u), \tau(v)).
 \]
-It is clear to verify that $H_{G, B}(z, z')$ is a polynomial on $\bbC \times \bbC$ and $H_{G, B}(t, t) = P_G(t)^2 \mu_{G, t}^{\otimes 2}(\rho \in B)$.
+It is easy to verify that $H_{G, B}(z, z')$ is a polynomial on $\bbC \times \bbC$ and $H_{G, B}(t, t) = P_G(t)^2 \mu_{G, t}^{\otimes 2}(\rho \in B)$.
 For analysis, we extend the definition of the first moment to the complex plane by $a_n(z) \defeq \E{P_G(z)}$ and set 
 \begin{equation} \label{eq:local-moment-parameters}
 \begin{aligned}
@@ -39,7 +39,7 @@ The central argument of this section is the following lemma about the local mome
     \begin{equation} \label{eq:ER-cycle-mixed-moments}
         \frac{\E{P_G(x) \prod_{\iota = 3}^L (X_\iota)_{k_\iota}}}{a_n(x)} \longrightarrow \prod_{\iota = 3}^L \ab(\mu_\iota(1 + \delta_\iota(x)))^{k_\iota},
     \end{equation}
-    where $X_k$ counts unoriented simple cycles of length $k$, \IE, $(X)_k \defeq X(X - 1) \cdots (X - k + 1)$ with convention $(X)_0 = 1$.
+    where $X_k$ counts unoriented simple cycles of length $k$ and $(X)_k \defeq X(X - 1) \cdots (X - k + 1)$ with the convention $(X)_0 = 1$.
     Moreover, on each compact subset of $U$, the denominator is nonzero for all sufficiently large $n$.
 \end{lemma}
 \begin{proof}
@@ -65,7 +65,7 @@ The central argument of this section is the following lemma about the local mome
     \]
     The diagonal correction of the second order is $O(n^{-1})$ after multiplication by $d^2/(2n^2)$ and the terms of order $\ge 3$ in the logarithm sum to $O(n^2 \cdot n^{-3}) = O(n^{-1})$.
 
-    Now we turn our sight to the first moment.
+    Now we turn to the first moment.
     Put $A_{a, b} = q \id{a = b} - 1$ and let $r = r(\sigma)$ be the empirical color profile of $\sigma$.
     By the edge independence of $\calG(n, d/n)$,
     \[
@@ -76,7 +76,7 @@ The central argument of this section is the following lemma about the local mome
     \[
         r^\top A r = q\norm{r - \vecu}_2^2, \qquad \frac{1}{q^2} \sum_{a, b} A_{a, b}^2 = q - 1.
     \]
-    With $Y_n = \sqrt{qn}(r - \vecu)$, the above second-order estimate to $\log W_{n, zA}(r)$ implies that uniformly for bounded $Y_n$ and bounded $z$,
+    With $Y_n = \sqrt{qn}(r - \vecu)$, the above second-order estimate for $\log W_{n, zA}(r)$ implies that uniformly for bounded $Y_n$ and bounded $z$,
     \begin{equation} \label{eq:ER-first-profile-expansion}
         \log W_{n, zA}(r) = \frac{dz}{2} \norm{Y_n}_2^2 - \frac{(q - 1)dz}{2} - \frac{(q - 1) d^2 z^2}{4} + o(1).
     \end{equation}
@@ -89,7 +89,7 @@ The central argument of this section is the following lemma about the local mome
     where $\chi^2_{q - 1}$ is the law of $G_1^2 + \cdots + G_{q - 1}^2$ for independent standard Gaussian variables $G_j \sim \calN(0, 1)$.
 
     Now we justify the expectation and the uniformity in the complex parameter.
-    Choose $U$ with:
+    Choose $U$ so that
     \[
         \overline U \subseteq \set{z \;:\; \Re z < 0}.
     \]
@@ -149,12 +149,12 @@ The central argument of this section is the following lemma about the local mome
         \sup_{z \in K} \E{(1 - \chi_M(Y)) \abs{F_z(Y)}} &\le C_K \e^{-c_K M^2}.
     \end{aligned}
     \]
-    Putting above things together gives that
+    Combining these bounds gives
     \[
         \limsup_{n \to \infty} \sup_{z \in K} \abs{a_n(z) - \E{F_z(Y)}} \le 2C_K \e^{-c_K M^2}
     \]
     which tends to $0$ as $M$ goes to $\infty$.
-    Together with $\norm{Y}_2^2 \dlimit \chi_{q - 1}^2$, this gives locally uniformly
+    Since $\norm{Y}_2^2 \sim \chi_{q - 1}^2$, we obtain locally uniformly for $z \in U$
     \[
     \begin{aligned}
         a_n(z) &\longrightarrow \exp\ab(-\frac{(q - 1)dz}{2} - \frac{(q - 1) d^2 z^2}{4}) \E{\e^{(dz/2)\chi^2_{q - 1}}} \\
@@ -170,7 +170,7 @@ The central argument of this section is the following lemma about the local mome
     \]
     The matrix $Q$ has zero row sums ($Q \one = 0$) and constant diagonal $D_Q = (q - 1)(z + z') + (q - 1)^2 z z'$.
     Thus an edge contributes $K_z(a, a') K_{z'}(b, b') = 1 + Q_{u, v}$.
-    Then for every $\rho$ which is a empirical profile of $n$ independent uniform pair types,
+    Let $\rho$ be the empirical profile of $n$ independent uniform pair types. Then
     \[
         \E{H_{G, B}(z, z')} = \E{\id{\rho \in B} W_{n, Q}(\rho)}.
     \]
@@ -207,13 +207,13 @@ The central argument of this section is the following lemma about the local mome
     \begin{equation} \label{eq:ER-local-rate-expansion}
         \Phi_{z, z'}(\rho_0 + v) = -\frac{q^2}{2}\ab((1 - dz) \normF{v_\row}^2 + (1 - dz') \normF{v_\col}^2 + (1 - dzz')\normF{v_\itr}^2) + O\ab(\normF{v}^3).
     \end{equation}
-    When $z = z' = t$, all three quadratic coefficients have positive real part by assumption $t < 0$ and $d t^2 < 1$.
+    When $z = z' = t$, the three coefficients inside the parentheses have positive real parts since $t < 0$ and $d t^2 < 1$.
     Shrink $U$ so that this positivity holds uniformly on $\overline U \times \overline U$ and for some $\eta > 0$, $d \abs{z z'} \le 1 - \eta$ there.
     Then we pick a fixed ball $B$ about $\rho_0$ with closure in the interior of the simplex and $c_0 > 0$ such that by \eqref{eq:ER-local-rate-expansion},
     \begin{equation} \label{eq:ER-local-quadratic-gap}
         \forall \rho \in \overline B, z, z' \in \overline U, \quad \Re \Phi_{z, z'}(\rho) \le -c_0 \normF{\rho - \rho_0}^2.
     \end{equation}
-    To control the contribution outside the $Y_n$-bounded region, we state the following tail estimates.
+    To control the contribution from large values of $\sqrt{n}(\rho - \rho_0)$, we state the following tail estimates.
     By Stirling bounds uniformly on $\overline B$,
     \[
         \Pr{\rho = p} = q^{-2n} \frac{n!}{\prod_u (n p_u)!} \le C n^{-\frac{m - 1}{2}} \e^{n(h(p) - \log m)}.
@@ -229,8 +229,8 @@ The central argument of this section is the following lemma about the local mome
     \[
         C_1 \int_{y \in T, \normF{y} > M - C_2} \e^{-c_1 \normF{y}^2} \d{y}.
     \]
-    Here $C_1, C_2, c_2$ are positive constants and $M > C_2$.
-    When $M$ goes to $\infty$, this upper bound tends to $0$ uniformly for all amendable $n, z$ and $z'$.
+    Here $C_1, C_2, c_1$ are positive constants and $M > C_2$.
+    When $M$ goes to $\infty$, this upper bound tends to $0$ uniformly for all admissible $n, z$ and $z'$.
 
     Now we evaluate the limit of $X_n$.
     Observe that under the uniform pair-type law, $X_n$ converges to a centered Gaussian $X$ on $T$ with covariance $q^{-2} \bfI_T$.
@@ -247,12 +247,12 @@ The central argument of this section is the following lemma about the local mome
     \[
         \frac{1}{q^4} \sum_{u, v} Q_{u, v}^2 = (q - 1)(z^2 + (z')^2) + (q - 1)^2 z^2 (z')^2.
     \]
-    For all sufficiently large $n$, bounded fluctuation sets eventually lie in $B$.
+    For all sufficiently large $n$, bounded fluctuation sets lie in $B$.
     Then by the central limit theorem with the above tail bound, it holds that locally uniformly,
     \[
         \E{H_{G, B}(z, z')} \longrightarrow \e^{J_0(z, z')} \E{\exp\ab(\frac{d}{2} X^\top Q X)}.
     \]
-    Then similar to the first-moment argument, uniformity on bounded fluctuation sets follows by continuous cutoffs and finite parameter nets.
+    As in the first-moment argument, uniformity on bounded fluctuation sets follows by continuous cutoffs and finite parameter nets.
     Therefore,
     \[
         \E{\exp\ab(\frac{d}{2} X^\top Q X)} = (1 - dz)^{-(q - 1)/2} (1 - dz')^{-(q - 1)/2} (1 - dzz')^{-(q - 1)^2/2}.
@@ -268,7 +268,7 @@ The central argument of this section is the following lemma about the local mome
     with local uniform convergence of the series.
     Thus we conclude the limit for the second-moment estimate.
 
-    To conclude \eqref{eq:ER-cycle-mixed-moments}, let $F$ be a fixed simple graph on $v$ specified vertices of $[n]$ with $e$ specified edges  where $v, e$ do not depend on $n$.
+    To conclude \eqref{eq:ER-cycle-mixed-moments}, let $F$ be a fixed simple graph on $v$ specified vertices of $[n]$ with $e$ specified edges, where $v, e$ do not depend on $n$.
     We use $\set{F \subseteq G}$ to denote the event that these edges are present in $G$.
     Define
     \[
@@ -279,8 +279,8 @@ The central argument of this section is the following lemma about the local mome
         \E{P_G(x) \id{F \subseteq G}} = \ab(\frac{d}{n})^e \ab(a(x)Z_F(x) + o(1)).
     \end{equation}
     In particular, for fixed $F$, the L.H.S. is $O(n^{-e})$ uniformly on compact subsets of $U$.
-    To prove this claim, consider the conditional law from $\bbU_n$ on $\sigma(V(F)) = \alpha$.
-    Set $N(\alpha)$ as the vector of prescribed color counts and $\widehat r$ is the empirical profile of the other $n - v$ spins.
+    To prove this claim, consider the law under $\bbU_n$ conditional on $\sigma|_{V(F)} = \alpha$.
+    Let $N(\alpha)$ be the vector of prescribed color counts and $\widehat r$ be the empirical profile of the other $n - v$ spins.
     The following identity then holds
     \[
         \sqrt{q n}(r - \vecu) = \sqrt{\frac{n - v}{n}} \sqrt{q(n - v)}(\widehat r - \vecu) + \sqrt{\frac qn}(N(\alpha) - v \vecu).
@@ -309,7 +309,7 @@ The central argument of this section is the following lemma about the local mome
     \[
         \frac{(n)_s}{\prod_{\iota = 3}^L (2\iota)^{k_\iota}}.
     \]
-    Regard $K_x$ as a $q \times q$ matrix and for an $\iota$-cycle $C_\iota$,
+    Regard $K_x$ as a $q \times q$ matrix. For an $\iota$-cycle $C_\iota$, we have
     \[
         Z_{C_\iota}(x) = \tr\ab((K_x / q)^\iota) = 1 + (q - 1)x^\iota = 1 + \delta_\iota(x).
     \]
@@ -325,12 +325,12 @@ The central argument of this section is the following lemma about the local mome
     
     We index the cycle positions by $(\iota, j)$ where $3 \le \iota \le L$ and $1 \le j \le k_\iota$.
     Define a \emph{shape} as the union graph together with the cycle occupying each of these positions with possible vertex relabeling that preserves every cycle position.
-    We count the number of shapes and it is finite independently of $n$.
+    The number of shapes is bounded independently of $n$.
     Precisely, temporarily choose a starting vertex and an orientation for each cycle, giving $s = \sum_\iota \iota k_\iota$ formal vertex occurrences.
     We identify occurrences that represent the same vertex and this gives a partition of this fixed $s$-element set.
     There are only finitely many such partitions and we retain only those producing simple cycles distinct within each length and forget the temporary starting vertices and orientations to produce all admissible shapes.
     Let $\calH_\cap$ be the resulting finite collection of intersecting shapes and for $H \in \calH_\cap$, set $F_H$ as its underlying graph and write $v_H \defeq \abs{V(F_H)}, e_H \defeq \abs{E(F_H)}$.
-    By above argument, $v_H$ and $e_H$ are at most $s$ and $e_H \ge v_H + 1$.
+    By the above argument, $v_H$ and $e_H$ are at most $s$ and $e_H \ge v_H + 1$.
 
     Given a representative of $H$ on $v_H$ vertices, there is an injective map $\varphi : V(F_H) \to [n]$ determining the entire cycle list since the cycle positions are part of $H$.
     Conversely, every list of shape $H$ is obtained from such a map and hence the number of lists of shape $H$ is at most $(n)_{v_H} \le n^{v_H}$.
@@ -349,11 +349,11 @@ The central argument of this section is the following lemma about the local mome
 
     Let $\scrL_n^\cap$ be the intersecting cycle lists on $[n]$ and $F(\calC)$ be the union graph of a list $\calC$.
     All cycles in $\calC$ are present exactly when $F(\calC) \subseteq G$.
-    Consequently, the intersecting contribution is at most
+    Consequently, the intersecting contribution is
     \[
         R_n(x) \defeq \sum_{\calC \in \scrL_n^\cap} \E{P_G(x) \id{F(\calC) \subseteq G}}.
     \]
-    Put all above arguments together.
+    We now put the above arguments together.
     By the triangle inequality,
     \begin{equation} \label{eq:ER-intersecting-cycle-error}
     \begin{aligned}
@@ -362,7 +362,7 @@ The central argument of this section is the following lemma about the local mome
     \end{aligned}
     \end{equation}
     Constants here depend on $q, d, L, k_\iota$ and $K$.
-    Then for complex $x$, it bounds the absolute value of each weighted expectation.
+    For complex $x$, we have bounded the absolute value of each weighted expectation.
     Together with \eqref{eq:ER-intersecting-cycle-error}, the vertex-disjoint contribution gives the desired locally uniform limit for the numerator.
     Finally, $\min_{x \in K} \abs{a(x)} > 0$ and $a_n \to a$ uniformly on $K$, so $\abs{a_n(x)} \ge \frac{1}{2} \min_K \abs{a}$ there for all sufficiently large $n$.
     Hence dividing by $a_n(x)$ preserves uniform convergence on $K$ and concludes \eqref{eq:ER-cycle-mixed-moments}, which leads to the full lemma.
@@ -381,13 +381,13 @@ By \Cref{lem:Erdos-Renyi-local-moments},
     a_n(t) \longrightarrow a(t) > 0, \qquad b_{n, B} \longrightarrow b_B(t) \defeq a(t)^2\exp\ab(\sum_{\iota \ge 3} \mu_\iota \delta_\iota(t)^2) > 0.
 \end{equation}
 For all sufficiently large $n$, both normalizers, $a_n(t)$ and $b_{n, B}$, are bounded above and away from zero.
-For simplicity but with little abuse of notations in \Cref{sec:statistical-physics-benchmark}, we use $\bbQ_{n, t}$ for the graph marginal of the single-replica planted law and introduce the local two-replica graph law $\bbQ_{n, B}$ according to $H$, \IE,
+With a slight abuse of the notation in \Cref{sec:statistical-physics-benchmark}, we use $\bbQ_{n, t}$ for the graph marginal of the single-replica planted law and introduce the local two-replica graph law $\bbQ_{n, B}$ according to $H$, \IE,
 \begin{equation} \label{eq:truncation-planted-graph-laws}
     \frac{\d\bbQ_{n, t}}{\d\bbP_n}(G) = \frac{P}{a_n(t)} \qquad \text{and} \qquad \frac{\d\bbQ_{n, B}}{\d\bbP_n}(G) = \frac{H}{b_{n, B}}.
 \end{equation}
 To make $\bbQ_{n, t}$ and $\bbQ_{n, B}$ well-defined, we take $n$ sufficiently large.
 
-To measure the mass near or outside the boundary of $B$, define the metric
+To measure the mass near or outside the boundary of $B$, define
 \begin{equation} \label{eq:soft-overlap-truncation}
     \psi_B(\rho) \defeq \distF(\rho, \Delta_{q^2} \setminus B) = \max \set{r_B - \normF{\rho - \rho_0}, 0}, \qquad R_G \defeq \E[\mu_{G, t}^{\otimes 2}]{\exp\ab(-n\psi_B(\rho))}.
 \end{equation}
@@ -398,7 +398,7 @@ Therefore we have the following trivial bounds
 \end{equation}
 It is guaranteed that $\log R_G$ is finite on every graph.
 
-With all notations and terms well-defined, we state the following concentration for $R_G$ under $\bbQ_{n, B}$.
+We now state the following concentration bound for $\log R_G$ under $\bbQ_{n, B}$.
 \begin{lemma}[Concentration under the local two-replica law] \label{lem:local-pair-concentration}
     For every fixed $b > 0$, there is a constant $c_b > 0$ such that for all sufficiently large $n$,
     \[
@@ -418,7 +418,7 @@ With all notations and terms well-defined, we state the following concentration 
     \[
         \widehat \bbQ_{n, B}(G, \sigma, \tau) = \frac{\bbP_n(G) q^{-2n}}{b_{n, B}} \id{\rho(\sigma, \tau) \in B} \prod_{\set{i, j} \in E(G)} K_t(\sigma(i), \sigma(j)) K_t(\tau(i), \tau(j)).
     \]
-    It is clear to verify $\widehat \bbQ_{n, B}$ is a well-defined probability law and its graph marginal is exactly \eqref{eq:truncation-planted-graph-laws}.
+    It is easy to verify that $\widehat \bbQ_{n, B}$ is a well-defined probability law and its graph marginal is exactly \eqref{eq:truncation-planted-graph-laws}.
     Conditional on the entire latent pair assignment $u(i) = (\sigma(i), \tau(i))$, the edge indicators are independent Bernoulli variables with probabilities
     \begin{equation} \label{eq:local-pair-conditional-edges}
         \forall i < j, \qquad p_{i, j}(u) = \frac{(d/n) \kappa_{u(i), u(j)}}{1 - d/n + (d/n) \kappa_{u(i), u(j)}}
@@ -437,7 +437,7 @@ With all notations and terms well-defined, we state the following concentration 
     \[
         \widehat \bbQ_{n, B}(\rho = p) = \frac{\id{p \in B}}{b_{n, B}} m^{-n} \frac{n!}{\prod_a (np_a)!} W_{n, Q}(p).
     \]
-    \eqref{eq:ER-weighted-type-bound} and \eqref{eq:truncation-normalizers} upper bounds this mass at $C_0 n^{-(m - 1)/2} \exp(-c_0 n \normF{p - \rho_0}^2)$ for some constant $C_0, c_0 > 0$.
+    \eqref{eq:ER-weighted-type-bound} and \eqref{eq:truncation-normalizers} bound this mass by $C_0 n^{-(m - 1)/2} \exp(-c_0 n \normF{p - \rho_0}^2)$ for some constants $C_0, c_0 > 0$.
     There are at most $(n + 1)^m$ distinct feasible profiles and then for any fixed $\eta > 0$ and all sufficiently large $n$,
     \begin{equation} \label{eq:local-pair-profile-tail}
         \widehat \bbQ_{n, B}\ab(\normF{\rho - \rho_0} > \eta) \le C_0 (n + 1)^m \e^{-c_0 \eta^2 n} \le \e^{-c_0 \eta^2 n/2}.
@@ -452,16 +452,16 @@ With all notations and terms well-defined, we state the following concentration 
     Consequently, an edge insertion or deletion changes $F$ by at most $L \defeq 2 \log (k_+/k_-) > 0$.
     Then conditional on $u$, by \Cref{lem:sparse-product-concentration} and \eqref{eq:local-pair-edge-mean-bound},
     \begin{equation} \label{eq:local-pair-conditional-concentration}
-        \widehat \bbQ_{n, B}\ab(\abs{F - \E{F \mid u}} > v \mid u) \le 2 \exp\ab(-\frac{v^2}{2K_{\e} n L^2 + Lv/3}).
+        \widehat \bbQ_{n, B}\ab(\abs{F - \E{F \mid u}} > v \mid u) \le 2 \exp\ab(-\frac{v^2}{2(K_{\e} n L^2 + Lv/3)}).
     \end{equation}
 
     Now we control $\E{F \mid u}$ and thus we can remove the conditioning.
     Note that the function $F$ is invariant under permutations of the vertices and thus $\E{F \mid u}$ depends only on the profile of $u$.
-    Denote the value of $F$ by $f_n(\rho)$ when the profile of $u$ is $\rho$.
-    For two feasible profiles $\rho$ and $\rho'$ in $B$, relabel one assignment so that the two assignments differ at exact $h = n \norm{\rho - \rho'}_1/2$ vertices.
+    Denote the conditional mean $\E{F \mid u}$ by $f_n(\rho)$ when the profile of $u$ is $\rho$.
+    For two feasible profiles $\rho$ and $\rho'$ in $B$, relabel one assignment so that the two assignments differ at exactly $h = n \norm{\rho - \rho'}_1/2$ vertices.
     Couple their conditional graph laws using the same independent uniform random variable for each potential edge.
     According to \eqref{eq:local-pair-conditional-edges}, only edges incident to a changed vertex can differ and therefore there are at most $hn$ such edges, and each differs with probability at most $2K_{\e}/n$ by \eqref{eq:local-pair-edge-mean-bound}.
-    Then the expected number of differing edges is at most $2K_{\e}$, giving the following Lipschitz property of $f_n$:
+    Then the expected number of differing edges is at most $2hK_{\e}$, giving the following Lipschitz property of $f_n$:
     \begin{equation} \label{eq:local-pair-mean-Lipschitz}
         \abs{f_n(\rho) - f_n(\rho')} \le K_{\e} L n \norm{\rho - \rho'}_1.
     \end{equation}
@@ -486,7 +486,7 @@ With all notations and terms well-defined, we state the following concentration 
     \[
         \abs{\E[\bbQ_{n, B}]{F} - c_n} \le \E[\bbQ_{n, B}]{\abs{F - c_n}} \le \eps n + r_B n \e^{-c_\eps n}.
     \]
-    Taking $n \to \infty$ and then $\eps \downarrow 0$ makes the R.H.S. at most $o(n)$.
+    Dividing by $n$ and taking $n \to \infty$ and then $\eps \downarrow 0$ gives $\abs{\E[\bbQ_{n, B}]{F} - c_n} = o(n)$.
     Applying the preceding concentration bound at $\eps = b/2$ then proves concentration about $\E[\bbQ_{n, B}]{F}$ at deviation $bn$.
 
     Finally, recall that in \Cref{sec:statistical-physics-benchmark}, under the single-replica planted law $\bbQ_{n, t}$, conditional on its latent assignment, the edge probability is
@@ -498,20 +498,20 @@ With all notations and terms well-defined, we state the following concentration 
     \[
         \E{\e^{vM} \mid \text{prescribed latent replica}} \le \exp\ab(K_{\e} n\ab(\e^v - 1)).
     \]
-    Note that $id{M > Cn} \le \e^{M - Cn}$.
-    Taking $v = s + 1$ and averaging all latent assignments, we finally conclude \eqref{eq:truncation-weighted-edge-tail} and thus the whole lemma.
+    Note that $\id{M > Cn} \le \e^{M - Cn}$.
+    Taking $v = s + 1$ and averaging over all latent assignments, we finally conclude \eqref{eq:truncation-weighted-edge-tail} and thus the whole lemma.
 \end{proof}
 
 \subsection{Fixed graph truncations and real errors}
 In this part, we provide the graph event for truncations which plays a crucial role in the proof of zero-freeness in \Cref{sec:zero-freeness}.
-Throughout this part, we preserve the notations and assumptions stated above.
+Throughout this part, we retain the notation and assumptions stated above.
 \begin{lemma}[Fixed graph truncation and real errors] \label{lem:fixed-graph-truncation-real}
-    Assume that the parameter $w$ is real and thus so as $t$.
+    Assume that the parameter $w$ is real and hence so is $t$.
     There are fixed constants $\alpha, C_{\e}, \gamma > 0$ such that the following holds.
     Define graph events
     \begin{equation} \label{eq:fixed-graph-truncation-event}
         \calE_n^0 \defeq \set{R_G \le \e^{-\alpha n/2}} \qquad \text{and} \qquad \calE_n \defeq \calE_n^0 \cap \set{M \le C_{\e}n}.
-    \end{equation}.
+    \end{equation}
     Then for all sufficiently large $n$,
     \begin{equation} \label{eq:three-real-truncation-errors}
         \E[\bbP_n]{P \id{\calE_n^c}} + \E[\bbP_n]{H \id{\calE_n^c}} + \E[\bbP_n]{(P^2-H)\id{\calE_n}} \le \e^{-\gamma n}.
@@ -521,7 +521,7 @@ Throughout this part, we preserve the notations and assumptions stated above.
     Let $B_0 = \set{\rho \in \Delta_{q^2} \;:\; \normF{\rho - \rho_0} \le r_B/2}$.
     Then $\psi_B(\rho) \ge r_B/2$ on $B_0$ and by \Cref{lem:strong-overlap-tail}, there is a constant $c_{\ov} > 0$ such that
     \begin{equation} \label{eq:soft-overlap-single-mean}
-        \E[\bbQ_{n, t}]{R_G} \le \e^{-r_B n/2} + \E[\bbQ_{n, t}]{\mu_{G, t}^{\otimes 2}(\rho \notin B_0)} \le\ e^{-r_B n/2} + \e^{-c_{\ov} n}.
+        \E[\bbQ_{n, t}]{R_G} \le \e^{-r_B n/2} + \E[\bbQ_{n, t}]{\mu_{G, t}^{\otimes 2}(\rho \notin B_0)} \le \e^{-r_B n/2} + \e^{-c_{\ov} n}.
     \end{equation}
     Choose
     \[
@@ -531,7 +531,7 @@ Throughout this part, we preserve the notations and assumptions stated above.
     \begin{equation} \label{eq:single-planted-soft-tail}
         \bbQ_{n, t}\ab(\calT_n^c) \le 2\e^{-3 \alpha n} \le \e^{-2 \alpha n}.
     \end{equation}
-    Observe that $\calT_n \subseteq \calE_n^0$ by the assumption \eqref{eq:fixed-graph-truncation-event} and recall the derivation of $\bbQ_{n, t}$ with respect to $\bbP_n$.
+    Observe that $\calT_n \subseteq \calE_n^0$ by the definition in \eqref{eq:fixed-graph-truncation-event} and recall the density of $\bbQ_{n, t}$ with respect to $\bbP_n$.
     \eqref{eq:single-planted-soft-tail} immediately gives
     \begin{equation} \label{eq:lost-single-mass}
         \E[\bbP_n]{P \id{\ab(\calE_n^0)^c}} \le a_n(t) \e^{-2 \alpha n}
@@ -540,7 +540,7 @@ Throughout this part, we preserve the notations and assumptions stated above.
 
     The key ingredient is to bound the local two-replica mass lost on the same bad graphs.
     On $\calT_n$ by \eqref{eq:soft-overlap-basic-bounds}, $H \ge (1 - \e^{-\alpha n}) P^2$.
-    Under $\bbP_n$, Cauchy-Schwarz inequality together with the trivial fact $\bbP_n(\calT_n) \le 1$ provides
+    Under $\bbP_n$, the Cauchy--Schwarz inequality together with the trivial fact $\bbP_n(\calT_n) \le 1$ provides
     \begin{equation} \label{eq:local-pair-positive-seed}
     \begin{aligned}
         \E[\bbP_n]{H\id{\calT_n}} &\ge \ab(1 - \e^{-\alpha n})\E[\bbP_n]{P^2 \id{\calT_n}} \\
@@ -552,12 +552,12 @@ Throughout this part, we preserve the notations and assumptions stated above.
 
     Let $c_\pair > 0$ be the concentration exponent in \Cref{lem:local-pair-concentration} for deviation $\alpha n/4$.
     If $\E[\bbQ_{n, B}]{\log R_G} > -3\alpha n/4$, then on $\calT_n$, the downward deviation from this mean is $> \alpha n/4$.
-    Then the concentration bound would imply $\bbQ_{n, B}(\calT) \le \e^{-c_{\pair} n}$, which leads to a contradiction to the above lower bound.
+    Then the concentration bound would imply $\bbQ_{n, B}(\calT_n) \le \e^{-c_{\pair} n}$, which leads to a contradiction to the above lower bound.
     Thus
     \[
         \E[\bbQ_{n, B}]{\log R_G} \le -3\alpha n/4.
     \]
-    On the other side, when the event $(\calE_n^0)^c$ holds, the upward deviation is greater than $\alpha n/4$.
+    On the other hand, when the event $(\calE_n^0)^c$ holds, the upward deviation is greater than $\alpha n/4$.
     The same concentration bound then gives
     \begin{equation} \label{eq:lost-local-pair-mass}
         \bbQ_{n, B}\ab(\ab(\calE_n^0)^c) \le \e^{-c_{\pair} n}, \qquad \E[\bbP_n]{H \id{\ab(\calE_n^0)^c}} \le b_{n, B} \cdot \e^{-c_{\pair} n}.
@@ -574,7 +574,7 @@ Throughout this part, we preserve the notations and assumptions stated above.
     \end{equation}
     Therefore, we can fix
     \[
-        C_{\e} \defeq K_{\e} \ab(\e^2 - 1) + 2, \qquad \text{and} \qquad \gamma \defeq \frac{1}{4} \min\set{\alpha, c_{\pair}, 1}.
+        C_{\e} \defeq K_{\e} \ab(\e^2 - 1) + 2, \qquad \text{and} \qquad \gamma \defeq \frac{1}{4} \min\set{\alpha, c_{\pair}, 1}
     \]
     and apply \eqref{eq:truncation-weighted-edge-tail} at $s = 0$ to obtain that intersecting $\calE_n^0$ with $\set{M \le C_{\e} n}$ adds at most $a_n(t) \e^{-2n}$ to the first term and $b_{n, B} \e^{-2n}$ to the second mass.
     In addition, it can only decrease the last mass.
@@ -601,7 +601,7 @@ To extend \Cref{lem:fixed-graph-truncation-real} to a complex disk, we first pro
     In particular, each $Y_n$ is a random polynomial and its first and second moments agree with those of $P_G$ and $H_{G, B}$ up to uniform exponentially small errors on this disk respectively.
 \end{proposition}
 \begin{proof}
-    We use the positivity on the real anchor to compare their magnitudes.
+    We use the positivity at the real anchor to compare their magnitudes.
     Set
     \[
         L_t \defeq \frac{q - 1}{k_-}, \qquad k_- = 1 + (q - 1)t > 0.
@@ -657,9 +657,9 @@ To extend \Cref{lem:fixed-graph-truncation-real} to a complex disk, we first pro
     Finally, $\calE_n$ is chosen solely from $G, t, B, \alpha, C_{\e}$ and thus multiplication by its indicator preserves polynomiality in $z$.
 \end{proof}
 
-As a corollary, we calculate the moments of the truncated polynomial as following.
+As a corollary, we calculate the moments of the truncated polynomial as follows.
 \begin{corollary}[Moments of the truncated polynomial] \label{cor:fixed-truncation-moments}
-    Inherit the assumptions and notations from \Cref{prop:fixed-graph-complex-truncation}.
+    Inherit the assumptions and notation from \Cref{prop:fixed-graph-complex-truncation}.
     Uniformly for $z, z' \in D_h$,
     \[
     \begin{aligned}
@@ -672,9 +672,9 @@ As a corollary, we calculate the moments of the truncated polynomial as followin
 \end{corollary}
 \begin{proof}
     \Cref{lem:Erdos-Renyi-local-moments,prop:fixed-graph-complex-truncation} provide the first two statements since $D_h$ is a compact subset of $U$.
-    To show the cycle statement, we fix $L, k_3, \ldots, K_L$ and write
+    To show the cycle statement, we fix $L, k_3, \ldots, k_L$ and write
     \[
-        F_n \defeq \prod_{\iota = 3}^L L(X_\iota)_{k_\iota}, \qquad s_0 \defeq \sum_{\iota = 3}^L \iota \cdot k_\iota.
+        F_n \defeq \prod_{\iota = 3}^L (X_\iota)_{k_\iota}, \qquad s_0 \defeq \sum_{\iota = 3}^L \iota \cdot k_\iota.
     \]
     Then $F_n \in [0, n^{s_0}]$ for every $n$ and thus for all sufficiently large $n$,
     \[
@@ -689,10 +689,10 @@ As a corollary, we calculate the moments of the truncated polynomial as followin
 \begin{remark}
     The above estimates control the lost mass under both planted laws.
     We remark here that they do not directly establish $\bbP_n(\calE_n) \to 1$ since $P_G(t)$ can be small on excluded graphs.
-    What it implies is, by Cauchy-Schwarz inequality,
+    By the Cauchy--Schwarz inequality, these estimates imply
     \[
         \liminf_{n \to \infty} \bbP_n\ab(\calE_n) \ge \lim_{n \to \infty} \frac{\E{Y_n(t)}^2}{\E{Y_n(t)^2}} = \frac{a(t)^2}{b_B(t)} = \exp\ab(-\sum_{\iota \ge 3} \mu_\iota \delta_\iota(t)^2) > 0.
     \]
-    To strengthen this convergence to $1$, it suffices to prove that in the subsequent small-subgraph conditioning, $Y_n(t)$ converges in distribution to an almost surely positive random variable.
-    Then $\calE_n^c = \set{Y_n(t) = 0}$ by the fact $P_G(t) > 0$ on every graph and the closed-set inequality provides $\bbP_n(\calE_n^c) \to 0$.
+    To show that $\bbP_n(\calE_n) \to 1$, it suffices to prove that in the subsequent small-subgraph conditioning, $Y_n(t)$ converges in distribution to an almost surely positive random variable.
+    Then $\calE_n^c = \set{Y_n(t) = 0}$ since $P_G(t) > 0$ on every graph and the closed-set inequality provides $\bbP_n(\calE_n^c) \to 0$.
 \end{remark}

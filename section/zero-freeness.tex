@@ -1,18 +1,18 @@
 % !TEX root = ../random-graph-condensation.tex
 \section{Zero-freeness from Local Moments} \label{sec:zero-freeness}
 
-Now we show how to derive the zero-freeness from local moments stated above.
-Throughout this section, we assume the fixed graph event $\calE_n$ and the random polynomial $Y_n(z) = P_G(z) \id{\calE_n}$ constructed in \Cref{sec:local-moment}.
-Meanwhile, we refer all graph probabilities and expectations here to the \Erdos-\Renyi law $\bbP_n = \calG(n, d/n)$ unless we specify them.
+Now we show how to derive zero-freeness from the local moments stated above.
+Throughout this section, we use the fixed graph event $\calE_n$ and the random polynomial $Y_n(z) = P_G(z) \id{\calE_n}$ constructed in \Cref{sec:local-moment}.
+All graph probabilities and expectations are taken under the \Erdos-\Renyi law $\bbP_n = \calG(n, d/n)$ unless otherwise specified.
 
-To help understand, we briefly introduce the analysis here with three ingredients.
+We briefly describe the three ingredients of the analysis.
 \begin{itemize}
     \item First, we construct a nowhere-zero random holomorphic function from compensated Poisson cycle counts.
 
     \item Second, finite-cycle conditional expectations will give joint convergence at real parameters by small-subgraph conditioning which was introduced in \cite{Janson1995} and studied in \cite{BHLLR26,CWZ26} on random regular graphs.
     The strict positivity of the real limit then proves that $\calE_n$ is typical.
     
-    \item Finally, local second-moment bounds give analytic tightness, the joint real limits determine the limiting law and the minimum modulus then derives local zero-freeness.
+    \item Finally, local second-moment bounds give analytic tightness, the joint real limits determine the limiting law and the minimum modulus criterion then gives local zero-freeness.
 \end{itemize}
 
 We formalize the main result in this section as the following theorem.
@@ -45,8 +45,8 @@ For convenience, write
 In addition, the graph event $\calE_n$ remains the same when this analytic domain is reduced and we declare here that all logarithms in $a(z)$ retain the branch specified in \eqref{eq:local-moment-parameters}.
 
 \subsection{The compensated Poisson cycle limit}
-We define an auxiliary probability law $\bbP_\cyc$ as following.
-For every positive integer $\iota \ge 3$, let $C_\iota$ be the independent Poisson variables with means $\mu_\iota = d^\iota/(2\iota)$.
+We define an auxiliary probability law $\bbP_\cyc$ as follows.
+Let $(C_\iota)_{\iota \ge 3}$ be independent Poisson variables with means $\mu_\iota = d^\iota/(2\iota)$.
 Recall $\delta_\iota(z) = (q - 1) z^\iota$.
 Define the compensated finite products
 \begin{equation} \label{eq:finite-compensated-cycle-product}
@@ -65,7 +65,7 @@ We mark here that by the definition of $a(z)$ in \eqref{eq:local-moment-paramete
 \[
     a(z)\exp\ab(-\sum_{\iota = 3}^L \mu_\iota \delta_\iota(z)) = \exp\ab(-\frac{q - 1}{2} \ab(\log(1 - dz) + \sum_{\iota = 1}^L \frac{(dz)^\iota}{\iota})).
 \]
-We retain the closed analytic expression for $a(z)$: the infinite series $\sum \mu_\iota \delta_\iota(z)$ need not converge and in particular, assume that $d \abs{z}^2 < 1$ instead of $d \abs{z} < 1$ in the following analytic-limit lemma and its proof.
+We retain the closed analytic expression for $a(z)$. The infinite series $\sum \mu_\iota \delta_\iota(z)$ need not converge. In particular, we assume that $d \abs{z}^2 < 1$ instead of $d \abs{z} < 1$ in the following analytic-limit lemma and its proof.
 \begin{lemma}[The analytic cycle limit] \label{lem:analytic-cycle-limit}
     Almost surely, $W_L$ converges uniformly on $\overline \Omega$ to
     \begin{equation} \label{eq:analytic-cycle-limit}
@@ -83,7 +83,7 @@ We retain the closed analytic expression for $a(z)$: the infinite series $\sum \
     \end{equation}
 \end{lemma}
 \begin{proof}
-    By definition of $\delta_\iota(z)$, for every $z \in \overline \Omega$ and $\iota \ge 3$, $\abs{\delta_\iota(z)} \le (q - 1) r^\iota \le \kappa < 1$.
+    By the definition of $\delta_\iota(z)$, for every $z \in \overline \Omega$ and $\iota \ge 3$, $\abs{\delta_\iota(z)} \le (q - 1) r^\iota \le \kappa < 1$.
     Thus $\log(1 + \delta_\iota(z))$ is defined by its convergent power series and
     \[
         \forall \abs{u} \le \kappa, \quad \abs{\log(1 + u) - u} \le \frac{\abs{u}^2}{2(1 - \kappa)}.
@@ -98,7 +98,7 @@ We retain the closed analytic expression for $a(z)$: the infinite series $\sum \
     Tonelli's theorem implies that both sums of absolute supremum norms are finite almost surely.
     By \Cref{thm:prelim-holomorphic-limits}, their sums are holomorphic on $\Omega$ and exponentiating proves uniform convergence of \eqref{eq:finite-compensated-cycle-product} to \eqref{eq:analytic-cycle-limit}.
     Note that on the interval $I$, $a(x) > 0, 1 + \delta_\iota(x) > 0$ and every term in the limiting exponent is real and finite.
-    Then $W(x) > 0$ on $I$ as well with convention $W = a$ on the exceptional null set.
+    Then $W(x) > 0$ on $I$ as well with the convention $W = a$ on the exceptional null set.
     Note that $W$ is a locally uniform limit of measurable random holomorphic functions.
     Then $W$ is also a random element of the space of holomorphic functions.
 
@@ -134,7 +134,7 @@ For all sufficiently large $n$, define the $Y$-weighted graph law
 \begin{equation} \label{eq:Y-weighted-law}
     \frac{\d\bbQ^Y_{n,x}}{\d\bbP_n}(G) = \frac{Y_n(x)}{b_n(x)}.
 \end{equation}
-The following lemma shows that the sizes of cycle lists w.r.t. length converge to Poisson variables. 
+The following lemma shows that the cycle counts of fixed lengths converge to Poisson variables.
 \begin{lemma}[Ordinary and weighted cycle counts] \label{lem:SSC-cycle-laws}
     Fix $L \ge 3$ and let $X^{(L)}_n = (X_3, \ldots, X_L)$.
     Under $\bbP_n$, this vector converges in distribution to independent Poisson variables of means $\mu_3, \ldots, \mu_L$.
@@ -150,7 +150,7 @@ The following lemma shows that the sizes of cycle lists w.r.t. length converge t
     \[
         \frac{(n)_s}{\prod_{\iota = 3}^L (2\iota)^{k_\iota}} \ab(\frac{d}{n})^s \longrightarrow \prod_{\iota = 3}^L \mu_\iota^{k_\iota}.
     \]
-    By the argument of \Cref{lem:Erdos-Renyi-local-moments}, an intersecting list has a union with $e \ge v + 1$ and its total contribution $O(n^{v - e}) = O(n^{-1})$.
+    By the argument of \Cref{lem:Erdos-Renyi-local-moments}, an intersecting list has a union with $e \ge v + 1$ and the total contribution of all lists of that shape is $O(n^{v - e}) = O(n^{-1})$.
     There are finitely many union shapes at fixed factorial order and thus all joint factorial moments have the asserted limits.
     Under \eqref{eq:Y-weighted-law}, \Cref{cor:fixed-truncation-moments} and $b_n(x)/a_n(x) \to 1$ give
     \[
@@ -159,13 +159,13 @@ The following lemma shows that the sizes of cycle lists w.r.t. length converge t
 
     For completeness, we justify the factorial-moment criterion in both applications.
     Suppose $Z_n \in \mathbb N^k$ has joint factorial moments converging to $\prod_{j = 1}^k \lambda_j^{m_j}$ for all non-negative multi-indices $m$.
-    The tightness comes from that its first moments are bounded.
+    Tightness follows from the boundedness of the first moments of $Z_n$.
     Set $T_n = \sum_j Z_{n, j}$ and use the following identity
     \[
         (T_n)_p = \sum_{m_1 + \cdots + m_k = p} \frac{p!}{m_1! \cdots m_k!} \prod_{j = 1}^k \ab(Z_{n, j})_{m_j}.
     \]
-    Since every ordinary power is a finite linear combination of falling factorials, $\sup_n \E{T_n^p} < \infty$ for every fixed non-negative $p$.
-    Every factorial monomial of total degree $p$ is bounded by $T_n^p$ and therefore the boundedness of $\E{T_n^{2p}}$ provides that these factorial monomials are uniformly integrable in our considered domain.
+    Since every ordinary power is a finite linear combination of falling factorials, $\sup_n \E{T_n^p} < \infty$ for every fixed non-negative integer $p$.
+    Every factorial monomial of total degree $p$ is bounded by $T_n^p$ and therefore the uniform bound on $\E{T_n^{2p}}$ implies uniform integrability of these monomials.
     Consequently, each subsequential limit $Z$ inherits all the prescribed factorial moments.
     For $s_j \ge 0$, by Tonelli's theorem and binomial expansion at integer values,
     \[
@@ -176,11 +176,11 @@ The following lemma shows that the sizes of cycle lists w.r.t. length converge t
     \[
         \E{\prod_{j = 1}^k z_j^{Z_j}} = \exp\ab(\sum_{j = 1}^k \lambda_j (z_j - 1)).
     \]
-    This moment generating function uniquely decides the indepedent Poisson law, and therefore so are the subsequential limits.
+    This probability generating function uniquely determines the joint law of independent Poisson variables, so every subsequential limit has this law.
     Hence we conclude the lemma.
 \end{proof}
 
-The other kind of limits is about the following finite-cycle projections.
+Next we consider the limits of the finite-cycle projections.
 \begin{lemma} \label{lem:SSC-real-joint-limit}
     Denote by $\calF_{n, L} \defeq \sigma(X_3, \ldots, X_L)$ the $\sigma$-algebra generated by $X_3, \ldots, X_L$ and define
     \[
@@ -214,7 +214,7 @@ The other kind of limits is about the following finite-cycle projections.
         r_{n, x}(c) &\longrightarrow r_x(c) = \prod_{\iota = 3}^L \e^{-\lambda_\iota(x)} \frac{\lambda_\iota(x)^{c_\iota}}{c_\iota!}.
     \end{aligned}
     \]
-    In particular, note that for each fixed $c$, $p(c) > 0$ and therefore $p_n(c) > 0$ for all sufficiently large $n$
+    In particular, note that for each fixed $c$, $p(c) > 0$ and therefore $p_n(c) > 0$ for all sufficiently large $n$.
     Dividing the two Poisson masses for a single length $\iota$ and using $\lambda_\iota(x) = \mu_\iota(1 + \delta_\iota(x))$, we obtain
     \[
         \frac{\e^{-\lambda_\iota(x)} \lambda_\iota(x)^{c_\iota}/c_\iota!}{\e^{-\mu_\iota} \mu_\iota^{c_\iota}/c_\iota!} = \e^{\mu_\iota - \lambda_\iota(x)}\ab(\frac{\lambda_\iota(x)}{\mu_\iota})^{c_\iota} = (1 + \delta_\iota(x))^{c_\iota} \e^{-\mu_\iota \delta_\iota(x)}.
@@ -249,7 +249,7 @@ The other kind of limits is about the following finite-cycle projections.
     On every finite count set, \eqref{eq:SSC-conditional-mean-cell} converges simultaneously at these $k$ real parameters.
     Since $X_n^{(L)}$ is tight under $\bbP_n$, testing against a bounded continuous function and restricting first to a finite count set of arbitrarily large probability gives
     \begin{equation} \label{eq:SSC-projected-joint-limit}
-        \ab(M_{n, L}(x_k))_{j = 1}^k \dlimit \ab(W_L(x_j))_{j = 1}^k
+        \ab(M_{n, L}(x_j))_{j = 1}^k \dlimit \ab(W_L(x_j))_{j = 1}^k
     \end{equation}
     where the limit uses the same count vector $(C_3, \ldots, C_L)$ in every coordinate.
 
@@ -262,14 +262,14 @@ The other kind of limits is about the following finite-cycle projections.
     As $L$ goes to $\infty$, $D_L(x)$ tends to $0$.
     Explicitly, for every $x \in I$,
     \[
-        S_\infty(x) - S_L(x) \le \frac{(q - 1)^2 \vartheta^{L + 1}}{2(L + 1)(1 - \vartheta)} \qquad D_L(x) \le a(x)^2 \e^{S_\infty(x)} \ab(S_\infty(x) - S_L(x)).
+        S_\infty(x) - S_L(x) \le \frac{(q - 1)^2 \vartheta^{L + 1}}{2(L + 1)(1 - \vartheta)}, \qquad D_L(x) \le a(x)^2 \e^{S_\infty(x)} \ab(S_\infty(x) - S_L(x)).
     \]
     Letting $L \to \infty$, we conclude the joint convergence.
 \end{proof}
 
-As a corollary, we are ready to show the graph event in the prescribed section is typical under the original graph law.
+As a corollary, we are ready to show that the graph event in the preceding section is typical under the original graph law.
 \begin{corollary} \label{cor:truncation-event-typical}
-    The graph event defined as \eqref{eq:fixed-graph-truncation-event} satisfies
+    The graph event defined in \eqref{eq:fixed-graph-truncation-event} satisfies
     \[
         \bbP_n\ab(\calE_n^c) \longrightarrow 0.
     \]
@@ -277,7 +277,7 @@ As a corollary, we are ready to show the graph event in the prescribed section i
 \begin{proof}
     By \Cref{lem:SSC-real-joint-limit} with $x = t$, $Y_n(t) \dlimit W(t)$ and by \Cref{lem:analytic-cycle-limit}, $W(t) > 0$ almost surely.
     Observe that $P_G(t) > 0$ for every graph $G$ and $\calE_n^c = \set{Y_n(t) = 0}$.
-    The Portmanteau inequality (see \cite[Theorem 2.1]{Billingsley99}) for the closed set $\set{0}$ therefore provides that
+    The Portmanteau inequality (see \cite[Theorem 2.1]{Billingsley99}) for the closed set $\set{0}$ therefore gives
     \[
         \limsup_{n \to \infty} \bbP_n\ab(\calE_n^c) \le \bbP_\cyc\ab(W(t) = 0) = 0.
     \]
@@ -295,10 +295,10 @@ and a metric inducing this topology as
     d_\hol(f, g) \defeq \sum_{j \ge 1} 2^{-j} \min \set{1, \sup_{z \in K_j} \abs{f(z) - g(z)}}.
 \]
 This metric makes $\Hol(\Omega)$ a complete separable space, which is recorded in \cite[Section 2]{Shirai12}.
-For completeness, we clarify here.
+For completeness, we give the argument here.
 A $d_\hol$-Cauchy sequence is uniformly Cauchy on each $K_j$ and the resulting compatible limits define a function on $\Omega$, which is also holomorphic by Cauchy's integral formula \Cref{thm:prelim-cauchy}.
 Then by convergence on every $K_j$ together with the summable tail of the metric, we obtain the convergence under the metric $d_\hol$.
-To clarify separability, Taylor polynomials centered at $t$ approximate every holomorphic function locally uniformly.
+For separability, note that Taylor polynomials centered at $t$ approximate every holomorphic function locally uniformly.
 Approximating their coefficients by numbers with rational real and imaginary parts gives a countable dense set of polynomials in $z - t$.
 
 The main lemma in this part is the following convergence result.

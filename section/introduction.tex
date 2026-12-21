@@ -11,7 +11,7 @@ The partition function of the $q$-state Potts antiferromagnet is defined by
 When $w = 0$, with the convention $0^0 = 1$, $Z_G(q, 0)$ is exactly the number of proper $q$-colorings of $G$.
 When $w = 1$, we simply have $Z_G(q, 1) = q^{\abs V}$.
 
-In this paper, we study deterministic approximate counting for the Potts antiferromagnet on sparse \Erdos--\Renyi random graphs.
+In this paper, we study deterministic approximate counting for the Potts antiferromagnet on sparse \Erdos-\Renyi random graphs.
 For a fixed constant $d > 0$, let $\calG(n, d/n)$ denote the random graph on $[n]$ in which each pair of vertices forms an edge independently with probability $d/n$.
 With high probability, the average degree of $\calG(n, d/n)$ is $d + o(1)$, while its maximum degree is $\Theta(\log n/\log\log n)$.
 Thus even for counting proper colorings, a bound on the number of colors in terms of the maximum degree may require $q$ to grow with $n$.
@@ -81,11 +81,11 @@ We answer this question affirmatively and establish the corresponding zero-free 
 \begin{theorem} \label{thm:counting-condensation}
     Fix an integer $q \ge 2$, $d > 0$ and a rational $w \in [0, 1]$ with $q \ge 3$ if $w = 0$.
     Suppose that $d < d_\cond(q, w)$.
-    There is a deterministic algorithm $\sfA$ and a constant $C = C(q, d, w)$ with running time at most
+    There are a deterministic algorithm $\sfA$ and a constant $C = C(q, d, w)$ such that $\sfA$ uses at most
     \[
         \ab(\frac{n + \bit(\eps)}{\eps})^C
     \]
-    bit operations, on every $n$-vertex input graph and a rational tolerance $\eps \in (0, 1)$, where $\bit(\eps)$ is the number of bits to encode $\eps$.
+    bit operations on every $n$-vertex input graph and every rational tolerance $\eps \in (0, 1)$, where $\bit(\eps)$ is the number of bits needed to encode $\eps$.
     There are events $\calE_n$ with
     \[
         \Pr[G \sim \calG(n, d/n)]{G \in \calE_n} \to 1
@@ -201,7 +201,7 @@ Each observation returns the planted color with probability $1/2$ and an indepen
 The variational formula of \cite{COKPZ18} applies to a Poisson model in which the planting is performed conditionally on the total number of factors.
 We first compare this law with the one obtained by reweighting all instances together, which also changes the distribution of the number of factors.
 We then condition the Poisson multigraph to be simple.
-Under the original Poisson law, the multiplicity of each edge has distribution $\Poisson(d/n)$, so conditioning on simplicity gives edge probability $d/(n + d)$.
+Under the original Poisson law, the multiplicity of each unordered pair of distinct vertices has distribution $\Poisson(d/n)$, so conditioning on simplicity gives edge probability $d/(n + d)$.
 Thus a further change of measure is needed to recover the planted law based on $\calG(n, d/n)$.
 
 In \Cref{thm:free-energy-transfer}, we use bounded density ratios on typical events and concentration to show that these changes affect the expected log partition function with observations by $o(n)$.
@@ -313,7 +313,11 @@ On random $\Delta$-regular bipartite graphs, Chen, Galanis, \v{S}tefankovi\v{c},
 More recently, Li, Liu, Wang, and Yang \cite[Theorems~1.1 and~1.2]{LLWY26} obtained an FPTAS for every fixed $q \ge 2$, $\Delta \ge 3$ and rational $w \in [0, 1]$.
 They also showed that when $q \ge 3$ and $\Delta(1-w)>q$, the mixing time of the single-site Glauber dynamics is at least exponential in $n$ with high probability.
 
-What can we say about sampling on $\calG(n, d/n)$ below condensation?
+What can we say about sampling on $\calG(n, d/n)$?
+For sufficiently large $d$ and every fixed integer $q \ge d/\log d$, Galanis and Zhang \cite[Theorem~1.1]{GZ26} gave a randomized algorithm that inserts the edges in a random order and repairs the coloring locally.
+With high probability over $G$, the algorithm runs in expected time at most $n^{8/5}$ and outputs a proper $q$-coloring whose distribution is within $n^{-\omega(1)}$ of the uniform distribution in total variation distance.
+For comparison, \Cref{cor:counting-colorings} gives an FPTAS for counting proper colorings with as few as $(1 + \eta)d/(2\log d)$ colors for any fixed $\eta > 0$ and sufficiently large $d$.
+
 A standard way of sampling a proper coloring is to color the vertices one by one according to their conditional marginals.
 To implement this procedure via approximate counting, we need to count the extensions of a partial coloring.
 Even fixing the color of one vertex removes this color from the lists of all its neighbors.
@@ -333,7 +337,8 @@ We handle proper colorings in \Cref{sec:proper-coloring} and prove \Cref{thm:cou
 Finally, \Cref{sec:applications} gives the applications to the Ising antiferromagnet and the Viana--Bray model.
 
 \subsection*{AI disclosure}
-The proof and the analysis of this work are provided by Large Language Models, including ChatGPT 6 Astra, ChatGPT 6.1 Sol, ChatGPT 6.2 Sol and ChatGPT 6.3 Astra with the harness Codex.
-The second author presents the manuscript for a weaker version of \Cref{thm:counting-condensation} and provides the application on Ising and Viana-Bray models (and related results) in \cite{Shi26}, and the further result below condensation in \cite[Appendix C]{Shi26}, while the first and third author independently obtain the result for Potts antiferromagnets in the same range with several interactions on \cite{CWZ26}.
-Then the three authors have decided to merge their projects into this work and provide a formal and detailed analysis of \Cref{thm:counting-condensation}.
-Large Language Models are also used to help writing of this paper, and authors take full responsibility.
+The proofs and analysis in this work were provided by large language models, including ChatGPT 6 Astra, ChatGPT 6.1 Sol, ChatGPT 6.2 Sol and ChatGPT 6.3 Astra, using Codex.
+The second author presented a weaker version of \Cref{thm:counting-condensation} and applications to the Ising and Viana--Bray models in \cite{Shi26}, and extended the result to the regime below condensation in \cite[Appendix C]{Shi26}.
+The first and third authors independently obtained the result for Potts antiferromagnets in the same regime through several interactions concerning \cite{CWZ26}.
+The three authors then decided to combine their projects and provide a formal and detailed analysis of \Cref{thm:counting-condensation}.
+Large language models also assisted in writing this paper. The authors take full responsibility for its contents.

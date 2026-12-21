@@ -1,27 +1,27 @@
 % !TEX root = ../random-graph-condensation.tex
 \section{At Zero Temperature: The Proper-coloring Endpoint} \label{sec:proper-coloring}
 
-Now we handle the remaining case: Potts antiferromagnets at zero temperature, which is also specified as the proper vertex-coloring models.
+Now we handle the remaining case of Potts antiferromagnets at zero temperature, which corresponds to proper vertex colorings.
 Fix $q \ge 3$ and $0 < d < d_\cond(q, 0)$.
 Set
 \[
     t_* \defeq -\frac{1}{q - 1}, \qquad b_* \defeq 1 - t_* = \frac{q}{q - 1}.
 \]
-Observe that at $t_*$ the diagonal entries of $K_{t_*}$ vanish, and similar to \Cref{prop:partition-function-reformulation},
+Observe that at $t_*$ the diagonal entries of $K_{t_*}$ vanish. As in \Cref{prop:partition-function-reformulation}, we have
 \begin{equation} \label{eq:coloring-endpoint-normalization}
     Z_G(q, 0) = q^n \ab(\frac{q - 1}{q})^{\abs{E(G)}} P_G(t_*).
 \end{equation}
-The key difference between zero and positive temperatures is at zero temperature, $P_G(t_*)$ can be zero on some graphs.
+The key difference between zero and positive temperatures is that at zero temperature $P_G(t_*)$ can be zero on some graphs.
 To overcome this, we will construct the truncation at one fixed positive-temperature parameter and extend its polynomial moment estimates to a disk containing $t_*$.
-We convention here that all graph laws in this section are the \Erdos-\Renyi sparse random graph $\bbP_n = \calG(n, d/n)$ unless explicitly tilted.
+Throughout this section, we use the \Erdos-\Renyi sparse random graph law $\bbP_n = \calG(n, d/n)$ unless explicitly tilted.
 
-We formally state the theorem in the following form as \Cref{sec:zero-freeness}.
+We formally state the theorem in the same form as in \Cref{sec:zero-freeness}.
 \begin{theorem}[Local zero-freeness at the coloring endpoint] \label{thm:proper-coloring-zero-free}
     There are a constant $h_* > 0$ and graph events $\calE_n^*$, independent of the complex parameter, such that
     \[
         \bbP_n\ab(\calE_n^* \land P_G(z) \neq 0 \text{ for every } \abs{z - t_*} \le h_*) \longrightarrow 1.
     \]
-    Consequently, $G$ is $q$-colorable with probability tending to one and there is also a constant $r_* > 0$ such that, with probability tending to one, $Z_G(q, \zeta) \neq 0$ for every complex $\abs{\zeta} \le r_*$.
+    Consequently, $G$ is $q$-colorable with probability tending to one and there is also a constant $r_* > 0$ such that, with probability tending to one, $Z_G(q, \zeta) \neq 0$ for every complex $\zeta$ with $\abs{\zeta} \le r_*$.
 \end{theorem}
 
 \subsection{A uniform margin below condensation}
@@ -45,15 +45,15 @@ The following argument gives the margin needed for positive-temperature anchors 
     \[
         X \defeq q t_* \inner{\mu_1 - \vecu}{\mu_2 - \vecu}, \qquad g(a) \defeq \E{\Lambda(1 + aX)}, \quad a \in [0, 1].
     \]
-    Then it immediately holds $1 + X \ge 0$ and $\E{X} = 0$.
+    It follows immediately that $1 + X \ge 0$ and $\E{X} = 0$.
     By convexity of $\Lambda$, $g$ is convex with $g(0) = 0$ and $g(a) \ge 0$ by Jensen's inequality.
     Hence $g$ is non-decreasing on the interval $[0, 1]$.
     Observe that the edge terms at $(s, \pi)$ and $(t_*, \pi_\theta)$ are respectively $g(\theta)$ and $g(\theta^2)$.
-    Thus for every density $r \ge 0$, the definition of the Bethe free-energy provides that
+    Thus for every density $r \ge 0$, the definition of the Bethe free energy gives
     \begin{equation} \label{eq:coloring-Bethe-softening}
         \calB_{r, s}(\pi) \le \calB_{r, t_*}(\pi_\theta).
     \end{equation}
-    Under condensation, for every $r < d_\cond(q, 0)$, the right side is at most zero.
+    For every $r < d_\cond(q, 0)$, the right side is at most zero.
     Then taking the supremum over $\pi$ immediately gives the threshold comparison and in particular $d' < d_\cond(q, w_s)$.
 
     We prove the stated upper bound on the endpoint threshold directly.
@@ -72,7 +72,7 @@ The following argument gives the margin needed for positive-temperature anchors 
     \[
         f_k \defeq \E{\Lambda(V_k)} = \frac{q - 1}{2} t_*^4 \tau^4 \binom{k}{2} + O_K(\tau^5), \qquad k \le K.
     \]
-    For edge factors, it is $1 + t_* \tau^2 B_{A_1, A_2}$ and consequently
+    The edge factor is $E_{1, 2} = 1 + t_* \tau^2 B_{A_1, A_2}$ and consequently
     \[
         \E{\Lambda(E_{1, 2})} = \frac{q - 1}{2} t_*^2 \tau^4 + O(\tau^6).
     \]
@@ -82,7 +82,7 @@ The following argument gives the margin needed for positive-temperature anchors 
         \calB_{r, t_*}(\nu_\tau) \ge \frac{q - 1}{2} \tau^4 \ab(t_*^4 \cdot \E{\binom{D}{2} \id{D \le K}} - \frac{r t_*^2}{2}) + O_K(\tau^5).
     \]
     As $K \to \infty$, the expression in parentheses tends to $r t_*^2(rt_*^2 - 1)/2 > 0$.
-    Then we firstly fix such a sufficiently large $K$ and then take $\tau$ sufficiently small, and obtain a positive Bethe value, leading to $d_\cond(q, 0) \le t_*^{-2}$.
+    We first fix a sufficiently large $K$ and then take $\tau$ sufficiently small to obtain a positive Bethe value, leading to $d_\cond(q, 0) \le t_*^{-2}$.
     In particular, our strict density assumption implies $dt_*^2 < 1$.
 
     Finally, at each fixed positive-temperature $s$, \Cref{lem:space-property,lem:noisy-variational-functional,thm:free-energy-transfer} together give
@@ -124,23 +124,23 @@ Now we establish the local moments and concentration near the critical endpoint 
     \]
 
     Now we consider the logarithm $\log W_{n, Q}(p)$ as the sum of the logarithms of the averaged factors.
-    We convention here that the logarithm is the branch vanishing at $1$.
+    Here we use the branch of the logarithm vanishing at $1$.
     For $z, z'$ in a fixed bounded neighborhood of $t_*$, there is a constant $C > 0$ such that $\max_{u, v} \abs{Q_{u, v}} \le C$.
     Pick $n \ge 2dC$ such that $\abs{(d/n)Q_{u, v}} \le 1/2$.
-    The power series of $\log(1 + w)$ at $w = 0$ satisfies that uniformly in the types and parameters,
+    The power series of $\log(1 + w)$ at $w = 0$ gives, uniformly in the types and parameters,
     \[
         \log\ab(1 + \frac{d}{n} Q_{u,v}) = \frac{d}{n} Q_{u, v} - \frac{d^2}{2n^2} Q_{u, v}^2 + O(n^{-3}).
     \]
-    Summing over the $\binom{n}{2}$ pairs and grouping by type we conclude \eqref{eq:ER-finite-profile-expansion} with a uniform $O(n^{-1})$ remainder.
+    Summing over the $\binom{n}{2}$ pairs and grouping by type, we conclude \eqref{eq:ER-finite-profile-expansion} with a uniform $O(n^{-1})$ remainder.
 
     The first-moment domination uses only $\Re z < 0$ and this holds on a disk about $t_*$ with a small constant radius.
     For the pair moment, the three quadratic coefficients in \eqref{eq:ER-local-rate-expansion} are respectively
     \[
         1 - dz, \qquad 1 - dz', \qquad \text{and} \qquad 1 - dzz'.
     \]
-    Their real parts are strictly positive at $(t_*, t_*)$ by the above setting $dt_*^2 < 1$.
-    Choose $U_*$ so that these real parts have a common positive lower bound and $d \abs{z z'} < 1$ on its closure $\overline{U_*}$.
-    Then absorbing the cubic entropy remainder, we show that uniform quadratic profile bound holds on the same fixed ball $B$ as in \Cref{eq:ER-local-quadratic-gap}.
+    Their real parts are strictly positive at $(t_*, t_*)$ since $dt_*^2 < 1$.
+    Choose $U_*$ so that these real parts have a common positive lower bound and $d \abs{z z'} < 1$ for all $z, z' \in \overline{U_*}$.
+    Then absorbing the cubic entropy remainder, we show that the uniform quadratic profile bound holds on the same fixed ball $B$ as in \Cref{eq:ER-local-quadratic-gap}.
     Therefore the Stirling bounds, Gaussian tail integral and Gaussian determinant computation in the proof of \Cref{lem:Erdos-Renyi-local-moments} are unchanged, proving the first two asserted moment limits and the profile bound.
 
     Lastly, for the mixed cycle moments, prescribing an edge between colors $a,b$ in \eqref{eq:ER-prescribed-subgraph} replaces its averaged factor $1 + (d/n)xA_{a, b}$ by $(d/n)K_x(a, b)$.
@@ -149,7 +149,7 @@ Now we establish the local moments and concentration near the critical endpoint 
     The same cycle enumeration thus gives \eqref{eq:ER-cycle-mixed-moments}.
 \end{proof}
 
-Now we fix such $B$ from \Cref{lem:coloring-endpoint-moments} with its raidus $r_B > 0$.
+Now we fix such a ball $B$ from \Cref{lem:coloring-endpoint-moments} with its radius $r_B > 0$.
 Pick a small $\eps_0 > 0$ such that
 \[
     \eps_0 \le \min\;\set{\frac{1}{4}, \frac{1}{2(q - 1)}}, \qquad \set{z \;:\; \abs{z - t_*} \le 2\eps_0} \subset U_*.
@@ -158,12 +158,12 @@ For simplicity, for every $\eps \in (0, \eps_0]$, write
 \begin{equation} \label{eq:coloring-soft-anchor}
     s_\eps = t_* + \eps, \qquad L_\eps = 1 + \log(1/\eps), \qquad P_\eps = P_G(s_\eps), \qquad H_\eps = H_{G, B}(s_\eps, s_\eps).
 \end{equation}
-Clearly every such anchor has strictly positive weights, and define $R_{G, \eps}$ by \eqref{eq:soft-overlap-truncation} at $s_\eps$ and let
+Clearly every such anchor has strictly positive weights. We define $R_{G, \eps}$ by \eqref{eq:soft-overlap-truncation} at $s_\eps$ and let
 \[
     \frac{\d\bbQ_{n, \eps}}{\d\bbP_n} = \frac{P_\eps}{a_n(s_\eps)}, \qquad \frac{\d\bbQ_{n, B, \eps}}{\d\bbP_n} = \frac{H_\eps}{b_{n,\eps}}, \qquad b_{n, \eps} \defeq \E{H_\eps}.
 \]
 We mention here that \Cref{lem:coloring-endpoint-moments} clarifies that these normalizers are bounded above and away from zero uniformly in $(0, \eps_0]$ for all sufficiently large $n$.
-Provided concepts above, we state the following uniform concentration phenomenon on $(0, \eps_0]$.
+With the above notation, we state the following uniform concentration phenomenon on $(0, \eps_0]$.
 \begin{lemma} \label{lem:coloring-logarithmic-concentration}
     There are constants $c, C > 0$ independent of $\eps$ such that for each fixed $0 < \eps \le \eps_0$ and $0 < \beta \le 1$, and all sufficiently large $n$,
     \begin{equation} \label{eq:coloring-uniform-concentration}
@@ -181,11 +181,11 @@ Provided concepts above, we state the following uniform concentration phenomenon
     \[
         k_- \defeq (q - 1) \eps, \qquad k_+ \defeq b_* - \eps \le b_*.
     \]
-    Then each edge weights lie in the interval $[k_-, k_+]$.
+    Then each edge weight lies in the interval $[k_-, k_+]$.
     Thus the change in either observable under one edge edit is at most $C_0 L_\eps$ with $C_0$ depending only on $q$.
     For $\log R_{G, \eps}$ this follows from the cost $2\log(k_+/k_-)$; for $\ell$ it follows by subtracting the two log partition functions.
     Additionally, an observation edit has cost bounded in terms of $q$ alone since its weights lie in $[1/2, (q + 1)/2]$.
-    Then conditional on the full latent assignment or pair assignment, the edge probabilities are at most $C_1/n$ and their sum is at most $C_1 n$ where $C_1$ has no independence on $\eps$.
+    Then conditional on the full latent assignment or pair assignment, the edge probabilities are at most $C_1/n$ and their sum is at most $C_1 n$ where $C_1$ is independent of $\eps$.
     Observation counts have total mean at most $n$.
     Hence by \Cref{lem:sparse-product-concentration}, conditional on the latent assignment $u$,
     \begin{equation} \label{eq:coloring-conditional-concentration}
@@ -221,7 +221,7 @@ Provided concepts above, we state the following uniform concentration phenomenon
     The profile mean bounds imply $\abs{\E{X} - c_n} \le C_5 L_\eps \sqrt n$ for some constant $C_5 > 0$.
     For fixed $\eps, \beta$ and sufficiently large $n$, this is at most $\beta n/4$.
     That is to say, on a profile ball of radius $\beta/(8 C_4 L_\eps)$, this coupling bound gives $\abs{m_n(p) - c_n} \le \beta n/4$ for all sufficiently large $n$, and its complement has probability at most $C\exp(-c \beta^2 n/L_\eps^2)$.
-    Applying \eqref{eq:coloring-conditional-concentration} at $v = \beta n/2$ and using $\beta \le 1 \le  L_\eps$ prove \eqref{eq:coloring-uniform-concentration}.
+    Applying \eqref{eq:coloring-conditional-concentration} at $v = \beta n/2$ and using $\beta \le 1 \le L_\eps$ gives \eqref{eq:coloring-uniform-concentration}.
 
     For the overlap, we spell out the explicit choice of the observation rate.
     Recall that in the two-replica observation experiment used in \Cref{lem:strong-overlap-tail}, the same locations are used for both replicas with independent label noises.
@@ -241,11 +241,11 @@ Provided concepts above, we state the following uniform concentration phenomenon
         S_{a, b} \defeq \sum_v J_v \ab(\id{B_v = a, B_v' = b} - q^{-2}), \quad \text{where} \quad J_v \defeq \id{N_v = 1}.
     \]
     The test is $\calH = \set{\max_{a, b} \abs{S_{a, b}} \ge n p_u \eta/(8q)}$.
-    Conditional on revealing the graph $G$ and two replicas $\sigma$ and $\tau$, these vertex have independent contributions and each lies in an interval of length $1$ with variance at most $\E{J_v} = p_u$.
-    Summing over all edges gives their conditional mean $n p_u ((C^\top \rho C)_{a, b} - q^{-2})$.
+    Conditional on revealing the graph $G$ and two replicas $\sigma$ and $\tau$, the contributions from different vertices are independent and each lies in an interval of length $1$ with variance at most $\E{J_v} = p_u$.
+    Summing over all vertices gives their conditional mean $n p_u ((C^\top \rho C)_{a, b} - q^{-2})$.
     Under $\bbU$, the same variance bound holds conditional on $G$ with zero mean.
-    It allows us to construct the Doob's martingale by exposing vertices one by one with increments bounded by $1$ and variance sum at most $n p_u$.
-    By \Cref{lem:Freedman-inequality} together with a union bound over the $q^2$ coordinates, the displayed test bounds is shown with constants depending only on $q$ and $\eta$.
+    It allows us to construct the Doob martingale by exposing vertices one by one with increments bounded by $1$ and variance sum at most $n p_u$.
+    By \Cref{lem:Freedman-inequality} together with a union bound over the $q^2$ coordinates, we obtain the displayed test bounds with constants depending only on $q$ and $\eta$.
 
     Choose a fixed $u \in (0, 1]$ such that $K_* u^2 \le c_0 p_u/32$.
     We mention here that by \eqref{eq:coloring-uniform-noise-mean}, $u$ is independent of $\eps$.
@@ -298,7 +298,7 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
     Thus the lost single mass on $\set{R_{G, \eps} > \e^{-\alpha_\eps n/2}}$ is at most $a_n(s_\eps) \e^{-2\alpha_\eps n}$.
 
     Conditional on $\calT_{n, \eps}$, $H_\eps \ge (1 - \e^{-\alpha_\eps n}) P_\eps^2$.
-    Consequently, by Cauchy-Schwarz inequality,
+    Consequently, by the Cauchy--Schwarz inequality,
     \[
         \bbQ_{n, B, \eps}\ab(\calT_{n, \eps}) \ge \frac{\ab(1 - \e^{-\alpha_\eps n}) a_n(s_\eps)^2 \ab(1 - \e^{-2\alpha_\eps n})^2}{b_{n, \eps}}.
     \]
@@ -323,10 +323,10 @@ To absorb this factor, we first apply \Cref{lem:coloring-logarithmic-concentrati
     \begin{equation} \label{eq:coloring-weighted-edge-tail}
         \E[\nu_n]{\e^{v M} \id{M > C_\e n}} \le \exp\ab((K_\e(\e^{v + 1} - 1) - C_\e)n) \le \e^{-2n},
     \end{equation}
-    for $\nu_n$ being either $\bbQ_{n, \eps}$ or $\bbQ_{n, B, \eps}$.
+    where $\nu_n$ is either $\bbQ_{n, \eps}$ or $\bbQ_{n, B, \eps}$.
     At $v = 0$, the added losses are at most $a_n(s_\eps)\e^{-2n}$ and $b_{n,\eps}\e^{-2n}$, respectively, and the surviving non-central mass can only decrease.
     All normalizers are uniformly bounded.
-    Therefore, choosing $0 < c_* < \frac{1}{4} \min\set{a_0/2, c_2, 1}$ absorbs the fixed prefactors for sufficiently and thus leads to \eqref{eq:coloring-three-real-errors}.
+    Therefore, choosing $0 < c_* < \frac{1}{4} \min\set{a_0/2, c_2, 1}$ absorbs the fixed prefactors for all sufficiently large $n$ and thus leads to \eqref{eq:coloring-three-real-errors}.
 \end{proof}
 
 Now we choose $\eps > 0$ and keep it fixed for the rest of the proof.
@@ -364,7 +364,7 @@ We provide the following proposition on absolute truncation errors across zero t
     \end{aligned}
     \]
     where the last inequality uses $b_* - \eps > 1$.
-    Hence with $\lambda = 2\eps$, comparing each configuration weights gives
+    Hence with $\lambda = 2\eps$, comparing the configuration weights gives
     \begin{equation} \label{eq:coloring-edge-domination}
     \begin{aligned}
         \sup_{D_*} \abs{P_G} &\le \e^{\lambda M} P_\eps, \\
@@ -382,18 +382,18 @@ We provide the following proposition on absolute truncation errors across zero t
         Y_n^*(z) Y_n^*(z') - H_{G, B}(z, z') = \id{\calE_n^*} (P_G(z) P_G(z') - H_{G, B}(z, z')) - \id{(\calE_n^*)^c}H_{G, B}(z, z').
     \]
     The first term is always under the edge cap while the second can be split at that cap.
-    Thus its expected supremum is at most
+    Thus the expected supremum of the absolute pair error is at most
     \[
-        \e^{2\lambda C_\e n} \ab(\E{\ab(P_\eps^2 - H_\eps) \id{\calE_n^*}} + \E{H_\eps \id{\ab(\calE_n^*)^c}}) + b_{n, \eps} \e^{-2n} \le \e^{-\gamma_e n/2} + b_{n, \eps} \e^{-2n}.
+        \e^{2\lambda C_\e n} \ab(\E{\ab(P_\eps^2 - H_\eps) \id{\calE_n^*}} + \E{H_\eps \id{\ab(\calE_n^*)^c}}) + b_{n, \eps} \e^{-2n} \le \e^{-\gamma_\eps n/2} + b_{n, \eps} \e^{-2n}.
     \]
     To simply explain this upper bound, $2\lambda \le 1$ permits the weighted tail bound and $2\lambda C_\e \le \gamma_\eps/2$ pays for the capped comparison.
-    Then the two asserted absolute errors are concluded by bounded normalizers.
+    The two asserted absolute error bounds then follow from the boundedness of the normalizers.
     
-    With above arguments, the first and pair moments follow from \Cref{lem:coloring-endpoint-moments}.
+    With the above arguments, the first and pair moments follow from \Cref{lem:coloring-endpoint-moments}.
     For the cycle moment, any fixed product of factorial cycle counts is bounded by $n^k$ for a fixed $k$.
     Multiplying \eqref{eq:coloring-first-absolute-error} by $n^k$ then proves the mixed-moment transfer.
     Finally, $Y_n^*$ has real coefficients and $D_*$ is conjugation invariant.
-    Letting $z' = \overline z$ in its pair moment obtains the uniform second absolute-moment bound, which completes the proof of the full proposition.
+    Letting $z' = \overline z$ in the pair moment gives the uniform second absolute-moment bound, which completes the proof of the full proposition.
 \end{proof}
 
 \subsection{Small-subgraph conditioning and the endpoint analytic limit}

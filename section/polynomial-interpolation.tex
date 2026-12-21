@@ -5,8 +5,8 @@ With the local zero-freeness results in \Cref{sec:zero-freeness,sec:proper-color
 Recall that $P_G(0) = 1$ and our goal is to approximate $P_G(t)$.
 Following the polynomial interpolation method of \cite{Barvinok2016}, we will show that once we have zero-freeness in a neighborhood of $[t, 0]$, it suffices to compute the first $O(\log(n/\eps))$ Taylor coefficients of $\log P_G$ at zero.
 To compute these coefficients, we follow the approach of \cite{PR17} and enumerate small connected induced subgraphs of $G$.
-The major challenge is, typically the maximum degree of $G \sim \calG(n, d/n)$ is not bounded by a constant (indeed, $\Theta(\log n/\log\log n)$ with high probability).
-Instead, we will bound the number of connected vertex sets of each size.
+The main difficulty is that the maximum degree of $G \sim \calG(n, d/n)$ is $\Theta(\log n/\log\log n)$ with high probability.
+We will bound the number of connected vertex sets of each size directly.
 
 Throughout this section, we fix $q, d, w$ as in \Cref{thm:counting-condensation} and let $n = \abs{V(G)}$ and $m = \abs{E(G)}$.
 By \Cref{prop:partition-function-reformulation}, we have
@@ -33,7 +33,7 @@ Expanding the product in the definition of $P_H$ and summing over the colors out
 \[
     P_H(z) = \sum_{F \subseteq E(H)} b(F) z^{\abs F}.
 \]
-Therefore we have the following connected-set form of the coefficients $\ell_j(G)$ in $\log P_H$.
+We obtain the following expression for the coefficients $\ell_j(G)$ of $\log P_G$ in terms of connected vertex sets.
 \begin{lemma} \label{lem:interpolation-connected-support}
     If $(V(F), F)$ has a vertex of degree one, then $b(F) = 0$.
     For every $j \ge 1$, define
@@ -48,7 +48,7 @@ Therefore we have the following connected-set form of the coefficients $\ell_j(G
     Moreover, $a_j(H) \in q^{-j} \mathbb Z$ and $\ell_j(H) \in (j! q^j)^{-1} \mathbb Z$ for every $H$.
 \end{lemma}
 \begin{proof}
-    When $(V(F), F)$ has a vertex of degree one, let $u$ be the very vertex and $v$ be its unique neighbor.
+    Suppose that $u$ is a vertex of degree one in $(V(F), F)$ and let $v$ be its unique neighbor.
     Fix the colors of all vertices except $u$.
     Observe that the only factor depending on $\sigma(u)$ is $A_{\sigma(u), \sigma(v)}$ and
     \[
@@ -62,7 +62,7 @@ Therefore we have the following connected-set form of the coefficients $\ell_j(G
     \begin{equation} \label{eq:interpolation-log-tuples}
         \ell_j(H) = \sum_{r = 1}^j \frac{(-1)^{r + 1}}{r} \sum_{\substack{F_1, \ldots, F_r \subseteq E(H),\, F_i \neq \emptyset \\ \abs{F_1} + \cdots + \abs{F_r} = j}} \prod_{i = 1}^r b(F_i).
     \end{equation}
-    The inner sum takes over ordered tuples and the edge sets may intersect or even coincide.
+    The inner sum runs over ordered tuples, and the edge sets may intersect or even coincide.
     For every nonzero summand, let $U = \bigcup_{i = 1}^r V(F_i)$.
     By the above argument,
     \[
@@ -135,7 +135,7 @@ We choose the same event for all $s$ since the number of coefficients to be comp
     For each enumerated set $S$ and every $T \subseteq S$, we compute the first $k$ coefficients of $P_{G[T]}$ directly from its definition.
     For each $\sigma \in [q]^T$, we multiply at most $\binom{\abs T}{2}$ linear factors and discard the terms of degree larger than $k$ after each multiplication.
     Summing over $\sigma$ and dividing by $q^{\abs T}$ gives $a_1(G[T]), \ldots, a_k(G[T])$.
-    To compute the logarithmic coefficients, we employ the coefficient-argument in \cite{PR17}: comparison at $z^{j - 1}$ on both sides of $P_H' = P_H (\log P_H)'$ obtains
+    To compute the logarithmic coefficients, we follow \cite{PR17} and compare the coefficients of $z^{j - 1}$ on both sides of $P_H' = P_H (\log P_H)'$. This gives
     \begin{equation} \label{eq:interpolation-log-recurrence}
         \ell_j(H) = a_j(H) - \frac{1}{j} \sum_{i = 1}^{j - 1} i \ell_i(H) a_{j - i}(H), \qquad 1 \le j \le k.
     \end{equation}
@@ -144,7 +144,7 @@ We choose the same event for all $s$ since the number of coefficients to be comp
     \[
         \sum_{T \subseteq S} q^{\abs T} = (q + 1)^{\abs S}.
     \]
-    Since there are at most $n^2 B^s$ sets of size $s$ conditional on $\calA_n$, the number of arithmetic operations is at most $\operatorname{poly}_{q, B}(n, k) \ab(B(q + 1))^k$.
+    Whenever the enumeration succeeds, it returns at most $n^2 B^s$ sets of each size $s \le k$. Thus the number of arithmetic operations is at most $\operatorname{poly}_{q, B}(n, k) \ab(B(q + 1))^k$.
 
     Finally, we bound the number of bits used in the computation.
     For $\abs{V(H)} \le k$ and $1 \le j \le k$, the expansion of $P_H$ gives $\abs{a_j(H)} \le (q k^2)^j$.
@@ -166,10 +166,10 @@ We choose the same event for all $s$ since the number of coefficients to be comp
 \end{proof}
 
 \subsection{Zero-freeness along the whole segment}
-To interpolate from $0$ to $t$, we in addition need a fixed zero-free neighborhood of the interval $[t, 0]$.
+To interpolate from $0$ to $t$, we also need a fixed zero-free neighborhood of the interval $[t, 0]$.
 For every $s \in [t, 0)$, we will verify that the assumptions of \Cref{thm:local-zero-freeness} or \Cref{thm:proper-coloring-zero-free} hold at $s$.
 We first consider the remaining point $s = 0$.
-The following lemma provides a nowhere-zero dist of radius independent of $n$ around the origin.
+The following lemma gives a zero-free disk centered at the origin with radius independent of $n$.
 \begin{lemma} \label{lem:interpolation-product-point}
     For every fixed $q \ge 2$ and $d > 0$, let $a \defeq 1/(4q(1 + dq))$.
     Then for $G \sim \calG(n, d/n)$, we have
@@ -181,7 +181,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     We first show that the second absolute moment of $P_G(z)$ is uniformly bounded on $\abs z \le a$.
     Here we can work directly with $P_G$ without truncation.
 
-    Recall the matrices $A = q \bfI - J$ where $J = \one \one^\top$ is the $q \times q$ all-ones matrix.
+    Recall that $A = q \bfI - J$, where $J = \one \one^\top$ is the $q \times q$ all-ones matrix.
     As in the proof of \Cref{lem:Erdos-Renyi-local-moments}, taking $z' = \overline z$, we set
     \[
         Q_z \defeq z (A \otimes J) + \overline z (J \otimes A) + \abs z^2 (A \otimes A).
@@ -247,13 +247,13 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
         \E[\bbP_\cyc]{\sum_{\iota \ge 3} C_\iota \sup_{\abs z \le a} \abs{\log(1 + (q - 1) z^\iota)}} \le \frac{q - 1}{1 - \kappa} \sum_{\iota \ge 3} \frac{(da)^\iota}{2\iota} < \infty.
     \]
     Hence the series converges absolutely and uniformly on $\abs z \le a$ almost surely.
-    Then \Cref{thm:prelim-holomorphic-limits} provides the argument that $W_0$ is almost surely holomorphic and nowhere zero on $D(0, a)$.
+    Thus by \Cref{thm:prelim-holomorphic-limits}, $W_0$ is almost surely holomorphic and nowhere zero on $D(0, a)$.
 
     Fix an integer $k \ge 3$.
     We first show that with probability $1 - O_{d, k}(n^{-1})$, every subgraph of $G$ with minimum degree at least two and at most $2k$ edges is a disjoint union of cycles.
     To see this, such a subgraph with $v$ vertices and $e$ edges satisfies $v \le e$ with equality if and only if every degree is two.
     For each of the finitely many isomorphism types with $v < e \le 2k$, the expected number of embeddings is at most $n^v (d/n)^e = O_{d, k}(n^{-1})$.
-    Then by the union bound, we have this claim.
+    The claim follows by a union bound.
     On this event, by \Cref{lem:interpolation-connected-support}, every nonempty $F$ with $\abs F \le k$ and $b(F) \neq 0$ is a disjoint union of cycles.
     In addition, any two distinct cycles of lengths at most $k$ are vertex-disjoint.
     Otherwise their union has at most $2k$ edges, minimum degree at least two and a vertex of degree at least three.
@@ -274,7 +274,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     Then for every fixed $k$, the Taylor polynomials of $V$ and $W_0$ up to degree $k$ have the same law.
     Since these polynomials converge locally uniformly on $D(0, a)$, the same argument as in the proof of \Cref{lem:holomorphic-cycle-convergence} gives $\Law(V) = \Law(W_0)$.
     Together with tightness, we conclude that $P_G \dlimit W_0$ in $\Hol(D(0, a))$.
-    Then we apply \Cref{lem:prelim-minimum-modulus} on $\overline{D(0, a/2)}$ and finish the complete proof.
+    Applying \Cref{lem:prelim-minimum-modulus} on $\overline{D(0, a/2)}$ completes the proof.
 \end{proof}
 
 We next combine the local zero-freeness at the real points of $[t, 0]$.

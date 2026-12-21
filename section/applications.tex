@@ -4,7 +4,7 @@
 In this section, we apply the polynomial interpolation method in \Cref{sec:polynomial-interpolation} to two spin systems on $\calG(n, d/n)$.
 Recall that when $q = 2$, the Potts antiferromagnet is exactly the Ising antiferromagnet.
 If we further assign an independent uniform sign to each edge, we obtain the simple graph version of the Viana--Bray model \cite{VB85,GT04}.
-For both models, we can bound the second absolute moment of the full polynomial directly and identify its limit by the short cycles of $G$.
+For both models, we can bound the second absolute moment of the full polynomial directly and identify the limiting law of the polynomial from the short cycles of $G$.
 The resulting zero-freeness allows us to approximate the partition function simultaneously for all rational parameters in a prescribed interval and all rational accuracies on a single event of probability tending to one.
 
 \subsection{The two models and the main result}
@@ -277,8 +277,8 @@ Observe that the above event only depends on $G$, so \eqref{eq:applications-fixe
     \end{equation}
     We verify that $W_{\mathrm{AF}}$ is well defined on the whole domain $U_{\mathrm{AF}}$.
     Indeed, $\lambda(z) < 1$ implies $\Re(1 - dz) > 1/2$ and hence $A_d(z)$ in \eqref{eq:local-moment-parameters} is holomorphic on $U_{\mathrm{AF}}$.
-    For every $K \Subset U_{\mathrm{AF}}$, take $\sup_{z \in K} \abs z < R < \min \set{1, d^{-1/2}}$.
-    As in \eqref{eq:cycle-series-absolute-bounds}, the expected sums of the absolute supremum norms on $K$ of the two random series are bounded respectively by
+    For every nonempty $K \Subset U_{\mathrm{AF}}$, choose $R$ such that $\sup_{z \in K} \abs z < R < \min \set{1, d^{-1/2}}$.
+    As in \eqref{eq:cycle-series-absolute-bounds}, the expected sums of the supremum norms of the terms on $K$ are bounded, respectively, by
     \[
         \sum_{\iota \ge 3} \sqrt{\mu_\iota} R^\iota, \qquad
         \frac{1}{2(1 - R^3)} \sum_{\iota \ge 3} \mu_\iota R^{2\iota},
@@ -336,7 +336,7 @@ Observe that the above event only depends on $G$, so \eqref{eq:applications-fixe
     \begin{equation} \label{eq:applications-VB-cycle-limit}
         W_{\mathrm{VB}}(z) \defeq \exp\ab(\sum_{\iota \ge 3} \ab(C_\iota^+ \log(1 + z^\iota) + C_\iota^- \log(1 - z^\iota))).
     \end{equation}
-    We remark here that the two terms of the same length $\iota$ are summed together.
+    We group the two terms of each length $\iota$ together.
     To see why, write their sum as
     \[
         (C_\iota^+ - C_\iota^-) z^\iota
@@ -396,7 +396,7 @@ To compute these coefficients, we again enumerate small connected vertex sets as
 
     Now we follow the algorithm in \Cref{lem:interpolation-coefficient-oracle} with $q = 2$.
     For each connected set $S$, the number of configurations considered over all subsets $T \subseteq S$ is $\sum_{T \subseteq S} 2^{\abs T} = 3^{\abs S}$.
-    Each linear factor in \eqref{eq:applications-signed-polynomial} has coefficient $J_{uv} \sigma_u \sigma_v \in \set{-1, 1}$ and the recursion \eqref{eq:interpolation-log-recurrence} remains the same.
+    The coefficient of $z$ in each factor of \eqref{eq:applications-signed-polynomial} is $J_{uv} \sigma_u \sigma_v \in \set{-1, 1}$, and the recurrence \eqref{eq:interpolation-log-recurrence} remains the same.
     In fact, by \eqref{eq:applications-even-subgraphs} all coefficients of $\calI_{G, J}$ are integers and hence $j! \ell_j(G, J)$ is an integer by \eqref{eq:interpolation-log-tuples}.
     Thus the bit length bounds in the proof of \Cref{lem:interpolation-coefficient-oracle} still hold.
     Since the enumeration only depends on the underlying graph $G$, the same stopping rule gives the claimed running time and the algorithm succeeds on $\calA_n$ for every $J$.
