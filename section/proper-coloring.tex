@@ -406,25 +406,23 @@ In addition, set $\vartheta \defeq d r^2$ and $\kappa \defeq (q - 1) r^3$.
 By \eqref{eq:coloring-endpoint-radius-budget}, $\vartheta, \kappa < 1$.
 As in \eqref{eq:cycle-series-absolute-bounds}, the expected sums of absolute supremum norms on $D_*$ are bounded by
 \[
-    (q - 1) \sum_{\iota \ge 3}\frac{(\sqrt{d} r)^\iota}{\sqrt{2\iota}}, \qquad \frac{(q - 1)^2}{4(1 - \kappa)}\sum_{\iota \ge 3}\frac{\vartheta^\iota}{\iota},
+    (q - 1) \sum_{\iota \ge 3} \frac{\ab(\sqrt{d} r)^\iota}{\sqrt{2\iota}}, \qquad \frac{(q - 1)^2}{4(1 - \kappa)} \sum_{\iota \ge 3} \frac{\vartheta^\iota}{\iota},
 \]
 respectively, which are both finite.
 Therefore by Tonelli's theorem, they exhibit absolute uniform convergence almost surely.
 Thus $W_*$ is a nowhere-zero holomorphic function on $\Omega_*$ and is strictly positive at real points of $D_*$.
-Its finite products $W_{*,L}$, defined by \eqref{eq:finite-compensated-cycle-product}, satisfy for each real $x\in D_*$
-\begin{equation}\label{eq:coloring-cycle-L2-tail}
-    \E{|W_*(x)-W_{*,L}(x)|^2}
-      =a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big)\longrightarrow0,
+\eqref{eq:finite-compensated-cycle-product} defines the finite products $W_{*, L}$ and they satisfy that, for each real $x \in D_*$,
+\begin{equation} \label{eq:coloring-cycle-L2-tail}
+    \E{\abs{W_*(x) - W_{*, L}(x)}^2} = a(x)^2 \ab(\e^{S_\infty(x)} - \e^{S_L(x)}) \longrightarrow 0,
 \end{equation}
-where $S_L(x)=\sum_{\iota=3}^L\mu_\iota\delta_\iota(x)^2$.
-Indeed, the independent Poisson generating functions give the martingale mean $a(x)$ and second moment $a(x)^2\e^{S_L(x)}$, exactly as in \eqref{eq:cycle-product-L2}.
+where $S_L(x) = \sum_{\iota = 3}^L \mu_\iota \delta_\iota(x)^2$ and $S_\infty(x)$ denotes the series sum $\sum_{\iota \ge 3} \mu_\iota \delta_\iota(x)^2$.
+Indeed, the independent Poisson generating functions give the martingale mean $a(x)$ and second moment $a(x)^2 \e^{S_L(x)}$ exactly as in \eqref{eq:cycle-product-L2}.
 
-\begin{lemma}[The fixed event is typical and the polynomial limit holds]
-\label{lem:coloring-functional-limit}
-    We have $\bbP_n(\calE_n^*)\to1$ and
+We are ready to present the lemma to show that the fixed event is typical and the polynomial limit holds.
+\begin{lemma} \label{lem:coloring-functional-limit}
+    We have $\bbP_n(\calE_n^*) \to 1$ and
     \[
-        Y_n^*\dlimit W_*,\qquad P_G\dlimit W_*
-        \quad\text{in }\operatorname{Hol}(\Omega_*).
+        Y_n^* \dlimit W_*, \qquad P_G \dlimit W_* \text{ in } \Hol(\Omega_*).
     \]
 \end{lemma}
 \begin{proof}
