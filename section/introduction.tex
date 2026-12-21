@@ -48,7 +48,7 @@ It is known \cite{BCHRV16,COKPZ18} that
 \[
     d_\cond(q, 0) = (2q - 1) \log q - 2 \log 2 + o_q(1).
 \]
-Thus the condensation threshold corresponds to a number of colors of order $d/\log d$.
+Thus the number of colors at condensation is $(1 + o_d(1))d/(2\log d)$, which agrees to first order with the chromatic number of $\calG(n, d/n)$ \cite{AN05}.
 
 Replica symmetry also has a probabilistic interpretation.
 Given $G$ with $Z_G(q, w) > 0$, draw two independent samples $\sigma$ and $\tau$, called \emph{replicas}, from the Gibbs distribution $\mu_G(\sigma) = w^{H_G(\sigma)}/Z_G(q, w)$.
@@ -58,11 +58,15 @@ Below condensation, $\rho$ concentrates around this uniform matrix \cite{COEJKK1
 Equivalently, the colors of two uniformly random vertices in a single Gibbs sample are asymptotically independent.
 Such an average bound does not imply strong spatial mixing under arbitrary boundary conditions.
 
-The above estimate of the free energy allows an additive error of $o(n)$ in $\log Z_G(q, w)$.
-Can we achieve any prescribed additive error $\eps > 0$ in time polynomial in $n$ and $1/\eps$?
+How accurately do we need to estimate the free energy in order to count colorings?
+For $q \ge (1 + \eta)d$ and sufficiently large $d$, Efthymiou \cite{Efthymiou20} gave a deterministic polynomial-time algorithm that approximates $\log Z_G(q, 0)$ within a relative error of $n^{-\Omega(1)}$ with high probability.
+Since $\log Z_G(q, 0)$ is of order $n$ in this regime, even a relative error of $1/n$ in its estimate gives only a constant-factor approximation to $Z_G(q, 0)$.
+To approximate $Z_G(q, w)$ within a factor of $\e^\eps$, we need an \emph{additive} error of at most $\eps$ in $\log Z_G(q, w)$.
+Can we achieve this accuracy in time polynomial in $n$ and $1/\eps$ throughout the replica symmetric phase?
 
-Two recent works achieved this accuracy with high probability on uniformly random $\Delta$-regular graphs for fixed $\Delta \ge 3$.
-For the Ising antiferromagnet, Bencs, Huang, Lee, Liu, and Regts \cite[Theorems~1.1 and~1.2]{BHLLR26} proved zero-freeness and obtained an FPTAS below the Kesten--Stigum threshold, i.e., when $(\Delta - 1)((1 - w)/(1 + w))^2 < 1$.
+Consider first a uniformly random $\Delta$-regular graph for fixed $\Delta \ge 3$.
+For the Ising antiferromagnet with $0 < w < 1$, Fabian and Loick \cite{FL21} determined the limiting distribution of the normalized partition function below the Kesten--Stigum threshold, i.e., when $(\Delta - 1)((1 - w)/(1 + w))^2 < 1$.
+In the same regime, Bencs, Huang, Lee, Liu, and Regts \cite[Theorems~1.1 and~1.2]{BHLLR26} recently proved zero-freeness and obtained an FPTAS with high probability.
 Independently, Chen, Wang, and Zhang \cite[Theorem~1.4 and Corollary~1.5]{CWZ26} obtained both results for the Potts antiferromagnet throughout the interior of the replica symmetric phase.
 This includes proper $q$-colorings for $q \ge 3$ and $\Delta < d_{\mathrm{RSB}}(q)$, where the regular graph threshold satisfies $d_{\mathrm{RSB}}(q) = d_\cond(q, 0) + o_q(1)$.
 
@@ -115,9 +119,12 @@ For proper colorings, we have the following immediate consequence.
 \end{proof}
 
 \subsection{Proof overview}
-We prove \Cref{thm:counting-condensation} via the polynomial interpolation method of Barvinok \cite{Barvinok2016}.
-Recall that $Z_G(q, 1) = q^n$ is easy to compute.
-In order to approximate $Z_G(q, w)$ starting from $Z_G(q, 1)$, our main technical result is the following zero-freeness property.
+What do the complex zeros of $Z_G(q, w)$ tell us about counting?
+The study of phase transitions through the zeros of the partition function goes back to Yang and Lee \cite{YL52,LY52} for the external field and Fisher \cite{Fisher65} for the temperature.
+Here we view $Z_G(q, \cdot)$ as a polynomial in the edge weight.
+Recall that $Z_G(q, 1) = q^n$.
+If the zeros stay a constant distance away from $[w, 1]$, we can use Barvinok's interpolation method \cite{Barvinok2016} to approximate $\log Z_G(q, w)$ starting at $1$.
+Our main technical result is the following.
 
 \begin{theorem} \label{thm:intro-zero-freeness}
     Under the assumptions of \Cref{thm:counting-condensation} with $w < 1$, there is a constant $r = r(q, d, w) > 0$ such that with high probability over $G \sim \calG(n, d/n)$,
@@ -125,6 +132,9 @@ In order to approximate $Z_G(q, w)$ starting from $Z_G(q, 1)$, our main technica
         Z_G(q, \zeta) \ne 0 \qquad \text{for every } \zeta \in \mathbb C \text{ with } \dist(\zeta, [w, 1]) \le r.
     \]
 \end{theorem}
+
+For a zero-free neighborhood of $[0, 1]$, the leading constant $1/2$ in \Cref{cor:counting-colorings} is best possible.
+Indeed, for any fixed $\eta \in (0, 1)$ and sufficiently large $d$, if $q \le (1 - \eta)d/(2\log d)$, then with high probability $G$ is not $q$-colorable \cite{AN05} and hence $Z_G(q, 0) = 0$.
 
 Our proof builds on the results for random regular graphs \cite{BHLLR26,CWZ26}.
 In particular, we follow Chen, Wang, and Zhang in deriving zero-freeness from small subgraph conditioning.
@@ -160,7 +170,17 @@ Thus, if $G$ is a connected graph with a unique cycle of length $\iota$, then
 Indeed, after deleting all the leaves successively, we are left with a cycle, whose contribution is the trace of the $\iota$-th power of the matrix with entries $(1 + z(q \id{a = b} - 1))/q$, whose eigenvalues are $1$ and $z$ with multiplicities $1$ and $q - 1$, respectively.
 
 For $G \sim \calG(n, d/n)$, the numbers of cycles of any fixed collection of distinct lengths $\iota \ge 3$ converge jointly in distribution to independent Poisson random variables with means $d^\iota/(2\iota)$.
-This suggests that we may recover the fluctuations of $P_G$ by conditioning on the numbers of short cycles.
+In fact, below condensation, the fluctuations of
+\[
+    \log P_G(t) = \log Z_G(q, w) - n\log q - m\log \xi
+\]
+are of constant order and are determined in the limit by these Poisson variables.
+For $0 < w < 1$, this follows from \cite[Theorem~1.3]{COEJKK18}.
+For proper colorings, Rassmann \cite{Rassmann19} established such a limit below condensation for sufficiently large $q$ on the uniform random graph with $\lceil dn/2 \rceil$ edges.
+Coja-Oghlan, Kapetanopoulos, and M\"uller \cite[Theorem~1.3]{CKM20} obtained the limit on $\calG(n, d/n)$ for every $q \ge 3$.
+
+Knowing the limiting distribution at a fixed real $t$ does not rule out zeros approaching $t$ from the complex plane.
+We will show that the same short cycles determine the limit of $P_G$ as a random analytic function in a neighborhood of $t$.
 The main difficulty in applying the small subgraph conditioning method \cite{Janson1995} is to control the variance left after conditioning on the short cycles.
 A direct second moment calculation gives each graph a weight proportional to $P_G(t)^2$.
 Consequently, even a small set of graphs with unusually large $P_G(t)$ may contribute substantially to the second moment.
@@ -218,7 +238,8 @@ By \Cref{prop:fixed-graph-complex-truncation}, this allows us to replace the sec
 For real $x$ close to $t$, small subgraph conditioning now gives the joint limiting distribution of $Y_n(x)$ at any fixed number of points.
 In particular, the limit at $t$ is strictly positive almost surely.
 Since $P_G(t) > 0$ for every $G$, this also shows that $\bbP_n(\calE_n) \to 1$.
-The second moment bound gives tightness of the random analytic functions $Y_n$, and their joint distributions on the real interval determine the limiting law.
+The second moment bound gives tightness of the random analytic functions $Y_n$ \cite[Section~2]{Shirai12}.
+As we show in \Cref{lem:holomorphic-cycle-convergence}, the joint distributions on the real interval determine the limiting law.
 More precisely, let $C_\iota$ be independent Poisson random variables with means $\mu_\iota = d^\iota/(2\iota)$ and write $\delta_\iota(z) = (q - 1)z^\iota$.
 The limiting random analytic function is
 \[
@@ -241,6 +262,7 @@ The radius $0.35/\Delta$ in \cite[Lemma~5.7]{CWZ26} tends to zero in probability
 In \Cref{lem:interpolation-product-point}, we bound the second absolute moment of the full polynomial $P_G$ on a disk whose radius depends only on $q$ and $d$.
 For each fixed $k$, with high probability every subgraph with at most $k$ edges and minimum degree at least two is a disjoint union of cycles.
 Since the contribution of any edge set with a leaf vanishes, short cycles again determine the limiting Taylor coefficients and give the required zero-freeness.
+Coste \cite{Coste23} used a similar argument with directed cycles to study $\det(I-zA)$ for a matrix $A$ with independent $\mathrm{Bernoulli}(d/n)$ entries.
 
 \begin{proof}[Proof of \Cref{thm:intro-zero-freeness}]
     Combining the local estimates along $[t, 0]$, we show in \Cref{lem:interpolation-zero-free-tube} that with high probability $P_G$ has no zeros in a fixed neighborhood of $[t, 0]$.
@@ -254,7 +276,9 @@ To interpolate, we map a disk of radius $R > 1$ centered at $0$ into the zero-fr
 The Taylor approximation of $\log P_G(\psi(z))$ at $z = 1$ only requires the first $k = O(\log(n/\eps))$ coefficients of $\log P_G$ at $0$.
 
 Following Patel and Regts \cite{PR17}, we express the $j$-th coefficient as a sum over connected induced subgraphs on at most $j$ vertices.
-The usual enumeration bound $n \cdot \Delta^{O(k)}$ is polynomial for fixed $\Delta$, but no longer gives a polynomial bound for $\calG(n, d/n)$.
+Similar decompositions are used for the ferromagnetic Ising model \cite{LSS19} and more general partition functions \cite{YYZ22}.
+On graphs of maximum degree $\Delta \ge 2$, the usual enumeration takes time $n \cdot \Delta^{O(k)}$ \cite{PR19}.
+For $k = O(\log(n/\eps))$ this bound is polynomial in $n$ and $1/\eps$ for fixed $\Delta$, but it no longer gives a polynomial bound for $\calG(n, d/n)$.
 Let $N_s(G)$ count the connected vertex sets of size $s$.
 For $s \ge 2$, a union bound over spanning trees gives
 \[
@@ -271,12 +295,25 @@ We conclude the introduction with two applications and a question on sampling.
 
 \subsubsection*{The Ising antiferromagnet and the Viana--Bray model}
 When $q = 2$, we can bound the second moment of $P_G$ directly.
-The same argument applies when we assign an independent uniform sign to each edge, which gives the Viana--Bray model \cite{VB85,GT04} on a simple random graph.
+The same argument applies when we assign independent uniform signs $J = (J_e)_{e \in E}$ to the edges, which gives the Viana--Bray model \cite{VB85} on a simple random graph.
 For the Ising antiferromagnet, with high probability our FPTAS works simultaneously for all rational $w \in [w_*, 1]$ whenever $0 < w_* < 1$ and $d((1 - w_*)/(1 + w_*))^2 < 1$.
 For the Viana--Bray model, the analogous guarantee holds for all rational inverse temperatures $\beta \in [-\beta_*, \beta_*]$ whenever $\beta_* > 0$ and $d \tanh^2 \beta_* < 1$.
 We refer to \Cref{thm:applications-Ising-VB} for the precise statements.
 
+For the Viana--Bray model, the partition function on a forest is $2^n(\cosh\beta)^m$, irrespective of the signs.
+For the Poisson multigraph with mean degree $d$ and independent uniform signs, Guerra and Toninelli \cite[Theorem~4]{GT04} determined the limiting law of $\log Z_{G,J}^{\mathrm{VB}}(\beta) - n\log 2 - m\log\cosh\beta$ when $d\tanh^2\beta < 1$.
+
+In the Sherrington--Kirkpatrick model, every pair of spins interacts, so enumerating all connected sets of logarithmic size would take quasipolynomial time.
+Throughout the high-temperature phase, Bencs et al.~\cite{BHLLR26b} obtained a deterministic quasipolynomial-time approximation algorithm via zero-freeness.
+Harbuzova, Lepsveridze, Majid, and Moitra \cite{HLMM26} used color coding to compute the approximation in polynomial time.
+Schmidhuber and Zlokapa \cite[Theorem~31]{SZ26} also gave a polynomial-time algorithm that estimates the log partition function and local thermal expectations to inverse polynomial additive error.
+
 \subsubsection*{From approximate counting to sampling}
+On random $\Delta$-regular bipartite graphs, Chen, Galanis, \v{S}tefankovi\v{c}, and Vigoda \cite{CGSV22} used the polymer method to give a randomized approximation scheme for counting proper colorings for even $q \ge 4$ and $\Delta \ge 100q\log q$.
+More recently, Li, Liu, Wang, and Yang \cite[Theorems~1.1 and~1.2]{LLWY26} obtained an FPTAS for every fixed $q \ge 2$, $\Delta \ge 3$ and rational $w \in [0, 1]$.
+They also showed that when $q \ge 3$ and $\Delta(1-w)>q$, the mixing time of the single-site Glauber dynamics is at least exponential in $n$ with high probability.
+
+What can we say about sampling on $\calG(n, d/n)$ below condensation?
 A standard way of sampling a proper coloring is to color the vertices one by one according to their conditional marginals.
 To implement this procedure via approximate counting, we need to count the extensions of a partial coloring.
 Even fixing the color of one vertex removes this color from the lists of all its neighbors.
@@ -294,3 +331,5 @@ In \Cref{sec:statistical-physics-benchmark,sec:concentration}, we review the con
 \Cref{sec:local-moment,sec:zero-freeness} establish the local moment estimates and zero-freeness at positive temperature.
 We handle proper colorings in \Cref{sec:proper-coloring} and prove \Cref{thm:counting-condensation} in \Cref{sec:polynomial-interpolation}.
 Finally, \Cref{sec:applications} gives the applications to the Ising antiferromagnet and the Viana--Bray model.
+
+\subsection*{AI disclosure}
