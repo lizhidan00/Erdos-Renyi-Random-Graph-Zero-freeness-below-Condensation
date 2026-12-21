@@ -181,7 +181,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     We first show that the second absolute moment of $P_G(z)$ is uniformly bounded on $\abs z \le a$.
     Here we can work directly with $P_G$ without truncation.
 
-    Recall the matrices $A = q \sfI - J$ where $J = \one \one^\top$ is the $q \times q$ all-ones matrix.
+    Recall the matrices $A = q \bfI - J$ where $J = \one \one^\top$ is the $q \times q$ all-ones matrix.
     As in the proof of \Cref{lem:Erdos-Renyi-local-moments}, taking $z' = \overline z$, we set
     \[
         Q_z \defeq z (A \otimes J) + \overline z (J \otimes A) + \abs z^2 (A \otimes A).
@@ -254,36 +254,34 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     To see this, such a subgraph with $v$ vertices and $e$ edges satisfies $v \le e$ with equality if and only if every degree is two.
     For each of the finitely many isomorphism types with $v < e \le 2k$, the expected number of embeddings is at most $n^v (d/n)^e = O_{d, k}(n^{-1})$.
     Then by the union bound, we have this claim.
-    On this event, by \Cref{lem:interpolation-connected-support}, every nonempty $F$ with $\abs F \le k$ and $b(F) \ne 0$ is a disjoint union of cycles.
+    On this event, by \Cref{lem:interpolation-connected-support}, every nonempty $F$ with $\abs F \le k$ and $b(F) \neq 0$ is a disjoint union of cycles.
     In addition, any two distinct cycles of lengths at most $k$ are vertex-disjoint.
     Otherwise their union has at most $2k$ edges, minimum degree at least two and a vertex of degree at least three.
     For a cycle of length $\iota$, summing over the colors in cyclic order gives
     \[
-        b(F) = q^{-\iota} \operatorname{tr}(A^\iota) = q - 1,
+        b(F) = q^{-\iota} \tr(A^\iota) = q - 1
     \]
-    where the last equality follows since $A/q = \sfI - J/q$ is a projection of rank $q - 1$.
+    where the last equality follows since $A/q = \bfI - J/q$ is a projection of rank $q - 1$.
     Since $b(F)$ is multiplicative over vertex-disjoint components, we obtain
     \[
         P_G(z) \equiv \prod_{\iota = 3}^k \ab(1 + (q - 1) z^\iota)^{X_\iota(G)} \pmod{z^{k + 1}}.
     \]
     The same identity holds for $W_0$ with $X_\iota(G)$ replaced by $C_\iota$ since every factor with $\iota > k$ is equal to $1$ modulo $z^{k + 1}$.
     By the convergence of the cycle counts under $\bbP_n$ in \Cref{lem:SSC-cycle-laws}, the first $k$ Taylor coefficients of $P_G$ converge jointly in distribution to those of $W_0$.
-    Here we only use the part of \Cref{lem:SSC-cycle-laws} concerning the original graph law, which holds for every fixed $d > 0$.
 
-    Lastly, by \Cref{thm:prelim-cauchy}, each Taylor coefficient at zero is continuous w.r.t.\ locally uniform convergence.
+    Lastly by \Cref{thm:prelim-cauchy}, each Taylor coefficient at zero is continuous with respect to locally uniform convergence.
     Let $V$ be any subsequential limit in distribution of $P_G$.
     Then for every fixed $k$, the Taylor polynomials of $V$ and $W_0$ up to degree $k$ have the same law.
     Since these polynomials converge locally uniformly on $D(0, a)$, the same argument as in the proof of \Cref{lem:holomorphic-cycle-convergence} gives $\Law(V) = \Law(W_0)$.
     Together with tightness, we conclude that $P_G \dlimit W_0$ in $\Hol(D(0, a))$.
-    Applying \Cref{lem:prelim-minimum-modulus} on $\overline{D(0, a/2)}$ concludes the proof.
+    Then we apply \Cref{lem:prelim-minimum-modulus} on $\overline{D(0, a/2)}$ and finish the complete proof.
 \end{proof}
 
 We next combine the local zero-freeness at the real points of $[t, 0]$.
-
-\begin{lemma}[Zero-freeness along the segment] \label{lem:interpolation-zero-free-tube}
+\begin{lemma} \label{lem:interpolation-zero-free-tube}
     Under the assumptions of \Cref{thm:counting-condensation} with $w < 1$, there is a rational constant $\rho > 0$ such that the graph event
     \begin{equation} \label{eq:interpolation-tube-event}
-        \calZ_n \defeq \set{P_G(z) \ne 0 \text{ for every } z \text{ with } \dist(z, [t, 0]) \le \rho}
+        \calZ_n \defeq \set{P_G(z) \neq 0 \text{ for every } z \text{ with } \dist(z, [t, 0]) \le \rho}
     \end{equation}
     satisfies $\bbP_n(\calZ_n) \to 1$.
 \end{lemma}
