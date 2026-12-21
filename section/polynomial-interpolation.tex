@@ -559,7 +559,7 @@ For this reason, besides bounding the number of connected sets in the enumeratio
     We compute $k$ by successive multiplication by $R$ and rational comparisons.
     Each power of $R$ used in step~(1) has $O_{q, d, w}(k)$ bits, so this step takes polynomial time in $k, \log n$ and $L_\eps$.
 
-    By \Cref{lem:interpolation-coefficient-oracle}, computing the first $k$ logarithmic coefficients takes at most $\operatorname{poly}_{q, B}(n, k) \big[B(q + 1)\big]^k$ bit operations even if the enumeration reports failure.
+    By \Cref{lem:interpolation-coefficient-oracle}, computing the first $k$ logarithmic coefficients takes at most $\operatorname{poly}_{q, B}(n, k) \ab(B(q + 1))^k$ bit operations even if the enumeration reports failure.
     To compute \eqref{eq:interpolation-composed-jet}, we successively multiply by $\psi$ and discard all terms of degree larger than $k$ after each multiplication.
     This takes a polynomial number of rational operations in $k$.
     To bound the bit length, take an integer $b_0 \ge 1$ such that $b_0 \psi \in \mathbb Z[z]$ and let $b_1 \ge 1$ bound the sum of the absolute values of the coefficients of $\psi$.
@@ -578,7 +578,7 @@ For this reason, besides bounding the number of connected sets in the enumeratio
     Since $q$ and $\xi$ are fixed, computing $q^n \xi^m T$ exactly also takes polynomial time.
     Therefore on every graph the total number of bit operations is at most
     \[
-        \operatorname{poly}_{q, d, w}(n, k, L_\eps) \big[B(q + 1)\big]^k
+        \operatorname{poly}_{q, d, w}(n, k, L_\eps) \ab(B(q + 1))^k
         \le \ab(\frac{n + \bit(\eps)}{\eps})^C
     \]
     for some constant $C = C(q, d, w)$, which concludes the proof.
