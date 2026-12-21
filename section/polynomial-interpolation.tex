@@ -135,7 +135,7 @@ We choose the same event for all $s$ since the number of coefficients to be comp
     For each enumerated set $S$ and every $T \subseteq S$, we compute the first $k$ coefficients of $P_{G[T]}$ directly from its definition.
     For each $\sigma \in [q]^T$, we multiply at most $\binom{\abs T}{2}$ linear factors and discard the terms of degree larger than $k$ after each multiplication.
     Summing over $\sigma$ and dividing by $q^{\abs T}$ gives $a_1(G[T]), \ldots, a_k(G[T])$.
-    To compute the logarithmic coefficients, we compare the coefficients of $z^{j - 1}$ on both sides of $P_H' = P_H (\log P_H)'$ and obtain
+    To compute the logarithmic coefficients, we employ the coefficient-argument in \cite{PR17}: comparison at $z^{j - 1}$ on both sides of $P_H' = P_H (\log P_H)'$ obtains
     \begin{equation} \label{eq:interpolation-log-recurrence}
         \ell_j(H) = a_j(H) - \frac{1}{j} \sum_{i = 1}^{j - 1} i \ell_i(H) a_{j - i}(H), \qquad 1 \le j \le k.
     \end{equation}
@@ -144,9 +144,9 @@ We choose the same event for all $s$ since the number of coefficients to be comp
     \[
         \sum_{T \subseteq S} q^{\abs T} = (q + 1)^{\abs S}.
     \]
-    Since there are at most $n^2 B^s$ sets of size $s$, the number of arithmetic operations is at most $\operatorname{poly}_{q, B}(n, k) \big[B(q + 1)\big]^k$.
+    Since there are at most $n^2 B^s$ sets of size $s$ conditional on $\calA_n$, the number of arithmetic operations is at most $\operatorname{poly}_{q, B}(n, k) \ab(B(q + 1))^k$.
 
-    Lastly, we bound the number of bits used in the computation.
+    Finally, we bound the number of bits used in the computation.
     For $\abs{V(H)} \le k$ and $1 \le j \le k$, the expansion of $P_H$ gives $\abs{a_j(H)} \le (q k^2)^j$.
     By the power series of the logarithm and the number of compositions of $j$ into $r$ positive integers,
     \[
