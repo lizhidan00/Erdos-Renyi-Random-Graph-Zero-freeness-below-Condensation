@@ -126,9 +126,9 @@ In order to approximate $Z_G(q, w)$ starting from $Z_G(q, 1)$, our main technica
     \]
 \end{theorem}
 
-We build on the work of \cite{BHLLR26,CWZ26} on random regular graphs.
-In particular, we follow Chen, Wang, and Zhang \cite{CWZ26} in deriving zero-freeness from small subgraph conditioning.
-As pointed out in \cite[Section~6]{CWZ26}, there are two main difficulties in extending this approach to $\calG(n, d/n)$.
+Our proof builds on the results for random regular graphs \cite{BHLLR26,CWZ26}.
+In particular, we follow Chen, Wang, and Zhang in deriving zero-freeness from small subgraph conditioning.
+As they pointed out in \cite[Section~6]{CWZ26}, there are two main difficulties in extending this approach to $\calG(n, d/n)$.
 First, the number of edges fluctuates on the scale of $\sqrt n$, which affects both the choice of the planted distribution and the complex moment estimates.
 Second, the maximum degree grows with $n$, which poses difficulties both for proving zero-freeness near $w = 1$ and for computing the Taylor coefficients efficiently.
 
@@ -181,7 +181,7 @@ Each observation returns the planted color with probability $1/2$ and an indepen
 The variational formula of \cite{COKPZ18} applies to a Poisson model in which the planting is performed conditionally on the total number of factors.
 We first compare this law with the one obtained by reweighting all instances together, which also changes the distribution of the number of factors.
 We then condition the Poisson multigraph to be simple.
-Under the original Poisson law, conditioning a $\Poisson(d/n)$ edge multiplicity to be at most one gives an edge probability of $d/(n + d)$.
+Under the original Poisson law, the multiplicity of each edge has distribution $\Poisson(d/n)$, so conditioning on simplicity gives edge probability $d/(n + d)$.
 Thus a further change of measure is needed to recover the planted law based on $\calG(n, d/n)$.
 
 In \Cref{thm:free-energy-transfer}, we use bounded density ratios on typical events and concentration to show that these changes affect the expected log partition function with observations by $o(n)$.
@@ -196,7 +196,7 @@ Taking $s$ sufficiently small and using concentration of the log likelihood rati
 \subsubsection*{Controlling the complex moments}
 Let $B$ be a small ball around the uniform overlap matrix and let $H_{G,B}(t,t)$ be the contribution to $P_G(t)^2$ from pairs with overlap in $B$.
 For a fixed pair of colorings, if an edge $\set{u, v}$ contributes $1 + Q_{uv}$ when present, averaging over this edge gives $1 + (d/n)Q_{uv}$.
-The quadratic term in the logarithm of this factor is only $O(n^{-2})$, but its sum over all pairs can be of constant order.
+The quadratic term in the logarithm of this averaged factor is only $O(n^{-2})$, but its sum over all pairs can be of constant order.
 Retaining this term gives the precise moment asymptotics in \Cref{lem:Erdos-Renyi-local-moments}.
 
 The next step is to replace the restriction on pairs of colorings by a restriction on graphs as in \cite{CWZ26}.
@@ -212,7 +212,7 @@ Thus for sufficiently large $C$,
 \[
     \E{\e^{u m}\id{m > Cn}} \le \e^{-2n} \qquad \text{for every } 0 \le u \le 1.
 \]
-This gives exponentially small errors for both moments throughout the disk (\Cref{prop:fixed-graph-complex-truncation}).
+By \Cref{prop:fixed-graph-complex-truncation}, this allows us to replace the second moment of $Y_n$ by the contribution from pairs with overlap in $B$, up to an exponentially small error throughout the disk.
 
 \subsubsection*{From short cycles to zero-freeness}
 For real $x$ close to $t$, small subgraph conditioning now gives the joint limiting distribution of $Y_n(x)$ at any fixed number of points.
@@ -231,16 +231,16 @@ Since $d < d_\cond(q, w)$ implies $dt^2 < 1$, the series $\sum_{\iota \ge 3} \mu
 We show in \Cref{lem:analytic-cycle-limit} that the product converges locally uniformly and $W$ is almost surely nowhere zero in this neighborhood.
 Taking the minimum modulus on a smaller closed disk gives local zero-freeness with high probability.
 
-For proper colorings, $t_* = -1/(q - 1)$ and $P_G(t_*)$ may vanish.
-As in \cite{CWZ26}, we choose the graph event at a nearby positive temperature.
-The weighted tail bound \eqref{eq:coloring-weighted-edge-tail} holds uniformly as this temperature tends to zero.
-Together with the quantitative truncation error in \Cref{lem:coloring-quantitative-truncation}, it allows us to use one fixed event on a disk containing $t_*$.
+For proper colorings, $P_G(t_*)$ may vanish at $t_* = -1/(q - 1)$.
+As in \cite{CWZ26}, we choose $\calE_n$ at a nearby positive temperature.
+The uniform weighted tail bound \eqref{eq:coloring-weighted-edge-tail} and \Cref{lem:coloring-quantitative-truncation} allow us to keep this event fixed on a disk containing $t_*$.
 
 \subsubsection*{Zero-freeness at the starting point}
 We need a zero-free disk of constant radius around $w = 1$, or equivalently $z = 0$.
-The radius $0.35/\Delta$ in \cite[Lemma~5.7]{CWZ26} tends to zero for $\calG(n, d/n)$ since the maximum degree $\Delta$ grows with $n$.
+The radius $0.35/\Delta$ in \cite[Lemma~5.7]{CWZ26} tends to zero in probability on $\calG(n, d/n)$ as the maximum degree $\Delta$ grows.
 In \Cref{lem:interpolation-product-point}, we bound the second absolute moment of the full polynomial $P_G$ on a disk whose radius depends only on $q$ and $d$.
-The short cycles determine the limiting Taylor coefficients on this disk, giving the required zero-freeness.
+For each fixed $k$, with high probability every subgraph with at most $k$ edges and minimum degree at least two is a disjoint union of cycles.
+Since the contribution of any edge set with a leaf vanishes, short cycles again determine the limiting Taylor coefficients and give the required zero-freeness.
 
 \begin{proof}[Proof of \Cref{thm:intro-zero-freeness}]
     Combining the local estimates along $[t, 0]$, we show in \Cref{lem:interpolation-zero-free-tube} that with high probability $P_G$ has no zeros in a fixed neighborhood of $[t, 0]$.
@@ -250,9 +250,8 @@ The short cycles determine the limiting Taylor coefficients on this disk, giving
 \end{proof}
 
 \subsubsection*{Computing the Taylor coefficients}
-The unbounded maximum degree poses a second difficulty in implementing the interpolation algorithm.
-Since the Taylor series of $\log P_G$ at $0$ may fail to converge at $t$, we map a disk of radius $R > 1$ into the zero-free neighborhood of $[t, 0]$ by a polynomial $\psi$ with $\psi(0) = 0$ and $\psi(1) = t$.
-To evaluate the Taylor approximation of $\log P_G(\psi(z))$ at $z = 1$, it suffices to compute the first $k = O(\log(n/\eps))$ coefficients of $\log P_G$.
+To interpolate, we map a disk of radius $R > 1$ centered at $0$ into the zero-free neighborhood of $[t, 0]$ by a polynomial $\psi$ with $\psi(0) = 0$ and $\psi(1) = t$.
+The Taylor approximation of $\log P_G(\psi(z))$ at $z = 1$ only requires the first $k = O(\log(n/\eps))$ coefficients of $\log P_G$ at $0$.
 
 Following Patel and Regts \cite{PR17}, we express the $j$-th coefficient as a sum over connected induced subgraphs on at most $j$ vertices.
 The usual enumeration bound $n \cdot \Delta^{O(k)}$ is polynomial for fixed $\Delta$, but no longer gives a polynomial bound for $\calG(n, d/n)$.
@@ -262,7 +261,10 @@ For $s \ge 2$, a union bound over spanning trees gives
     \E{N_s(G)} \le \binom ns s^{s - 2} \ab(\frac{d}{n})^{s - 1} \le n \ab(\e(d + 1))^s.
 \]
 For $B > 2\e(d + 1)$, Markov's inequality and a union bound give $N_s(G) \le n^2 B^s$ simultaneously for all $s$ with high probability.
-Stopping the enumeration if this bound is exceeded gives polynomial running time on every graph and guarantees success on the same event for every $\eps$ (\Cref{lem:interpolation-coefficient-oracle}).
+For each set of size $s \le k$, the sum over its subsets and their colorings has $(q + 1)^s$ terms.
+Hence the total number of terms is at most $n^2 \sum_{s = 1}^k (B(q + 1))^s$, which is polynomial in $n$ and $1/\eps$.
+We stop the enumeration as soon as the number of sets of size $s$ exceeds $n^2 B^s$.
+This guarantees polynomial running time on every graph, and the same graph event ensures successful enumeration for every $\eps$ (\Cref{lem:interpolation-coefficient-oracle}).
 
 \subsection{Discussion}
 We conclude the introduction with two applications and a question on sampling.
