@@ -30,28 +30,49 @@ To see this, observe that for every forest $G$ with $n$ vertices and $m$ edges,
     Z_G(q, w) = q^n \ab(1 - \frac{1 - w}{q})^m.
 \]
 Indeed, after fixing the color of the parent of a vertex, the total weight of the $q$ choices for the color of this vertex is $q - 1 + w$.
-For $G \sim \calG(n, d/n)$, the same expression gives the correct exponential order of the partition function up to the \emph{condensation threshold} $d_\cond(q, w)$.
-More precisely, for $d < d_\cond(q, w)$, with high probability,
+Since $\calG(n, d/n)$ is locally tree-like, it is natural to ask how far this formula extends.
+In the cavity method, assigning the uniform distribution on $[q]$ to each directed edge gives a fixed point of belief propagation.
+The corresponding \emph{replica symmetric} prediction for $G \sim \calG(n, d/n)$ is
 \[
     \frac{1}{n} \log Z_G(q, w) = \log q + \frac{d}{2} \log \ab(1 - \frac{1 - w}{q}) + o(1).
 \]
-This prediction of the cavity method was established by Coja-Oghlan, Krzakala, Perkins, and Zdeborov\'a \cite{COKPZ18}.
-We give the precise definition of $d_\cond(q, w)$ in \Cref{sec:statistical-physics-benchmark}.
-In particular, for proper colorings, it follows from \cite{BCHRV16,COKPZ18} that
+Coja-Oghlan, Krzakala, Perkins, and Zdeborov\'a \cite{COKPZ18} determined the \emph{condensation threshold} $d_\cond(q, w)$.
+With high probability, the above formula holds for $d < d_\cond(q, w)$, while for $d > d_\cond(q, w)$ the free energy density is smaller by at least a positive constant, with the convention $\log 0 = -\infty$.
+We give the variational characterization of $d_\cond(q, w)$ in \Cref{sec:statistical-physics-benchmark}.
+
+Why is this transition called condensation?
+For large $q$, the cavity method predicts that the proper colorings split into exponentially many clusters well before condensation \cite{KMRSZ07,ZK07}.
+After this \emph{clustering} transition, each cluster still carries an exponentially small fraction of the uniform measure.
+At \emph{condensation}, the measure concentrates on a subexponential number of the largest clusters.
+It is known \cite{BCHRV16,COKPZ18} that
 \[
     d_\cond(q, 0) = (2q - 1) \log q - 2 \log 2 + o_q(1).
 \]
 Thus the condensation threshold corresponds to a number of colors of order $d/\log d$.
 
+Replica symmetry also has a probabilistic interpretation.
+Given $G$ with $Z_G(q, w) > 0$, draw two independent samples $\sigma$ and $\tau$, called \emph{replicas}, from the Gibbs distribution $\mu_G(\sigma) = w^{H_G(\sigma)}/Z_G(q, w)$.
+Their \emph{overlap} $\rho$ is the $q \times q$ matrix whose $(a, b)$-th entry is the fraction of vertices $v$ with $\sigma(v) = a$ and $\tau(v) = b$.
+By color symmetry, $\E{\rho_{a, b} \mid G} = 1/q^2$ for every such graph.
+Below condensation, $\rho$ concentrates around this uniform matrix \cite{COEJKK18,CKM20}.
+Equivalently, the colors of two uniformly random vertices in a single Gibbs sample are asymptotically independent.
+Such an average bound does not imply strong spatial mixing under arbitrary boundary conditions.
+
 The above estimate of the free energy allows an additive error of $o(n)$ in $\log Z_G(q, w)$.
-For approximate counting, we would like to compute $\log Z_G(q, w)$ up to an arbitrarily prescribed additive error $\eps > 0$ in time polynomial in $n$ and $1/\eps$.
-This motivates the following question.
+Can we achieve any prescribed additive error $\eps > 0$ in time polynomial in $n$ and $1/\eps$?
+
+Two recent works achieved this accuracy with high probability on uniformly random $\Delta$-regular graphs for fixed $\Delta \ge 3$.
+For the Ising antiferromagnet, Bencs, Huang, Lee, Liu, and Regts \cite[Theorems~1.1 and~1.2]{BHLLR26} proved zero-freeness and obtained an FPTAS below the Kesten--Stigum threshold, i.e., when $(\Delta - 1)((1 - w)/(1 + w))^2 < 1$.
+Independently, Chen, Wang, and Zhang \cite[Theorem~1.4 and Corollary~1.5]{CWZ26} obtained both results for the Potts antiferromagnet throughout the interior of the replica symmetric phase.
+This includes proper $q$-colorings for $q \ge 3$ and $\Delta < d_{\mathrm{RSB}}(q)$, where the regular graph threshold satisfies $d_{\mathrm{RSB}}(q) = d_\cond(q, 0) + o_q(1)$.
+
+This leads to the following special case of a question raised by Chen, Wang, and Zhang \cite[Section~6]{CWZ26}.
 \begin{center}
     \itshape
     Is there an FPTAS for the Potts antiferromagnet on $\calG(n, d/n)$\\
     throughout the regime below the condensation threshold?
 \end{center}
-We answer this question affirmatively.
+We answer this question affirmatively and establish the corresponding zero-free region in \Cref{thm:intro-zero-freeness}.
 
 \begin{theorem} \label{thm:counting-condensation}
     Fix an integer $q \ge 2$, $d > 0$ and a rational $w \in [0, 1]$ with $q \ge 3$ if $w = 0$.
@@ -105,10 +126,10 @@ In order to approximate $Z_G(q, w)$ starting from $Z_G(q, 1)$, our main technica
     \]
 \end{theorem}
 
-Recently, Bencs, Huang, Lee, Liu, and Regts \cite{BHLLR26} established zero-freeness for the Ising antiferromagnet on random regular graphs up to the Kesten--Stigum threshold.
-Chen, Wang, and Zhang \cite{CWZ26} obtained zero-freeness and an FPTAS for the Potts antiferromagnet on random regular graphs up to the replica symmetry breaking threshold, including the case of proper colorings.
-Our proof builds on the small subgraph conditioning approach in these two works.
-We illustrate the main ideas and the difficulties in applying this approach to $\calG(n, d/n)$ below.
+We build on the small subgraph conditioning approach developed for random regular graphs.
+A $\Delta$-regular graph has exactly $\Delta n/2$ edges, while the number of edges of $\calG(n, d/n)$ has standard deviation $\Theta(\sqrt n)$.
+For $w < 1$, this already leads to fluctuations of order $\sqrt n$ in the logarithm of the expression for forests.
+We therefore normalize the partition function using the actual number of edges of $G$.
 
 \subsubsection*{The contribution of short cycles}
 Recall that we have an exact formula for the partition function on forests.
@@ -141,9 +162,9 @@ Let $\bbP_n$ denote the law of $\calG(n, d/n)$ and let $\bbQ_{n, t}$ be the plan
 \[
     \bbQ_{n, t}(G) = \frac{P_G(t)}{\E[\bbP_n]{P_G(t)}} \bbP_n(G).
 \]
-Given $G \sim \bbQ_{n, t}$, independently sample two colorings $\sigma$ and $\tau$ from the Gibbs distribution on $G$, where the probability of a coloring $\sigma$ is proportional to $w^{H_G(\sigma)}$.
-The overlap $\rho$ of $\sigma$ and $\tau$ is the $q \times q$ matrix whose $(a, b)$-th entry is the fraction of vertices $v$ with $\sigma(v) = a$ and $\tau(v) = b$.
-We show that for every fixed $\eta > 0$, the probability that $\rho$ is at Frobenius distance at least $\eta$ from the matrix with all entries equal to $1/q^2$ is exponentially small in $n$.
+Recall that below condensation the overlap of two replicas on $G \sim \bbP_n$ is close to the uniform matrix with high probability.
+For our second moment calculation, we need an exponential bound under the planted law.
+We show in \Cref{lem:strong-overlap-tail} that for $G \sim \bbQ_{n, t}$ and any fixed $\eta > 0$, the probability that $\rho$ is at Frobenius distance at least $\eta$ from the uniform matrix is exponentially small in $n$.
 
 It is in this step that we use the assumption $d < d_\cond(q, w)$.
 At each vertex $v$, we independently draw $N_v \sim \Poisson(s)$ for some small $s > 0$ and make $N_v$ noisy observations of its color.
@@ -152,7 +173,7 @@ We use the free energy of this model to bound the probability of an atypical ove
 The variational formula of \cite{COKPZ18} applies to an auxiliary model in which the number of edges is Poisson and loops and multiple edges are allowed.
 On the other hand, the second moment calculation requires the planted distribution $\bbQ_{n, t}$ on simple graphs.
 In particular, the normalization of $Z_G(q, w)$ depends on the number of edges, which is itself random in $\calG(n, d/n)$.
-We transfer the free energy bound for the noisy observations to the latter model in \Cref{thm:free-energy-transfer} and use it to establish exponential concentration of the overlap in \Cref{lem:strong-overlap-tail}.
+We transfer the free energy bound for the noisy observations to the latter model in \Cref{thm:free-energy-transfer} and use it to establish exponential concentration of the overlap.
 
 \subsubsection*{From real parameters to complex zeros}
 The overlap estimate allows us to discard graphs on which pairs of colorings with atypical overlap have too much weight.
