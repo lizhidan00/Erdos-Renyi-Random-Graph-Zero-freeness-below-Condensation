@@ -426,52 +426,65 @@ We are ready to present the lemma to show that the fixed event is typical and th
     \]
 \end{lemma}
 \begin{proof}
-    Use only the real interval $J=(t_*,t_*+\eps)$ for small-subgraph conditioning.
-    At each $x\in J$, all edge weights are strictly positive, so $Y_n^*(x)\ge0$.
-    By \Cref{prop:coloring-complex-truncation}, its mean tends to $a(x)>0$, its second moment tends to $a(x)^2\e^{S_\infty(x)}$, and its mixed factorial cycle moments have exactly the limits used in \Cref{lem:SSC-cycle-laws,lem:SSC-real-joint-limit}.
-    For clarity, those proofs require only these moments and nonnegativity, rather than a particular definition of the truncation event.
-    Under density $Y_n^*(x)/\E{Y_n^*(x)}$, the finite cycle vector tends to independent Poisson variables of means $\mu_\iota(1+\delta_\iota(x))$.
-    For $M_{n,L}^*(x)=\E{Y_n^*(x)\mid X_3,\ldots,X_L}$, the finite-count-cell formula and the $L^2$ projection identity proved there give
+    We first show the joint convergence of $Y_n^*$ at finitely many points in $J \defeq (t_*, t_* + \eps)$.
+    Fix $x \in J$ and let $b_n^*(x) \defeq \E[\bbP_n]{Y_n^*(x)}$.
+    Observe that all entries of $K_x$ are strictly positive and thus $Y_n^*(x) \ge 0$.
+    By \Cref{lem:coloring-endpoint-moments,prop:coloring-complex-truncation}, we have
     \[
-        \limsup_n\E{|Y_n^*(x)-M_{n,L}^*(x)|^2}
-        \le a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big).
+        b_n^*(x) \longrightarrow a(x) > 0, \qquad \frac{b_n^*(x)}{a_n(x)} \longrightarrow 1, \qquad \E[\bbP_n]{Y_n^*(x)^2} \longrightarrow a(x)^2 \e^{S_\infty(x)}.
     \]
-    On any fixed list of real points the conditional means use the same count vector and converge jointly to $W_{*,L}$ evaluated at those points.
-    Letting first $n\to\infty$ and then $L\to\infty$, using \eqref{eq:coloring-cycle-L2-tail}, proves
-    \begin{equation}\label{eq:coloring-real-joint-limit}
-        (Y_n^*(x_1),\ldots,Y_n^*(x_k))
-        \dlimit(W_*(x_1),\ldots,W_*(x_k)),\qquad x_j\in J.
+    Moreover, by \Cref{prop:coloring-complex-truncation} and $b_n^*(x)/a_n(x) \to 1$, \eqref{eq:ER-cycle-mixed-moments} still holds with $P_G(x)$ and $a_n(x)$ replaced by $Y_n^*(x)$ and $b_n^*(x)$, respectively.
+
+    Now fix $L \ge 3$ and recall that $X_n^{(L)} = (X_3, \ldots, X_L)$.
+    By \Cref{lem:SSC-cycle-laws}, under $\bbP_n$ we have $X_n^{(L)} \dlimit (C_3, \ldots, C_L)$.
+    Under the graph law with density $Y_n^*(x)/b_n^*(x)$ w.r.t.\ $\bbP_n$, the same proof gives joint convergence to independent Poisson variables of means $\mu_\iota (1 + \delta_\iota(x))$, $3 \le \iota \le L$.
+    Then as in \eqref{eq:SSC-conditional-mean-cell}, for every fixed $c = (c_3, \ldots, c_L)$ we have
+    \[
+        \E[\bbP_n]{Y_n^*(x) \mid X_n^{(L)} = c} \longrightarrow a(x) \prod_{\iota = 3}^L (1 + \delta_\iota(x))^{c_\iota} \e^{-\mu_\iota \delta_\iota(x)}.
+    \]
+    Let $M_{n, L}^*(x) \defeq \E[\bbP_n]{Y_n^*(x) \mid X_n^{(L)}}$ and fix $x_1, \ldots, x_k \in J$.
+    Observe that we condition on the same vector $X_n^{(L)}$ at all these points.
+    Thus following the proof of \Cref{lem:SSC-real-joint-limit}, we obtain
+    \[
+        \ab(M_{n, L}^*(x_j))_{j = 1}^k \dlimit \ab(W_{*, L}(x_j))_{j = 1}^k,
+    \]
+    where the same $C_3, \ldots, C_L$ are used in all $k$ products.
+    In addition, the proof of \eqref{eq:SSC-projection-residual} gives
+    \[
+        \limsup_{n \to \infty} \E[\bbP_n]{\abs{Y_n^*(x) - M_{n, L}^*(x)}^2} \le a(x)^2 \ab(\e^{S_\infty(x)} - \e^{S_L(x)}).
+    \]
+    Letting first $n \to \infty$ and then $L \to \infty$ and using \eqref{eq:coloring-cycle-L2-tail}, we conclude that
+    \begin{equation} \label{eq:coloring-real-joint-limit}
+        \ab(Y_n^*(x_1), \ldots, Y_n^*(x_k)) \dlimit \ab(W_*(x_1), \ldots, W_*(x_k)).
     \end{equation}
 
-    At the fixed point $x_0=t_*+\eps/2$, $P_G(x_0)>0$ on every graph.
-    Hence $\{Y_n^*(x_0)=0\}=(\calE_n^*)^c$.
-    The limit $W_*(x_0)$ is strictly positive, so the closed-set inequality for convergence in distribution gives
+    Next we show that $\calE_n^*$ is typical under $\bbP_n$.
+    Recall that $\calE_n^*$ is fixed when $x$ varies.
+    Since $P_G(t_*)$ may vanish, we take $x_0 = t_* + \eps/2 \in J$.
+    Then $P_G(x_0) > 0$ for every graph $G$ and thus $(\calE_n^*)^c = \set{Y_n^*(x_0) = 0}$.
+    By \eqref{eq:coloring-real-joint-limit} and the Portmanteau inequality for the closed set $\set{0}$, we have
     \[
-        \limsup_n\bbP_n((\calE_n^*)^c)
-        \le\Pr{W_*(x_0)=0}=0.
+        \limsup_{n \to \infty} \bbP_n\ab((\calE_n^*)^c) \le \bbP_\cyc\ab(W_*(x_0) = 0) = 0,
     \]
-    This step uses a positive-temperature evaluation; it does not assume $P_G(t_*)>0$.
+    where the last equality follows from the strict positivity of $W_*(x_0)$.
 
-    By \Cref{cor:prelim-holomorphic-tightness}, the second absolute-moment bound in \Cref{prop:coloring-complex-truncation} implies that the laws of $Y_n^*$ are tight in $\Hol(\Omega_*)$.
+    It remains to show the convergence in $\Hol(\Omega_*)$.
+    By \Cref{cor:prelim-holomorphic-tightness}, the uniform second absolute-moment bound in \Cref{prop:coloring-complex-truncation} gives tightness of the laws of $Y_n^*$ in $\Hol(\Omega_*)$.
+    Let $V$ be any subsequential limit in distribution.
+    By continuity of point evaluations and \eqref{eq:coloring-real-joint-limit}, $V$ and $W_*$ have the same joint distribution at every finite list of points in $J$.
 
-    Let $V$ be any subsequential holomorphic limit.
-    Its finite real-evaluation laws on $J$ equal those of $W_*$ by \eqref{eq:coloring-real-joint-limit}.
-    We explain why evaluations on this one-sided interval determine the full law, including at $t_*$.
-    Set $x_m=t_*+\eps/(m+2)$.
-    For any $f\in\operatorname{Hol}(\Omega_*)$, its Taylor coefficients at $t_*$ are recovered measurably by
+    Observe that $t_* \notin J$.
+    Set $x_m = t_* + \eps/(m + 2)$ for $m \ge 1$.
+    Since $x_m \in J$ for every $m \ge 1$, the laws of $(V(x_m))_{m \ge 1}$ and $(W_*(x_m))_{m \ge 1}$ agree on all cylinder sets and thus coincide.
+    For every $f \in \Hol(\Omega_*)$, by continuity at $t_*$ we have
     \[
-    \begin{aligned}
-        c_0(f)&=\lim_{m\to\infty}f(x_m),\\
-        c_j(f)&=\lim_{m\to\infty}
-             \frac{f(x_m)-\sum_{k=0}^{j-1}c_k(f)(x_m-t_*)^k}
-                  {(x_m-t_*)^j},\qquad j\ge1.
-    \end{aligned}
+        c_0(f) = f(t_*) = \lim_{m \to \infty} f(x_m).
     \]
-    Equality of all finite evaluation laws implies equality of the countable sequence laws, hence of every finite coefficient-vector law.
-    Taylor polynomials converge locally uniformly on the centered disk $\Omega_*$.
-    Bounded convergence for every bounded continuous functional of these polynomials therefore gives $\Law(V)=\Law(W_*)$.
-    Tightness and uniqueness of every subsequential limit prove $Y_n^*\dlimit W_*$.
-    Finally, $Y_n^*=P_G$ on $\calE_n^*$, whose probability tends to one, so the same limit holds for $P_G$.
+    Starting with this $c_0(f)$, the recursion in the proof of \Cref{lem:holomorphic-cycle-convergence} shows that every Taylor coefficient at $t_*$ is a measurable function of $(f(x_m))_{m \ge 1}$.
+    Thus the Taylor polynomials of $V$ and $W_*$ have the same law at each degree.
+    Since the Taylor polynomials converge locally uniformly on $\Omega_*$, applying bounded convergence to any bounded continuous functional on $\Hol(\Omega_*)$ gives $\Law(V) = \Law(W_*)$.
+    Together with tightness, this gives $Y_n^* \dlimit W_*$ in $\Hol(\Omega_*)$.
+    Finally, $Y_n^* = P_G$ on $\calE_n^*$ and $\bbP_n(\calE_n^*) \to 1$, which gives the same convergence for $P_G$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:proper-coloring-zero-free}]

@@ -90,11 +90,11 @@ The resulting estimates control expected suprema of the absolute first and pair 
 
 ## Analytic limit and absence of circularity
 
-Small-subgraph conditioning is applied only at real `x` in `(t_*,t_*+epsilon)`, where every graph has `P_G(x)>0`. At one such fixed point, strict positivity of the compensated Poisson cycle limit and the exact identity `E_n^c={Y_n(x)=0}` yield original-law typicality.
+In Lemma 7.7, small-subgraph conditioning is applied at real `x` in `(t_*,t_*+epsilon)`. Conditioning on the same cycle counts at all these points gives joint limits with the same Poisson variables. We let `n` tend to infinity first and then let the cycle cutoff `L` tend to infinity.
 
-Area averages and the compactness proof in the preceding section give analytic tightness. Joint real evaluations identify the limit using `x_m=t_*+epsilon/(m+2)`:
+At `x_0=t_*+epsilon/2`, every graph has `P_G(x_0)>0`. The identity `(E_n^*)^c={Y_n^*(x_0)=0}` and strict positivity of `W_*(x_0)` give typicality under the original graph law.
 
-`c_0(f)=lim_m f(x_m)`, followed by the recursive divided differences for all higher Taylor coefficients at `t_*`.
+The second moment bound in Proposition 7.6 gives tightness by Corollary 2.6. At `x_m=t_*+epsilon/(m+2)`, continuity recovers `c_0(f)=lim_m f(x_m)`. The recursion in the proof of Lemma 6.6 then recovers the higher Taylor coefficients at `t_*`.
 
 These are measurable functions of the countable evaluation sequence. Taylor polynomials reconstruct the function throughout the centered disk. Thus the entire probability law is identified without having first established a real Gibbs law or an SSC theorem at `t_*` itself.
 
