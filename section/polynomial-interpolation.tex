@@ -191,7 +191,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     \[
         \E[\bbP_n]{\abs{P_G(z)}^2} = \E{\prod_{i < j} \ab(1 + \frac{d}{n} (Q_z)_{U_i, U_j})}.
     \]
-    Write $h = q^2$ and let $\Delta_n \defeq \sum_{i = 1}^n (e_{U_i} - \one/h)$, where $e_u$ is the $u$-th coordinate vector in $\mathbb R^h$.
+    Write $h = q^2$ and let $\Delta_n \defeq \sum_{i = 1}^n (e_{U_i} - \one/h)$ where $e_u$ is the $u$-th coordinate vector in $\mathbb R^h$.
     Observe that $Q_z \one = 0$ and the eigenvalues of $Q_z$ on $T_\row, T_\col$ and $T_\itr$ are $hz, h\overline z$ and $h\abs z^2$, respectively.
     Thus for every $\abs z \le a < 1$,
     \[
@@ -209,9 +209,9 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     where the term $d M_0/2$ comes from removing the $n$ diagonal terms.
     Taking expectation gives
     \begin{equation} \label{eq:interpolation-origin-moment}
-        \E[\bbP_n]{\abs{P_G(z)}^2} \le \exp\ab(\frac{d M_0}{2} + \frac{d^2 M_0^2}{4})
-        \E{\exp\ab(\frac{c}{n} \norm{\Delta_n}_2^2)}, \qquad c \defeq \frac{dha}{2} < \frac18.
+        \E[\bbP_n]{\abs{P_G(z)}^2} \le \exp\ab(\frac{d M_0}{2} + \frac{d^2 M_0^2}{4}) \E{\exp\ab(\frac{c}{n} \norm{\Delta_n}_2^2)},
     \end{equation}
+    where $c \defeq dha/2 < 1/8$.
 
     To bound the last expectation, we claim that
     \begin{equation} \label{eq:interpolation-Gaussian-Hoeffding}
@@ -220,25 +220,22 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     Let $g$ be a standard Gaussian vector in $\mathbb R^h$ independent of the $U_i$'s and write $\overline g = h^{-1} \sum_u g_u$.
     By the moment generating function of the Gaussian distribution and Tonelli's theorem,
     \[
-        \E{\exp\ab(\frac{c}{n} \norm{\Delta_n}_2^2)}
-        = \E{\exp\ab(\sqrt{\frac{2c}{n}} \inner{g}{\Delta_n})}
-        = \E[g]{\ab(\E[U]{\exp\ab(\sqrt{\frac{2c}{n}} (g_U - \overline g))})^n},
+        \E{\exp\ab(\frac{c}{n} \norm{\Delta_n}_2^2)} = \E{\exp\ab(\sqrt{\frac{2c}{n}} \inner{g}{\Delta_n})} = \E[g]{\ab(\E[U]{\exp\ab(\sqrt{\frac{2c}{n}} (g_U - \overline g))})^n}
     \]
     where $U$ is uniform on $[q]^2$.
     Conditioned on $g$, the random variable $g_U - \overline g$ has mean zero and takes values in an interval of length at most $\sqrt{2} \norm g_2$.
     Recall that for a centered random variable $Y$ taking values in an interval of length $b$, we have $\log \E{\e^{rY}} \le r^2 b^2/8$.
-    Indeed, the second derivative of $\log \E{\e^{rY}}$ is the variance of $Y$ under the law with density $\e^{rY}/\E{\e^{rY}}$, which is at most $b^2/4$.
+    Indeed, the second derivative of $\log \E{\e^{r Y}}$ is the variance of $Y$ under the law with density $\e^{rY}/\E{\e^{rY}}$, which is at most $b^2/4$.
     Integrating twice from zero gives the inequality.
     Taking $r = \sqrt{2c/n}$, we thus obtain
     \[
-        \E[g]{\ab(\E[U]{\exp\ab(\sqrt{\frac{2c}{n}} (g_U - \overline g))})^n}
-        \le \E[g]{\exp\ab(\frac{c}{2} \norm g_2^2)} = (1 - c)^{-h/2}.
+        \E[g]{\ab(\E[U]{\exp\ab(\sqrt{\frac{2c}{n}} (g_U - \overline g))})^n} \le \E[g]{\exp\ab(\frac{c}{2} \norm g_2^2)} = (1 - c)^{-h/2}.
     \]
     This proves \eqref{eq:interpolation-Gaussian-Hoeffding}.
     Together with \eqref{eq:interpolation-origin-moment} and \Cref{cor:prelim-holomorphic-tightness}, this gives tightness of the laws of $P_G$ in $\Hol(D(0, a))$.
 
     Now we identify the limit by the Taylor coefficients at zero.
-    Recall that under $\bbP_\cyc$, the $C_\iota$'s are independent Poisson variables with means $\mu_\iota = d^\iota/(2\iota)$.
+    Recall that under $\bbP_\cyc$, $\set{C_\iota}_{\iota \ge 3}$ are independent Poisson variables with means $\mu_\iota = d^\iota/(2\iota)$.
     Define
     \[
         W_0(z) \defeq \exp\ab(\sum_{\iota \ge 3} C_\iota \log(1 + (q - 1) z^\iota)),
@@ -247,18 +244,16 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     Observe that $da < 1$ and $\kappa \defeq (q - 1) a^3 < 1$.
     Thus by the power series of the logarithm,
     \[
-        \E[\bbP_\cyc]{\sum_{\iota \ge 3} C_\iota \sup_{\abs z \le a} \abs{\log(1 + (q - 1) z^\iota)}}
-        \le \frac{q - 1}{1 - \kappa} \sum_{\iota \ge 3} \frac{(da)^\iota}{2\iota} < \infty.
+        \E[\bbP_\cyc]{\sum_{\iota \ge 3} C_\iota \sup_{\abs z \le a} \abs{\log(1 + (q - 1) z^\iota)}} \le \frac{q - 1}{1 - \kappa} \sum_{\iota \ge 3} \frac{(da)^\iota}{2\iota} < \infty.
     \]
     Hence the series converges absolutely and uniformly on $\abs z \le a$ almost surely.
-    By \Cref{thm:prelim-holomorphic-limits}, $W_0$ is almost surely holomorphic and nowhere zero on $D(0, a)$.
+    Then \Cref{thm:prelim-holomorphic-limits} provides the argument that $W_0$ is almost surely holomorphic and nowhere zero on $D(0, a)$.
 
     Fix an integer $k \ge 3$.
     We first show that with probability $1 - O_{d, k}(n^{-1})$, every subgraph of $G$ with minimum degree at least two and at most $2k$ edges is a disjoint union of cycles.
-    Indeed, such a subgraph with $v$ vertices and $e$ edges satisfies $v \le e$, with equality if and only if every degree is two.
+    To see this, such a subgraph with $v$ vertices and $e$ edges satisfies $v \le e$ with equality if and only if every degree is two.
     For each of the finitely many isomorphism types with $v < e \le 2k$, the expected number of embeddings is at most $n^v (d/n)^e = O_{d, k}(n^{-1})$.
-    A union bound gives the claim.
-
+    Then by the union bound, we have this claim.
     On this event, by \Cref{lem:interpolation-connected-support}, every nonempty $F$ with $\abs F \le k$ and $b(F) \ne 0$ is a disjoint union of cycles.
     In addition, any two distinct cycles of lengths at most $k$ are vertex-disjoint.
     Otherwise their union has at most $2k$ edges, minimum degree at least two and a vertex of degree at least three.
@@ -266,7 +261,7 @@ The following lemma provides a nowhere-zero dist of radius independent of $n$ ar
     \[
         b(F) = q^{-\iota} \operatorname{tr}(A^\iota) = q - 1,
     \]
-    where the last equality follows since $A/q = \bfI - J/q$ is a projection of rank $q - 1$.
+    where the last equality follows since $A/q = \sfI - J/q$ is a projection of rank $q - 1$.
     Since $b(F)$ is multiplicative over vertex-disjoint components, we obtain
     \[
         P_G(z) \equiv \prod_{\iota = 3}^k \ab(1 + (q - 1) z^\iota)^{X_\iota(G)} \pmod{z^{k + 1}}.
