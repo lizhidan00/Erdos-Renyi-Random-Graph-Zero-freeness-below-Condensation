@@ -165,7 +165,7 @@ We choose the same event for all $s$ since the number of coefficients to be comp
     Reducing the fractions after each operation by the Euclidean algorithm only introduces a polynomial factor, which concludes the proof.
 \end{proof}
 
-\subsection{Zero-freeness along the whole segment}
+\subsection{Zero-freeness along the segment}
 To interpolate from $0$ to $t$, we also need a fixed zero-free neighborhood of the interval $[t, 0]$.
 For every $s \in [t, 0)$, we will verify that the assumptions of \Cref{thm:local-zero-freeness} or \Cref{thm:proper-coloring-zero-free} hold at $s$.
 We first consider the remaining point $s = 0$.
@@ -174,7 +174,7 @@ The following lemma gives a zero-free disk centered at the origin with radius in
     For every fixed $q \ge 2$ and $d > 0$, let $a \defeq 1/(4q(1 + dq))$.
     Then for $G \sim \calG(n, d/n)$, we have
     \[
-        \bbP_n\ab(P_G(z) \ne 0 \text{ for every } \abs z \le a/2) \longrightarrow 1.
+        \bbP_n\ab(P_G(z) \neq 0 \text{ for every } \abs z \le a/2) \longrightarrow 1.
     \]
 \end{lemma}
 \begin{proof}
@@ -583,10 +583,3 @@ For this reason, besides bounding the number of connected sets in the enumeratio
     \]
     for some constant $C = C(q, d, w)$, which concludes the proof.
 \end{proof}
-
-\begin{remark}
-    In \Cref{thm:counting-condensation}, we fix $q, d, w$ before the graph $G$ and the accuracy $\eps$ are given.
-    Thus we can fix $B, \rho, R$ and $\psi$ in the description of $\sfA$.
-    The proof of \Cref{lem:interpolation-zero-free-tube} uses $d < d_\cond(q, w)$ and compactness of $[t, 0]$.
-    It gives neither a quantitative lower bound on $\rho$ in terms of $d_\cond(q, w) - d$ nor a conclusion at $d = d_\cond(q, w)$.
-\end{remark}
