@@ -12,17 +12,17 @@ Specifically, when $w = 0$, with the convention $0^0 = 1$, $Z_G(q, 0)$ is exactl
 
 In this paper, we study deterministic approximate counting for Potts antiferromagnets on sparse \Erdos-\Renyi random graphs.
 For a fixed constant $d > 0$, let $\calG(n, d/n)$ denote the random graph on $[n]$ in which each pair of vertices forms an edge independently with probability $d/n$.
-A major challenge is the unbounded maximum degree: typically with high probability, the average degree of $\calG(n, d/n)$ is $d + o(1)$ while its maximum degree is $\Theta(\log n/\log\log n)$.
-Achlioptas and Naor showed the chromatic number of $\calG(n, d/n)$ is $\Theta(d/\log d)$
+A major challenge is the unbounded maximum degree: with high probability, the average degree of $\calG(n, d/n)$ is $d + o(1)$ while its maximum degree is $\Theta(\log n/\log\log n)$.
+For proper colorings, the chromatic number of $\calG(n, d/n)$ is typically $\Theta(d/\log d)$ by Achlioptas and Naor \cite{AN05}, which is much smaller than maximum degree, even the average degree of the random graph.
 
+Previous works have obtained some algorithmic results.
 For sufficiently large $d$ and $0 \le w < 1$, Yin and Zhang \cite[Theorems~7 and~19]{YZ16} gave a fully polynomial-time approximation scheme (FPTAS) for the Potts antiferromagnet on $\calG(n, d/n)$ when $q > 3(1 - w)d + 4$.
 For proper colorings, this gives an FPTAS when $q > 3d + 4$.
 Recently, Li and Yang \cite[Theorem~1.7]{LY26b} improved the bound to $q \ge (2 + \eta)d$ for any fixed $\eta > 0$ and sufficiently large $d$ by combining strong spatial mixing with linear-fractional programming.
 For the closely related problem of sampling a uniformly random proper coloring, Li and Yang \cite{LY26a} and Schiller \cite{Schiller26} established rapid mixing of the single-site Glauber dynamics when $q \ge (1 + \eta)d$ for any fixed $\eta > 0$ and sufficiently large $d$.
-In view of the gap between these two bounds, Li and Yang \cite[Section~1.2]{LY26a} asked whether one can approximately count proper colorings of sparse random graphs deterministically without assuming strong spatial mixing.
+However, all of these works do not overcome the seemingly hard obstacles by the average degree $d$ and it might need an entirely new view to understand random structures.
 
-To what extent can we reduce the number of colors if we dispense with strong spatial mixing?
-A natural benchmark for approximate counting comes from the study of the free energy of the Potts antiferromagnet.
+To break the average-degree barrier, a natural benchmark for approximate counting comes from the study of the free energy of the Potts antiferromagnet.
 To see this, observe that for every forest $G$ with $n$ vertices and $m$ edges,
 \[
     Z_G(q, w) = q^n \ab(1 - \frac{1 - w}{q})^m.
@@ -36,9 +36,9 @@ The corresponding \emph{replica symmetric} prediction for $G \sim \calG(n, d/n)$
 \]
 Coja-Oghlan, Krzakala, Perkins, and Zdeborov\'a \cite{COKPZ18} determined the \emph{condensation threshold} $d_\cond(q, w)$.
 With high probability, the above formula holds for $d < d_\cond(q, w)$, while for $d > d_\cond(q, w)$ the free energy density is smaller by at least a positive constant, with the convention $\log 0 = -\infty$.
-We give the variational characterization of $d_\cond(q, w)$ in \Cref{sec:statistical-physics-benchmark}.
+For details, the variational characterization of $d_\cond(q, w)$ will be provided in \Cref{sec:statistical-physics-benchmark}.
 
-Why is this transition called condensation?
+To understand why this transition is named \emph{condensation}, let us introduce some predictions on this topic.
 For large $q$, the cavity method predicts that the proper colorings split into exponentially many clusters well before condensation \cite{KMRSZ07,ZK07}.
 After this \emph{clustering} transition, each cluster still carries an exponentially small fraction of the uniform measure.
 At \emph{condensation}, the measure concentrates on a subexponential number of the largest clusters.
@@ -60,9 +60,10 @@ How accurately do we need to estimate the free energy in order to count coloring
 For $q \ge (1 + \eta)d$ and sufficiently large $d$, Efthymiou \cite{Efthymiou20} gave a deterministic polynomial-time algorithm that approximates $\log Z_G(q, 0)$ within a relative error of $n^{-\Omega(1)}$ with high probability.
 Since $\log Z_G(q, 0)$ is of order $n$ in this regime, even a relative error of $1/n$ in its estimate gives only a constant-factor approximation to $Z_G(q, 0)$.
 To approximate $Z_G(q, w)$ within a factor of $\e^\eps$, we need an \emph{additive} error of at most $\eps$ in $\log Z_G(q, w)$.
-Can we achieve this accuracy in time polynomial in $n$ and $1/\eps$ throughout the replica symmetric phase?
+Then the central question is, can we achieve this accuracy in time polynomial in $n$ and $1/\eps$ throughout the replica symmetric phase?
 
-Consider first a uniformly random $\Delta$-regular graph for fixed $\Delta \ge 3$.
+A related random model might be the \emph{random regular graphs}.
+Consider a random $\Delta$-regular graph for fixed $\Delta \ge 3$.
 For the Ising antiferromagnet with $0 < w < 1$, Fabian and Loick \cite{FL21} determined the limiting distribution of the normalized partition function below the Kesten--Stigum threshold, i.e., when $(\Delta - 1)((1 - w)/(1 + w))^2 < 1$.
 In the same regime, Bencs, Huang, Lee, Liu, and Regts \cite[Theorems~1.1 and~1.2]{BHLLR26} recently proved zero-freeness and obtained an FPTAS with high probability.
 Independently, Chen, Wang, and Zhang \cite[Theorem~1.4 and Corollary~1.5]{CWZ26} obtained both results for the Potts antiferromagnet throughout the interior of the replica symmetric phase.
