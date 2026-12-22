@@ -3,19 +3,17 @@
 
 Given a graph $G = (V, E)$ and an integer $q \ge 2$, a proper $q$-coloring of $G$ is an assignment $\sigma \in [q]^V$ such that $\sigma(u) \ne \sigma(v)$ for every $\set{u, v} \in E$.
 Counting proper colorings is a fundamental problem in combinatorics and theoretical computer science.
-A natural generalization of this problem is to assign a weight $w \in [0, 1]$ to each monochromatic edge.
+A natural generalization of this problem is to assign a weight $w \in [0, 1]$ to each monochromatic edge, which is often referred as \emph{$q$-state Potts antiferromagnets} introduced by \cite{Potts52}.
 The partition function of the $q$-state Potts antiferromagnet is defined by
 \[
     Z_G(q, w) \defeq \sum_{\sigma \in [q]^V} w^{H_G(\sigma)} \qquad \text{where} \qquad H_G(\sigma) \defeq \sum_{\set{u, v} \in E} \id{\sigma(u) = \sigma(v)}.
 \]
-When $w = 0$, with the convention $0^0 = 1$, $Z_G(q, 0)$ is exactly the number of proper $q$-colorings of $G$.
-When $w = 1$, we simply have $Z_G(q, 1) = q^{\abs V}$.
+Specifically, when $w = 0$, with the convention $0^0 = 1$, $Z_G(q, 0)$ is exactly the number of proper $q$-colorings of $G$ and when $w = 1$, we simply have $Z_G(q, 1) = q^{\abs V}$.
 
-In this paper, we study deterministic approximate counting for the Potts antiferromagnet on sparse \Erdos-\Renyi random graphs.
+In this paper, we study deterministic approximate counting for Potts antiferromagnets on sparse \Erdos-\Renyi random graphs.
 For a fixed constant $d > 0$, let $\calG(n, d/n)$ denote the random graph on $[n]$ in which each pair of vertices forms an edge independently with probability $d/n$.
-With high probability, the average degree of $\calG(n, d/n)$ is $d + o(1)$, while its maximum degree is $\Theta(\log n/\log\log n)$.
-Thus even for counting proper colorings, a bound on the number of colors in terms of the maximum degree may require $q$ to grow with $n$.
-Throughout this paper, $d$ and $q$ are fixed as $n$ tends to infinity, and we assume $q \ge 3$ when $w = 0$.
+A major challenge is the unbounded maximum degree: typically with high probability, the average degree of $\calG(n, d/n)$ is $d + o(1)$ while its maximum degree is $\Theta(\log n/\log\log n)$.
+Achlioptas and Naor showed the chromatic number of $\calG(n, d/n)$ is $\Theta(d/\log d)$
 
 For sufficiently large $d$ and $0 \le w < 1$, Yin and Zhang \cite[Theorems~7 and~19]{YZ16} gave a fully polynomial-time approximation scheme (FPTAS) for the Potts antiferromagnet on $\calG(n, d/n)$ when $q > 3(1 - w)d + 4$.
 For proper colorings, this gives an FPTAS when $q > 3d + 4$.
@@ -96,10 +94,7 @@ We answer this question affirmatively and establish the corresponding zero-free 
     \]
 \end{theorem}
 
-Note that the running time bound in \Cref{thm:counting-condensation} holds for every input graph.
-The randomness only comes from the choice of $G$, and the same graph event guarantees the correctness of the algorithm for all choices of $\eps$.
-
-For proper colorings, we have the following immediate consequence.
+As a special case at $w = 0$, for proper colorings, we have the following immediate consequence.
 \begin{corollary} \label{cor:counting-colorings}
     Fix $\eta > 0$.
     For all sufficiently large constants $d$ and every fixed integer
