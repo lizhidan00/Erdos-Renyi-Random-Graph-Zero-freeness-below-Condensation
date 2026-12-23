@@ -309,6 +309,10 @@ On random $\Delta$-regular bipartite graphs, Chen, Galanis, \v{S}tefankovi\v{c},
 More recently, Li, Liu, Wang, and Yang \cite[Theorems~1.1 and~1.2]{LLWY26} obtained an FPTAS for every fixed $q \ge 2$, $\Delta \ge 3$ and rational $w \in [0, 1]$.
 They also showed that when $q \ge 3$ and $\Delta(1-w)>q$, the mixing time of the single-site Glauber dynamics is at least exponential in $n$ with high probability.
 
+On random $\Delta$-regular graphs, Galanis, \v{S}tefankovi\v{c}, and Zhang \cite[Theorem~1.6 and Corollary~1.8]{GSZ26} gave a simulated annealing algorithm for the Potts antiferromagnet at inverse temperatures strictly below the reconstruction threshold on the $\Delta$-regular tree.
+For sufficiently large $\Delta$ and $q \ge \Delta/\log\Delta$, the same algorithm also samples nearly uniform proper $q$-colorings.
+With high probability over the graph, it achieves total variation error $n^{-\omega(1)}$ in time $n^2(\log n)^{O(1)}$.
+
 What can we say about sampling on $\calG(n, d/n)$?
 For sufficiently large $d$ and every fixed integer $q \ge d/\log d$, Galanis and Zhang \cite[Theorem~1.1]{GZ26} gave a randomized algorithm that inserts the edges in a random order and repairs the coloring locally.
 With high probability over $G$, the algorithm runs in expected time at most $n^{8/5}$ and outputs a proper $q$-coloring whose distribution is within $n^{-\omega(1)}$ of the uniform distribution in total variation distance.
