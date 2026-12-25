@@ -6,17 +6,26 @@
 
 \usepackage[foot]{amsaddr}
 
-\title{Zero-freeness and FPTAS for Potts Antiferromagnets on Sparse {Erd\H{o}s}-{R\'{e}nyi} Random Graphs up to Condensation}
-\author{Zhidan Li, Ke Shi, Kuan Yang}
+\title{Zero-freeness and Approximate Counting for Potts Antiferromagnets on Sparse {Erd\H{o}s}-{R\'{e}nyi} Random Graphs under Condensation}
+\author{Zhidan Li, Shuai Shao, Ke Shi, Kuan Yang}
 \address[Zhidan Li]{School of Computer Science, Shanghai Jiao Tong University, Shanghai, China. \textnormal{Email: \url{yueEnTeRnAL@sjtu.edu.cn}}.}
+\address[Shuai Shao]{School of Computer Science and Technology \& Hefei National Laboratory, University of Science and Technology of China, Hefei, China. \textnormal{Email: \url{shao10@ustc.edu.cn}}.}
 \address[Ke Shi]{School of Computer Science and Technology \& Hefei National Laboratory, University of Science and Technology of China, Hefei, China. \textnormal{Email: \url{self.ke.shi@gmail.com}}.}
 \address[Kuan Yang]{School of Computer Science, Shanghai Jiao Tong University, Shanghai, China. \textnormal{Email: \url{kuan.yang@sjtu.edu.cn}}.}
 
 \usepackage{notation}
 
+% Let microtype configure the math fonts before the abstract uses them at a smaller size.
+\makeatletter
+\AtBeginDocument{\check@mathfonts}
+\makeatother
+
 \begin{document}
 
 \begin{abstract}
+    We study deterministic approximate counting for the $q$-state Potts antiferromagnet on sparse Erd\H{o}s-R\'{e}nyi random graphs $\mathcal{G}(n, d/n)$. Fix an integer $q \ge 2$ and a rational edge weight $w \in [0, 1]$, with $q \ge 3$ if $w = 0$. We give a fully polynomial-time approximation scheme (FPTAS) for the partition function with high probability for every fixed $d$ below the condensation threshold $d_{\mathrm{cond}}(q, w)$. In particular, for any fixed $\eta > 0$ and all sufficiently large constants $d$, we obtain an FPTAS for counting proper $q$-colorings whenever $q \ge (1 + \eta)d/(2 \log d)$. This improves the bound $q \ge (2 + \eta)d$ of Li and Yang (2026) by a logarithmic factor.
+
+    Below condensation, with high probability the partition function has no zeros in a fixed complex neighborhood of $[w,1]$. Conversely, strictly above condensation, every fixed neighborhood of this interval contains a zero with high probability. To prove zero-freeness, we normalize by the actual edge count and establish exponential concentration of the overlap in the resulting planted model. Extending the small subgraph conditioning approach for random regular graphs, we show that locally the normalized partition function converges in distribution to a nonvanishing random analytic function determined by short cycles. We bound the number of small connected induced subgraphs of $\mathcal{G}(n, d/n)$ to implement Barvinok's interpolation method in polynomial time. We also obtain zero-freeness and deterministic approximate counting results for the Ising antiferromagnet and the Viana--Bray model.
 \end{abstract}
 
 \maketitle
@@ -37,8 +46,12 @@
 \input{section/polynomial-interpolation.tex}
 \input{section/applications.tex}
 
-\newpage
+\section*{Acknowledgement}
+Zhidan Li thanks Zejia Chen for helpful discussions on the statistical physics and algorithmic aspects of antiferromagnetic Potts models on random regular graphs studied in \cite{CWZ26}.
 
+% \newpage
+% \renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{0pt plus 1pt}
 \bibliographystyle{alpha}
 \bibliography{reference.bib}
 

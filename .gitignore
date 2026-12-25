@@ -3,6 +3,7 @@
 .vscode/
 /tmp/
 /output/
+/AI discussion/
 
 # LaTeX intermediate files (the root manuscript PDF is tracked)
 *.aux
@@ -24,3 +25,4 @@
 # Independent reference manuscript retained locally
 /(Ke Shi) potts-zerofree.tex
 /Zero-freeness and deterministic counting on Erdos-Renyi random graphs.pdf
+

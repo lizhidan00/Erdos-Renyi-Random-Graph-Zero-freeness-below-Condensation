@@ -1,484 +1,387 @@
 % !TEX root = ../random-graph-condensation.tex
 \section{Zero-freeness from Local Moments} \label{sec:zero-freeness}
 
-Fix $q\ge2$, $d>0$ and $0<w<1$ with $d<d_\cond(q,w)$, and let $t\in(-1/(q-1),0)$ be the parameter from \Cref{sec:preparation}.
-In particular, $dt^2<1$.
-We use the fixed graph event $\calE_n$ and the random polynomial
-$Y_n(z)=P_G(z)\id{\calE_n}$ constructed in \Cref{sec:local-moment}.
-All graph probabilities and expectations in this section refer to the original law $\bbP_n=\calG(n,d/n)$, unless another law is specified.
+Fix $q \ge 2$, $0 < w < 1$ and $0 < d < d_\cond(q,w)$ as in \Cref{lem:fixed-graph-truncation-real}.
+Throughout this section, we use the fixed graph event $\calE_n$ and the random polynomial $Y_n(z) = P_G(z) \id{\calE_n}$ constructed in \Cref{sec:local-moment}.
+All graph probabilities and expectations are taken under the \Erdos-\Renyi law $\bbP_n = \calG(n, d/n)$ unless otherwise specified.
 
-The proof has three parts.
-First, we construct a nowhere-zero random holomorphic function from compensated Poisson cycle counts.
-Second, finite-cycle conditional expectations give joint convergence at real parameters by small-subgraph conditioning \cite{Janson1995}.
-The strict positivity of the real limit then proves that $\calE_n$ is typical under the original graph law.
-Finally, local second-moment bounds give analytic tightness, the joint real limits determine the limiting law, and the minimum modulus yields local zero-freeness.
-We prove each of these steps below, without assuming the typicality of $\calE_n$ in the moment or conditioning arguments.
+We briefly describe the three ingredients of the analysis.
+\begin{itemize}
+    \item First, we construct a nowhere-zero random holomorphic function from compensated Poisson cycle counts.
 
-\begin{theorem}[Local zero-freeness and typicality of the fixed truncation]
-\label{thm:local-zero-freeness}
-    Under the assumptions above, $\bbP_n(\calE_n)\to1$.
-    Moreover, there is a fixed $h>0$ such that, for every fixed $0<h'<h$,
+    \item Second, finite-cycle conditional expectations will give joint convergence at real parameters by small-subgraph conditioning which was introduced in \cite{Janson1995} and studied in \cite{BHLLR26,CWZ26} on random regular graphs.
+    The strict positivity of the real limit then proves that $\calE_n$ is typical.
+    
+    \item Finally, local second-moment bounds give analytic tightness, the joint real limits determine the limiting law and the minimum modulus criterion then gives local zero-freeness.
+\end{itemize}
+
+We formalize the main result in this section as the following theorem.
+\begin{theorem}[Local zero-freeness and typicality of the fixed truncation] \label{thm:local-zero-freeness}
+    For $0 < w < 1$ and $0 < d < d_\cond(q,w)$, the event in \eqref{eq:fixed-graph-truncation-event} satisfies
     \[
-        \bbP_n\ab(\calE_n\ \text{and}\
-            P_G(z)\ne0\text{ for every }|z-t|\le h')\longrightarrow1.
+        \bbP_n\ab(\calE_n) \longrightarrow 1.
     \]
-    The constants $h,h'$ are independent of $n$.
+    Moreover, there is a fixed constant $h > 0$ such that for every fixed constant $0 < h' < h$,
+    \[
+        \bbP\ab(\calE_n \land P_G(z) \neq 0 \text{ for every } \abs{z - t} \le h') \longrightarrow 1.
+    \]
 \end{theorem}
 
-We first specify the domain used throughout the proof.
-Let $D_{h_0}$ be the closed disk supplied by \Cref{prop:fixed-graph-complex-truncation}.
+Before proving \Cref{thm:local-zero-freeness}, let us specify the domain in the analysis.
+Let $D_{h_0}$ be the closed disk provided by \Cref{prop:fixed-graph-complex-truncation}.
 Choose
-\begin{equation}\label{eq:zero-free-domain-budget}
-    |t|<r<\min\set{1,d^{-1/2},(q-1)^{-1/3}},\qquad
-    0<h<h_0,\qquad |t|+h<r,
+\begin{equation} \label{eq:zero-free-domain-budget}
+    \abs{t} < r < \min \set{1, d^{-1/2}, (q - 1)^{-1/3}}, \qquad 0 < h < h_0, \qquad \abs{t} + h < r
 \end{equation}
-and, if necessary, decrease $h$ so that $[t-h,t+h]\subset(-1/(q-1),0)$.
-These choices are possible: $dt^2<1$, and $|t|<1/(q-1)$ implies both $|t|<1$ and $(q-1)|t|^3<1$, including when $q=2$.
-Write
+and decrease $h$ so that $[t - h, t + h] \subseteq (-1/(q - 1), 0)$ if necessary.
+We verify here that \eqref{eq:zero-free-domain-budget} is possible under our assumptions.
+In fact, note here that $d t^2 < 1$ and $\abs{t} < 1/(q - 1)$.
+Therefore $\abs{t} < 1$ and $(q - 1)\abs{t}^3 < 1$.
+
+For convenience, write
 \[
-    \Omega=\set{z:|z-t|<h},\qquad I=(t-h,t+h),\qquad
-    \vartheta=dr^2<1,\qquad \kappa=(q-1)r^3<1.
+    \Omega \defeq \set{z \;:\; \abs{z - t} < h}, \qquad I = (t - h, t + h), \qquad \vartheta = dr^2 < 1,\qquad \kappa = (q - 1) r^3 < 1.
 \]
-The event $\calE_n$ remains the same when this analytic domain is reduced.
-All logarithms in $a(z)$ retain the branch specified in \eqref{eq:local-moment-parameters}.
+In addition, the graph event $\calE_n$ remains the same when this analytic domain is reduced and we declare here that all logarithms in $a(z)$ retain the branch specified in \eqref{eq:local-moment-parameters}.
 
 \subsection{The compensated Poisson cycle limit}
-
-On an auxiliary probability space with law $\bbP_{\rm cyc}$, let
-$C_\iota$, $\iota\ge3$, be independent Poisson variables with means
-$\mu_\iota=d^\iota/(2\iota)$.
-Recall $\delta_\iota(z)=(q-1)z^\iota$, and define the compensated finite products
-\begin{equation}\label{eq:finite-compensated-cycle-product}
-    W_L(z)\defeq a(z)\prod_{\iota=3}^L
-           (1+\delta_\iota(z))^{C_\iota}
-           \exp(-\mu_\iota\delta_\iota(z)),\qquad L\ge3.
+We define an auxiliary probability law $\bbP_\cyc$ as follows.
+Let $(C_\iota)_{\iota \ge 3}$ be independent Poisson variables with means $\mu_\iota = d^\iota/(2\iota)$.
+Recall $\delta_\iota(z) = (q - 1) z^\iota$.
+Define the compensated finite products
+\begin{equation} \label{eq:finite-compensated-cycle-product}
+    \forall L \ge 3, \quad W_L(z) \defeq a(z) \prod_{\iota = 3}^L \ab(1 + \delta_\iota(z))^{C_\iota} \exp\ab(-\mu_\iota\delta_\iota(z)).
 \end{equation}
-For $x\in I$, also put
+Additionally, define the function $S_L$ on $I$ as
 \[
-    S_L(x)=\sum_{\iota=3}^L\mu_\iota\delta_\iota(x)^2,
-    \qquad S_\infty(x)=\sum_{\iota\ge3}\mu_\iota\delta_\iota(x)^2.
+    S_L(x) \defeq \sum_{\iota = 3}^L \mu_\iota \delta_\iota(x)^2
+\]
+and we use $S_\infty$ to denote
+\[
+    S_\infty(x) = \sum_{\iota \ge 3} \mu_\iota \delta_\iota(x)^2.
 \]
 
-\begin{lemma}[The analytic cycle limit]\label{lem:analytic-cycle-limit}
-    Almost surely, $W_L$ converges uniformly on $\overline\Omega$ to
-    \begin{equation}\label{eq:analytic-cycle-limit}
-    \begin{aligned}
-        W(z)=a(z)\exp\Bigg\{&
-          \sum_{\iota\ge3}(C_\iota-\mu_\iota)\delta_\iota(z)\\
-          &+\sum_{\iota\ge3}C_\iota
-             \big[\log(1+\delta_\iota(z))-\delta_\iota(z)\big]\Bigg\}.
-    \end{aligned}
+We mark here that by the definition of $a(z)$ in \eqref{eq:local-moment-parameters}, we can also write the deterministic factor in $W_L$ as
+\[
+    a(z)\exp\ab(-\sum_{\iota = 3}^L \mu_\iota \delta_\iota(z)) = \exp\ab(-\frac{q - 1}{2} \ab(\log(1 - dz) + \sum_{\iota = 1}^L \frac{(dz)^\iota}{\iota})).
+\]
+We retain the closed analytic expression for $a(z)$. The infinite series $\sum \mu_\iota \delta_\iota(z)$ need not converge. In particular, we assume that $d \abs{z}^2 < 1$ instead of $d \abs{z} < 1$ in the following analytic-limit lemma and its proof.
+\begin{lemma}[The analytic cycle limit] \label{lem:analytic-cycle-limit}
+    Almost surely, $W_L$ converges uniformly on $\overline \Omega$ to
+    \begin{equation} \label{eq:analytic-cycle-limit}
+        W(z) = a(z)\exp\ab(\sum_{\iota \ge 3}(C_\iota - \mu_\iota) \delta_\iota(z) + \sum_{\iota \ge 3} C_\iota \ab(\log(1 + \delta_\iota(z)) - \delta_\iota(z))).
     \end{equation}
-    The two series converge absolutely and uniformly there.
-    The function $W$ is holomorphic and nowhere zero on $\Omega$, and $W(x)>0$ for every $x\in I$, almost surely.
-    For each fixed $x\in I$, convergence also holds in $L^2(\bbP_{\rm cyc})$, with
-    \begin{equation}\label{eq:cycle-product-L2}
+    Moreover, the two series converge absolutely and uniformly there.
+    The function $W$ is holomorphic and nowhere zero on $\Omega$, and $W(x) > 0$ for every $x \in I$ almost surely.
+    In addition, for each fixed $x \in I$, convergence also holds in $L^2(\bbP_\cyc)$ with
+    \begin{equation} \label{eq:cycle-product-L2}
     \begin{aligned}
-        \E[\bbP_{\rm cyc}]{W(x)}&=a(x),\qquad
-        \E[\bbP_{\rm cyc}]{W(x)^2}=a(x)^2\e^{S_\infty(x)},\\
-        \E[\bbP_{\rm cyc}]{|W(x)-W_L(x)|^2}
-            &=a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big).
+        \E[\bbP_\cyc]{W(x)} &= a(x), \\
+        \E[\bbP_\cyc]{W(x)^2} &= a(x)^2 \e^{S_\infty(x)},\\
+        \E[\bbP_\cyc]{\abs{W(x)-W_L(x)}^2} &= a(x)^2 \ab(\e^{S_\infty(x)} - \e^{S_L(x)}).
     \end{aligned}
     \end{equation}
 \end{lemma}
 \begin{proof}
-    For every $z\in\overline\Omega$ and $\iota\ge3$,
-    $|\delta_\iota(z)|\le(q-1)r^\iota\le\kappa<1$.
-    Thus $\log(1+\delta_\iota(z))$ is defined by its convergent power series, and
+    By the definition of $\delta_\iota(z)$, for every $z \in \overline \Omega$ and $\iota \ge 3$, $\abs{\delta_\iota(z)} \le (q - 1) r^\iota \le \kappa < 1$.
+    Thus $\log(1 + \delta_\iota(z))$ is defined by its convergent power series and
     \[
-        |\log(1+u)-u|\le\frac{|u|^2}{2(1-\kappa)}
-        \qquad(|u|\le\kappa).
+        \forall \abs{u} \le \kappa, \quad \abs{\log(1 + u) - u} \le \frac{\abs{u}^2}{2(1 - \kappa)}.
     \]
-    Using $\E|C_\iota-\mu_\iota|\le\sqrt{\mu_\iota}$ and $\E C_\iota=\mu_\iota$ gives
-    \begin{equation}\label{eq:cycle-series-absolute-bounds}
+    Using $\E{\abs{C_\iota - \mu_\iota}} \le \sqrt{\mu_\iota}$ and $\E{C_\iota} = \mu_\iota$, we have
+    \begin{equation} \label{eq:cycle-series-absolute-bounds}
     \begin{aligned}
-        \sum_{\iota\ge3}\E[\bbP_{\rm cyc}]{|C_\iota-\mu_\iota|}
-                   \sup_{\overline\Omega}|\delta_\iota|
-        &\le(q-1)\sum_{\iota\ge3}
-                      \frac{(\sqrt d\,r)^\iota}{\sqrt{2\iota}}<\infty,\\
-        \sum_{\iota\ge3}\E[\bbP_{\rm cyc}]{C_\iota}
-                   \sup_{\overline\Omega}|\log(1+\delta_\iota)-\delta_\iota|
-        &\le\frac{(q-1)^2}{4(1-\kappa)}
-                      \sum_{\iota\ge3}\frac{\vartheta^\iota}{\iota}<\infty.
+        \sum_{\iota \ge 3}\E[\bbP_\cyc]{\abs{C_\iota - \mu_\iota}} \sup_{\overline \Omega} \abs{\delta_\iota} &\le (q - 1) \sum_{\iota \ge 3} \frac{(\sqrt{d} r)^\iota}{\sqrt{2\iota}} < \infty, \\
+        \sum_{\iota \ge 3} \E[\bbP_\cyc]{C_\iota} \sup_{\overline \Omega} \abs{\log(1 + \delta_\iota) - \delta_\iota} &\le \frac{(q - 1)^2}{4(1 - \kappa)} \sum_{\iota \ge 3} \frac{\vartheta^\iota}{\iota} < \infty.
     \end{aligned}
     \end{equation}
     Tonelli's theorem implies that both sums of absolute supremum norms are finite almost surely.
-    Their sums are therefore holomorphic on $\Omega$, and exponentiating proves uniform convergence of \eqref{eq:finite-compensated-cycle-product} to \eqref{eq:analytic-cycle-limit}.
-    Since $a$ is nowhere zero, the same holds for $W$.
-    On $I$, $a(x)>0$, $1+\delta_\iota(x)>0$, and every term in the limiting exponent is real and finite; hence $W(x)>0$.
-    On the exceptional null set define $W=a$.
-    As a locally uniform limit of measurable random holomorphic functions, $W$ is a random element of the space of holomorphic functions.
+    By \Cref{thm:prelim-holomorphic-limits}, their sums are holomorphic on $\Omega$ and exponentiating proves uniform convergence of \eqref{eq:finite-compensated-cycle-product} to \eqref{eq:analytic-cycle-limit}.
+    Note that on the interval $I$, $a(x) > 0, 1 + \delta_\iota(x) > 0$ and every term in the limiting exponent is real and finite.
+    Then $W(x) > 0$ on $I$ as well with the convention $W = a$ on the exceptional null set.
+    Note that $W$ is a locally uniform limit of measurable random holomorphic functions.
+    Then $W$ is also a random element of the space of holomorphic functions.
 
-    For fixed $x\in I$, the Poisson generating function gives
+    Now we do some calculations under $\bbP_\cyc$.
+    For every fixed $x \in I$, the Poisson generating function gives
     \[
     \begin{aligned}
-        \E[\bbP_{\rm cyc}]{(1+\delta_\iota(x))^{C_\iota}
-                             \e^{-\mu_\iota\delta_\iota(x)}}&=1,\\
-        \E[\bbP_{\rm cyc}]{(1+\delta_\iota(x))^{2C_\iota}
-                             \e^{-2\mu_\iota\delta_\iota(x)}}
-                      &=\e^{\mu_\iota\delta_\iota(x)^2}.
+        \E[\bbP_\cyc]{\ab(1 + \delta_\iota(x))^{C_\iota} \e^{-\mu_\iota \delta_\iota(x)}} &= 1, \\
+        \E[\bbP_\cyc]{\ab(1 + \delta_\iota(x))^{2C_\iota} \e^{-2\mu_\iota \delta_\iota(x)}} &= \e^{\mu_\iota \delta_\iota(x)^2}.
     \end{aligned}
     \]
-    Independence shows that $(W_L(x))_L$ is a martingale in the increasing cycle sigma-fields, with mean $a(x)$ and second moment $a(x)^2\e^{S_L(x)}$.
-    For $M\ge L$, its increments are orthogonal to $W_L(x)$, so
+    Independence gives that $(W_L(x))_L$ is a martingale in the increasing cycle $\sigma$-fields with mean $a(x)$ and second moment $a(x)^2 \e^{S_L(x)}$.
+    For $M \ge L$, its increments are orthogonal to $W_L(x)$ and therefore
     \[
-        \E[\bbP_{\rm cyc}]{|W_M(x)-W_L(x)|^2}
-        =a(x)^2\big(\e^{S_M(x)}-\e^{S_L(x)}\big).
+        \E[\bbP_\cyc]{\abs{W_M(x) - W_L(x)}^2} = a(x)^2 \ab(\e^{S_M(x)} - \e^{S_L(x)}).
     \]
-    Since $S_\infty(x)<\infty$, this sequence is Cauchy in $L^2$.
-    Its $L^2$ limit agrees with its already established almost sure limit $W(x)$, proving \eqref{eq:cycle-product-L2}.
-    Notice that strict positivity of the limit follows from the convergent logarithm, not merely from positivity of the finite martingale.
+    By definition, $S_\infty(x) < \infty$ at every $x \in I$.
+    Thus this sequence is Cauchy in $L^2$ and its $L^2$ limit agrees with its already established almost sure limit $W(x)$, proving \eqref{eq:cycle-product-L2}.
 \end{proof}
 
-By the definition of $a(z)$ in \eqref{eq:local-moment-parameters}, the deterministic factor in $W_L$ can also be written as
-\[
-    a(z)\exp\ab(-\sum_{\iota=3}^L\mu_\iota\delta_\iota(z))
-    =\exp\ab(-\frac{q-1}{2}
-       \Big[\log(1-dz)+\sum_{\iota=1}^L\frac{(dz)^\iota}{\iota}\Big]).
-\]
-We retain the closed analytic expression for $a(z)$: the infinite series
-$\sum\mu_\iota\delta_\iota(z)$ need not converge on our domain.
-In particular, the proof assumes $d|z|^2<1$, not $d|z|<1$.
-
 \subsection{Small-subgraph conditioning on the real interval}
-
-For $x\in I$, let
+For $x \in I$, let
 \[
-    b_n(x)\defeq\E[\bbP_n]{Y_n(x)}.
+    b_n(x) \defeq \E[\bbP_n]{Y_n(x)}.
 \]
-By \Cref{cor:fixed-truncation-moments},
-\begin{equation}\label{eq:real-SSC-moment-inputs}
-    b_n(x)\longrightarrow a(x)>0,\qquad
-    \frac{b_n(x)}{a_n(x)}\longrightarrow1,\qquad
-    \E[\bbP_n]{Y_n(x)^2}\longrightarrow a(x)^2\e^{S_\infty(x)}.
+Then by \Cref{cor:fixed-truncation-moments}, the following properties hold for $b_n$:
+\begin{equation} \label{eq:real-SSC-moment-inputs}
+    b_n(x) \longrightarrow a(x) > 0, \qquad \frac{b_n(x)}{a_n(x)} \longrightarrow 1, \qquad \E[\bbP_n]{Y_n(x)^2} \longrightarrow a(x)^2 \e^{S_\infty(x)}.
 \end{equation}
-Moreover, $Y_n(x)\ge0$ because $x$ is in the strictly positive-weight interval.
-For all sufficiently large $n$, define the $Y$-weighted graph law
-\begin{equation}\label{eq:Y-weighted-law}
-    \frac{\d\bbQ^Y_{n,x}}{\d\bbP_n}(G)=\frac{Y_n(x)}{b_n(x)}.
-\end{equation}
-This law differs from both planted laws in \Cref{sec:local-moment}.
-Its existence uses only $b_n(x)>0$; it does not require $\bbP_n(\calE_n)\to1$.
+Moreover, $Y_n(x) \ge 0$ by definition of $P_G(x)$ on the interval $I$.
 
-\begin{lemma}[Ordinary and weighted cycle counts]\label{lem:SSC-cycle-laws}
-    Fix $L\ge3$ and let $X^{(L)}_n=(X_3,\ldots,X_L)$.
-    Under $\bbP_n$, this vector converges in distribution to independent Poisson variables of means $\mu_3,\ldots,\mu_L$.
-    For each fixed $x\in I$, under $\bbQ^Y_{n,x}$ it converges to independent Poisson variables of means
+For all sufficiently large $n$, define the $Y$-weighted graph law
+\begin{equation} \label{eq:Y-weighted-law}
+    \frac{\d\bbQ^Y_{n,x}}{\d\bbP_n}(G) = \frac{Y_n(x)}{b_n(x)}.
+\end{equation}
+The following lemma shows that the cycle counts of fixed lengths converge to Poisson variables.
+\begin{lemma}[Ordinary and weighted cycle counts] \label{lem:SSC-cycle-laws}
+    Fix $L \ge 3$ and let $X^{(L)}_n = (X_3, \ldots, X_L)$.
+    Under $\bbP_n$, for every fixed $d>0$ this vector converges in distribution to independent Poisson variables of means $\mu_3, \ldots, \mu_L$.
+    For each fixed $x \in I$, under $\bbQ^Y_{n, x}$, it converges to independent Poisson variables of means
     \[
-        \lambda_\iota(x)=\mu_\iota(1+\delta_\iota(x)),\qquad 3\le\iota\le L.
+        \forall 3 \le \iota \le L, \quad \lambda_\iota(x) \defeq \mu_\iota \ab(1 + \delta_\iota(x)).
     \]
 \end{lemma}
 \begin{proof}
-    Under $\bbP_n$, expand any fixed factorial moment as a sum over ordered lists of distinct cycles of each prescribed length.
-    With $s=\sum_{\iota=3}^L\iota k_\iota$, the vertex-disjoint lists contribute
+    Under the graph law $\bbP_n$, we expand any fixed factorial moment as a sum over ordered lists of distinct cycles of each prescribed length.
+    Write $s = \sum_{\iota = 3}^L \iota k_\iota$.
+    The vertex-disjoint lists contribute
     \[
-        \frac{(n)_s}{\prod_{\iota=3}^L(2\iota)^{k_\iota}}
-              \ab(\frac dn)^s
-        \longrightarrow\prod_{\iota=3}^L\mu_\iota^{k_\iota}.
+        \frac{(n)_s}{\prod_{\iota = 3}^L (2\iota)^{k_\iota}} \ab(\frac{d}{n})^s \longrightarrow \prod_{\iota = 3}^L \mu_\iota^{k_\iota}.
     \]
-    An intersecting list has a union with $e\ge v+1$, by the argument in Step~5 of \Cref{lem:Erdos-Renyi-local-moments}; its total contribution is $O(n^{v-e})=O(n^{-1})$.
-    There are finitely many union shapes at fixed factorial order.
-    Thus all joint factorial moments have the asserted limits.
-    Under \eqref{eq:Y-weighted-law}, \Cref{cor:fixed-truncation-moments} and $b_n(x)/a_n(x)\to1$ give
+    By the argument of \Cref{lem:Erdos-Renyi-local-moments}, an intersecting list has a union with $e \ge v + 1$ and the total contribution of all lists of that shape is $O(n^{v - e}) = O(n^{-1})$.
+    There are finitely many union shapes at fixed factorial order and thus all joint factorial moments have the asserted limits.
+    Under \eqref{eq:Y-weighted-law}, \Cref{cor:fixed-truncation-moments} and $b_n(x)/a_n(x) \to 1$ give
     \[
-        \E[\bbQ^Y_{n,x}]{\prod_{\iota=3}^L(X_\iota)_{k_\iota}}
-        \longrightarrow\prod_{\iota=3}^L\lambda_\iota(x)^{k_\iota}.
+        \E[\bbQ_{n, x}^Y]{\prod_{\iota = 3}^L (X_\iota)_{k_\iota}} \longrightarrow \prod_{\iota = 3}^L \lambda_\iota(x)^{k_\iota}.
     \]
 
     For completeness, we justify the factorial-moment criterion in both applications.
-    Write $\mathbb N_0=\set{0,1,2,\ldots}$.
-    Suppose $Z_n\in\mathbb N_0^k$ has joint factorial moments converging to $\prod_{j=1}^k\lambda_j^{m_j}$ for all non-negative multi-indices $m$.
-    Its bounded first moments give tightness.
-    Put $T_n=\sum_jZ_{n,j}$ and use the identity
+    Suppose $Z_n \in \mathbb N^k$ has joint factorial moments converging to $\prod_{j = 1}^k \lambda_j^{m_j}$ for all non-negative multi-indices $m$.
+    Tightness follows from the boundedness of the first moments of $Z_n$.
+    Set $T_n = \sum_j Z_{n, j}$ and use the following identity
     \[
-        (T_n)_p=\sum_{m_1+\cdots+m_k=p}
-                    \frac{p!}{m_1!\cdots m_k!}
-                    \prod_{j=1}^k(Z_{n,j})_{m_j}.
+        (T_n)_p = \sum_{m_1 + \cdots + m_k = p} \frac{p!}{m_1! \cdots m_k!} \prod_{j = 1}^k \ab(Z_{n, j})_{m_j}.
     \]
-    Since every ordinary power is a finite linear combination of falling factorials, $\sup_n\E{T_n^p}<\infty$ for each fixed $p$.
-    A factorial monomial of total degree $p$ is bounded by $T_n^p$; the bound on $\E T_n^{2p}$ therefore makes that monomial uniformly integrable.
-    Each subsequential limit $Z$ consequently inherits all the prescribed factorial moments.
-    For $s_j\ge0$, Tonelli's theorem and the binomial expansion at integer values give
+    Since every ordinary power is a finite linear combination of falling factorials, $\sup_n \E{T_n^p} < \infty$ for every fixed non-negative integer $p$.
+    Every factorial monomial of total degree $p$ is bounded by $T_n^p$ and therefore the uniform bound on $\E{T_n^{2p}}$ implies uniform integrability of these monomials.
+    Consequently, each subsequential limit $Z$ inherits all the prescribed factorial moments.
+    For $s_j \ge 0$, by Tonelli's theorem and binomial expansion at integer values,
     \[
-        \E{\prod_{j=1}^k(1+s_j)^{Z_j}}
-        =\sum_{m\in\mathbb N_0^k}\prod_{j=1}^k
-                 \frac{\lambda_j^{m_j}s_j^{m_j}}{m_j!}
-        =\exp\ab(\sum_{j=1}^k\lambda_js_j).
+        \E{\prod_{j = 1}^k (1 + s_j)^{Z_j}} = \sum_{m \in \mathbb N^k} \prod_{j = 1}^k \frac{\lambda_j^{m_j} s_j^{m_j}}{m_j!} = \exp\ab(\sum_{j = 1}^k \lambda_j s_j).
     \]
-    Taking all $s_j=1$ shows $\E{2^{\sum_jZ_j}}<\infty$.
-    Hence the signed binomial expansion for $s_j=z_j-1$, $0\le z_j\le1$, is also absolutely integrable, and
+    With the choice $s_j = 1$ for every $j$, $\E{2^{\sum_j Z_j}} < \infty$.
+    Then for $s_j = z_j - 1$ where $z_j \in [0, 1]$, the signed binomial expansion is absolutely integrable and
     \[
-        \E{\prod_{j=1}^kz_j^{Z_j}}
-        =\exp\ab(\sum_{j=1}^k\lambda_j(z_j-1)).
+        \E{\prod_{j = 1}^k z_j^{Z_j}} = \exp\ab(\sum_{j = 1}^k \lambda_j (z_j - 1)).
     \]
-    This generating function uniquely determines the independent Poisson law.
-    Every subsequential limit is therefore that law, proving the criterion and both assertions.
+    This probability generating function uniquely determines the joint law of independent Poisson variables, so every subsequential limit has this law.
+    Hence we conclude the lemma.
 \end{proof}
 
-\begin{lemma}[Finite-cycle projections and joint real limits]
-\label{lem:SSC-real-joint-limit}
-    Let $\calF_{n,L}=\sigma(X_3,\ldots,X_L)$ and
-    $M_{n,L}(x)=\E[\bbP_n]{Y_n(x)\mid\calF_{n,L}}$.
-    For each fixed $x\in I$,
-    \begin{equation}\label{eq:SSC-projection-residual}
-        \limsup_{n\to\infty}\E[\bbP_n]{|Y_n(x)-M_{n,L}(x)|^2}
-        \le a(x)^2\big(\e^{S_\infty(x)}-\e^{S_L(x)}\big).
+Next we consider the limits of the finite-cycle projections.
+\begin{lemma} \label{lem:SSC-real-joint-limit}
+    Denote by $\calF_{n, L} \defeq \sigma(X_3, \ldots, X_L)$ the $\sigma$-algebra generated by $X_3, \ldots, X_L$ and define
+    \[
+        M_{n, L}(x) \defeq \E[\bbP_n]{Y_n(x) \mid \calF_{n, L}}.
+    \]
+    For each fixed $x \in I$,
+    \begin{equation} \label{eq:SSC-projection-residual}
+        \limsup_{n \to \infty} \E[\bbP_n]{\abs{Y_n(x) - M_{n,L}(x)}^2} \le a(x)^2 \ab(\e^{S_\infty(x)}-\e^{S_L(x)}).
     \end{equation}
-    For every fixed list $x_1,\ldots,x_k\in I$,
-    \begin{equation}\label{eq:SSC-real-joint-limit}
-        (Y_n(x_1),\ldots,Y_n(x_k))
-        \dlimit (W(x_1),\ldots,W(x_k)).
+    Moreover, for every fixed list $x_1, \ldots, x_k \in I$,
+    \begin{equation} \label{eq:SSC-real-joint-limit}
+        (Y_n(x_1), \ldots, Y_n(x_k)) \dlimit (W(x_1), \ldots, W(x_k))
     \end{equation}
-    All coordinates on the right are defined using the same Poisson cycle variables.
+    where the limits on the right are defined using the same Poisson cycle variables.
 \end{lemma}
 \begin{proof}
-    For a count vector $c\in\mathbb N_0^{L-2}$, write
+    Fix $L \ge 3$ and $x \in I$.
+    We first compute the conditional mean of $Y_n(x)$ when the number of cycles of each length from $3$ to $L$ is prescribed.
+    For $c = (c_3, \ldots, c_L) \in \mathbb N^{L - 2}$, let
     \[
-        p_n(c)=\bbP_n(X^{(L)}_n=c),\qquad
-        r_{n,x}(c)=\bbQ^Y_{n,x}(X^{(L)}_n=c).
+        A_{n, c} \defeq \set{X_n^{(L)} = c} = \bigcap_{\iota = 3}^L \set{X_\iota = c_\iota}, \qquad p_n(c) \defeq \bbP_n(A_{n, c}), \qquad r_{n, x}(c) \defeq \bbQ^Y_{n, x}(A_{n, c}).
     \]
-    The preceding lemma gives, for every fixed $c$,
+    Whenever $p_n(c) > 0$, by \eqref{eq:Y-weighted-law}, on the event $A_{n, c}$ we have
+    \begin{equation} \label{eq:SSC-conditional-mean-cell}
+        M_{n, L}(x) = \E[\bbP_n]{Y_n(x) \mid A_{n, c}} = \frac{\E[\bbP_n]{Y_n(x) \id{A_{n, c}}}}{p_n(c)} = b_n(x)\frac{r_{n, x}(c)}{p_n(c)}.
+    \end{equation}
+    Then by \Cref{lem:SSC-cycle-laws}, for every fixed vector $c$,
     \[
     \begin{aligned}
-        p_n(c)&\longrightarrow p(c)=\prod_{\iota=3}^L
-                       \e^{-\mu_\iota}\frac{\mu_\iota^{c_\iota}}{c_\iota!}>0,\\
-        r_{n,x}(c)&\longrightarrow r_x(c)=\prod_{\iota=3}^L
-                       \e^{-\lambda_\iota(x)}
-                       \frac{\lambda_\iota(x)^{c_\iota}}{c_\iota!}.
+        p_n(c) &\longrightarrow p(c) = \prod_{\iota = 3}^L \e^{-\mu_\iota} \frac{\mu_\iota^{c_\iota}}{c_\iota!}, \\
+        r_{n, x}(c) &\longrightarrow r_x(c) = \prod_{\iota = 3}^L \e^{-\lambda_\iota(x)} \frac{\lambda_\iota(x)^{c_\iota}}{c_\iota!}.
     \end{aligned}
     \]
-    Here convergence of probabilities follows from weak convergence on the discrete integer lattice.
-    On a cell of positive probability,
-    \begin{equation}\label{eq:SSC-conditional-mean-cell}
-        M_{n,L}(x)=b_n(x)\frac{r_{n,x}(c)}{p_n(c)}
-        \quad\text{when }X^{(L)}_n=c.
-    \end{equation}
-    For each fixed cell this tends to
+    In particular, note that for each fixed $c$, $p(c) > 0$ and therefore $p_n(c) > 0$ for all sufficiently large $n$.
+    Dividing the two Poisson masses for a single length $\iota$ and using $\lambda_\iota(x) = \mu_\iota(1 + \delta_\iota(x))$, we obtain
     \[
-        a(x)\frac{r_x(c)}{p(c)}
-        =a(x)\prod_{\iota=3}^L
-                    (1+\delta_\iota(x))^{c_\iota}
-                    \e^{-\mu_\iota\delta_\iota(x)}.
+        \frac{\e^{-\lambda_\iota(x)} \lambda_\iota(x)^{c_\iota}/c_\iota!}{\e^{-\mu_\iota} \mu_\iota^{c_\iota}/c_\iota!} = \e^{\mu_\iota - \lambda_\iota(x)}\ab(\frac{\lambda_\iota(x)}{\mu_\iota})^{c_\iota} = (1 + \delta_\iota(x))^{c_\iota} \e^{-\mu_\iota \delta_\iota(x)}.
     \]
+    Multiplying over the lengths and using $b_n(x) \to a(x)$ from \eqref{eq:real-SSC-moment-inputs} gives that
+    \[
+        \E[\bbP_n]{Y_n(x) \mid A_{n, c}} \longrightarrow a(x) \frac{r_x(c)}{p(c)} = a(x)\prod_{\iota = 3}^L (1 + \delta_\iota(x))^{c_\iota} \e^{-\mu_\iota \delta_\iota(x)}.
+    \]
+    This is exactly $W_L(x)$ in \eqref{eq:finite-compensated-cycle-product} when $(C_3, \ldots, C_L)$ is prescribed as $c$.
 
-    To control the projected second moment without interchanging an infinite sum and a limit, fix a finite set $F\subset\mathbb N_0^{L-2}$.
-    For large $n$ all $p_n(c)$, $c\in F$, are positive, and
+    To control the projected second moment without interchanging an infinite sum and a limit, fix a finite set $F \subset \mathbb N^{L - 2}$.
+    For all sufficiently large $n$, all $p_n(c)$ are positive for every $c \in F$ and
     \[
-        \E[\bbP_n]{M_{n,L}(x)^2}
-        \ge b_n(x)^2\sum_{c\in F}\frac{r_{n,x}(c)^2}{p_n(c)}.
+        \E[\bbP_n]{M_{n, L}(x)^2} \ge b_n(x)^2 \sum_{c \in F} \frac{r_{n, x}(c)^2}{p_n(c)}.
     \]
-    First take $n\to\infty$, and then exhaust the count space by finite sets $F$.
-    This proves
-    \begin{equation}\label{eq:SSC-projected-second-moment}
-        \liminf_{n\to\infty}\E[\bbP_n]{M_{n,L}(x)^2}
-        \ge a(x)^2\sum_c\frac{r_x(c)^2}{p(c)}
-        =a(x)^2\e^{S_L(x)}.
+    We first take $n \to \infty$, exhaust the count space by finite sets $F$ and then prove that
+    \begin{equation} \label{eq:SSC-projected-second-moment}
+        \liminf_{n \to \infty} \E[\bbP_n]{M_{n, L}(x)^2} \ge a(x)^2 \sum_c \frac{r_x(c)^2}{p(c)} = a(x)^2 \e^{S_L(x)}.
     \end{equation}
     For the final identity, each independent coordinate contributes
     \[
-        \sum_{j\ge0}
-        \frac{(\e^{-\mu(1+\delta)}[\mu(1+\delta)]^j/j!)^2}
-             {\e^{-\mu}\mu^j/j!}
-        =\e^{-2\mu(1+\delta)+\mu}\exp\ab(\mu(1+\delta)^2)
-        =\e^{\mu\delta^2}.
+        \sum_{j \ge 0} \frac{(\e^{-\mu(1 + \delta)} (\mu(1 + \delta))^j/j!)^2}{\e^{-\mu} \mu^j/j!} = \e^{-2\mu(1 + \delta) + \mu}\exp\ab(\mu(1 + \delta)^2) = \e^{\mu\delta^2}.
     \]
-    Conditional expectation is an orthogonal projection in $L^2(\bbP_n)$, so
+    Observe that conditional expectation is an orthogonal projection in $L^2(\bbP_n)$.
+    Then
     \[
-        \E{|Y_n(x)-M_{n,L}(x)|^2}
-        =\E{Y_n(x)^2}-\E{M_{n,L}(x)^2}.
+        \E{\abs{Y_n(x) - M_{n, L}(x)}^2} = \E{Y_n(x)^2} - \E{M_{n, L}(x)^2}.
     \]
     Together with \eqref{eq:real-SSC-moment-inputs} and \eqref{eq:SSC-projected-second-moment}, this gives \eqref{eq:SSC-projection-residual}.
 
-    Next fix $L$ and $x_1,\ldots,x_k\in I$.
+    Next fix $L$ and $x_1, \ldots, x_k \in I$.
     On every finite count set, \eqref{eq:SSC-conditional-mean-cell} converges simultaneously at these $k$ real parameters.
     Since $X_n^{(L)}$ is tight under $\bbP_n$, testing against a bounded continuous function and restricting first to a finite count set of arbitrarily large probability gives
-    \begin{equation}\label{eq:SSC-projected-joint-limit}
-        (M_{n,L}(x_j))_{j=1}^k
-        \dlimit (W_L(x_j))_{j=1}^k.
+    \begin{equation} \label{eq:SSC-projected-joint-limit}
+        \ab(M_{n, L}(x_j))_{j = 1}^k \dlimit \ab(W_L(x_j))_{j = 1}^k
     \end{equation}
-    The limit uses the same count vector $(C_3,\ldots,C_L)$ in every coordinate.
-    No bound on the conditional means outside the finite set is needed for this bounded test.
+    where the limit uses the same count vector $(C_3, \ldots, C_L)$ in every coordinate.
 
-    Put $D_L(x)=a(x)^2(\e^{S_\infty(x)}-\e^{S_L(x)})$.
-    The expected squared Euclidean error between the two vectors on the left of \eqref{eq:SSC-real-joint-limit} and \eqref{eq:SSC-projected-joint-limit} has limsup at most $\sum_{j=1}^kD_L(x_j)$.
-    By \eqref{eq:cycle-product-L2}, the corresponding error between $(W_L(x_j))_j$ and $(W(x_j))_j$ equals that sum.
-    Thus for every bounded $1$-Lipschitz test function $f$ on $\mathbb R^k$,
+    Set $D_L(x) = a(x)^2 (\e^{S_\infty(x)} - \e^{S_L(x)})$.
+    It is easy to verify that the expected squared Euclidean error between the two vectors on the left of \eqref{eq:SSC-real-joint-limit} and \eqref{eq:SSC-projected-joint-limit} has $\limsup$ at most $\sum_{j = 1}^k D_L(x_j)$, and by \eqref{eq:cycle-product-L2}, the corresponding error between $(W_L(x_j))_j$ and $(W(x_j))_j$ equals that sum.
+    Then for every bounded $1$-Lipschitz function $f$ on $\mathbb R^k$,
     \[
-        \limsup_{n\to\infty}
-        \abs{\E[\bbP_n]{f((Y_n(x_j))_j)}
-              -\E[\bbP_{\rm cyc}]{f((W(x_j))_j)}}
-        \le2\ab(\sum_{j=1}^kD_L(x_j))^{1/2}.
+        \limsup_{n \to \infty} \abs{\E[\bbP_n]{f((Y_n(x_j))_j)} - \E[\bbP_\cyc]{f((W(x_j))_j)}} \le 2\ab(\sum_{j = 1}^k D_L(x_j))^{1/2}.
     \]
-    Finally $D_L(x)\to0$ as $L\to\infty$.
-    An explicit bound, valid for $x\in I$, is
-    \begin{equation}\label{eq:SSC-cycle-tail-budget}
-        S_\infty(x)-S_L(x)
-        \le\frac{(q-1)^2\vartheta^{L+1}}{2(L+1)(1-\vartheta)},
-        \qquad
-        D_L(x)\le a(x)^2\e^{S_\infty(x)}
-                         (S_\infty(x)-S_L(x)).
-    \end{equation}
-    Letting $L\to\infty$ proves the joint convergence.
-    The order of limits is fixed: first $n\to\infty$ at each fixed cycle cutoff $L$, then $L\to\infty$.
+    As $L$ goes to $\infty$, $D_L(x)$ tends to $0$.
+    Explicitly, for every $x \in I$,
+    \[
+        S_\infty(x) - S_L(x) \le \frac{(q - 1)^2 \vartheta^{L + 1}}{2(L + 1)(1 - \vartheta)}, \qquad D_L(x) \le a(x)^2 \e^{S_\infty(x)} \ab(S_\infty(x) - S_L(x)).
+    \]
+    Letting $L \to \infty$, we conclude the joint convergence.
 \end{proof}
 
-\begin{corollary}[The truncation event is typical under the original graph law]
-\label{cor:truncation-event-typical}
-    The fixed event from \eqref{eq:fixed-graph-truncation-event} satisfies
+As a corollary, we are ready to show that the graph event in the preceding section is typical under the original graph law.
+\begin{corollary} \label{cor:truncation-event-typical}
+    The graph event defined in \eqref{eq:fixed-graph-truncation-event} satisfies
     \[
-        \bbP_n(\calE_n^c)\longrightarrow0.
+        \bbP_n\ab(\calE_n^c) \longrightarrow 0.
     \]
 \end{corollary}
 \begin{proof}
-    Taking $x=t$ in \Cref{lem:SSC-real-joint-limit} gives $Y_n(t)\dlimit W(t)$, and \Cref{lem:analytic-cycle-limit} gives $W(t)>0$ almost surely.
-    Every edge weight at $t$ is strictly positive, so $P_G(t)>0$ on every graph and
+    By \Cref{lem:SSC-real-joint-limit} with $x = t$, $Y_n(t) \dlimit W(t)$ and by \Cref{lem:analytic-cycle-limit}, $W(t) > 0$ almost surely.
+    Observe that $P_G(t) > 0$ for every graph $G$ and $\calE_n^c = \set{Y_n(t) = 0}$.
+    The Portmanteau inequality (see \cite[Theorem 2.1]{Billingsley99}) for the closed set $\set{0}$ therefore gives
     \[
-        \calE_n^c=\set{Y_n(t)=0}.
+        \limsup_{n \to \infty} \bbP_n\ab(\calE_n^c) \le \bbP_\cyc\ab(W(t) = 0) = 0.
     \]
-    The Portmanteau inequality for the closed set $\set0$ therefore yields
-    \[
-        \limsup_{n\to\infty}\bbP_n(\calE_n^c)
-        \le\bbP_{\rm cyc}(W(t)=0)=0;
-    \]
-    see \cite[Theorem~2.1]{Billingsley1999}.
-    This proves the claim under $\bbP_n$, rather than just under a partition-function-weighted law.
+    Then we conclude that $\calE_n$ is typical under $\bbP_n$.
 \end{proof}
 
 \subsection{Analytic tightness and identification of the limit}
-
-Let $\operatorname{Hol}(\Omega)$ carry the topology of locally uniform convergence and its Borel sigma-field.
-For example, take the compact exhaustion
+Let $\Hol(\Omega)$ carry the topology of locally uniform convergence and its Borel $\sigma$-field as in \Cref{sec:preparation}.
+Take the compact exhaustion
 \[
-    K_j=\set{z:|z-t|\le h(1-1/(j+1))},\qquad j\ge1.
+    \forall j \ge 1, \quad K_j \defeq \set{z \mid \abs{z - t} \le h\ab(1 - \frac{1}{j + 1})}
 \]
-A metric inducing this topology is
+and a metric inducing this topology as
 \[
-    d_{\rm hol}(f,g)=\sum_{j\ge1}2^{-j}
-                          \min\set{1,\sup_{z\in K_j}|f(z)-g(z)|}.
+    d_\hol(f, g) \defeq \sum_{j \ge 1} 2^{-j} \min \set{1, \sup_{z \in K_j} \abs{f(z) - g(z)}}.
 \]
-This metric makes $\operatorname{Hol}(\Omega)$ a complete separable space.
-Indeed, a $d_{\rm hol}$-Cauchy sequence is uniformly Cauchy on each $K_j$; the resulting compatible limits define a function on $\Omega$, which is holomorphic by Cauchy's integral formula.
-Convergence on every $K_j$, together with the summable tail of the metric, gives convergence in $d_{\rm hol}$.
-For separability, Taylor polynomials centered at $t$ approximate every holomorphic function locally uniformly.
-Approximating their coefficients by numbers with rational real and imaginary parts gives a countable dense set of polynomials in $z-t$.
-These standard random-analytic-function preliminaries are also recorded in \cite[Section~2]{Shirai2012}.
+This metric makes $\Hol(\Omega)$ a complete separable space, which is recorded in \cite[Section 2]{Shirai12}.
+For completeness, we give the argument here.
+A $d_\hol$-Cauchy sequence is uniformly Cauchy on each $K_j$ and the resulting compatible limits define a function on $\Omega$, which is also holomorphic by Cauchy's integral formula \Cref{thm:prelim-cauchy}.
+Then by convergence on every $K_j$ together with the summable tail of the metric, we obtain the convergence under the metric $d_\hol$.
+For separability, note that Taylor polynomials centered at $t$ approximate every holomorphic function locally uniformly.
+Approximating their coefficients by numbers with rational real and imaginary parts gives a countable dense set of polynomials in $z - t$.
 
-\begin{lemma}[Convergence as random holomorphic functions]
-\label{lem:holomorphic-cycle-convergence}
-    As $n\to\infty$, both $Y_n$ and $P_G$ converge in distribution to $W$ in $\operatorname{Hol}(\Omega)$.
+The main lemma in this part is the following convergence result.
+\begin{lemma} \label{lem:holomorphic-cycle-convergence}
+    As $n$ goes to $\infty$, both $Y_n$ and $P_G$ converge in distribution to $W$ in $\Hol(\Omega)$.
 \end{lemma}
 \begin{proof}
-    We first derive the analytic estimates needed for tightness of $Y_n$.
-    For a compact $K\subset\Omega$, choose $\eps>0$ such that its closed $\eps$-neighborhood $K^\eps$ lies in $\Omega$.
-    For $z\in K$ and $0<s\le\eps$, expand
-    $f(z+u)=\sum_{k\ge0}c_k u^k$ on a neighborhood of the disk $|u|\le\eps$.
-    Orthogonality of the functions $\e^{\mathrm i k\theta}$ on the circle gives
+    The polynomial $Y_n$ has real coefficients and the disk $\Omega \subset D_{h_0}$ is invariant under complex conjugation.
+    Taking $z' = \overline z$ in the uniform second-moment limit of \Cref{cor:fixed-truncation-moments} gives, for some $n_0$,
     \[
-        \frac1{2\pi}\int_0^{2\pi}|f(z+s\e^{\mathrm i\theta})|^2\,\d\theta
-        =\sum_{k\ge0}|c_k|^2s^{2k}\ge |f(z)|^2.
+        \sup_{n \ge n_0} \sup_{z \in K} \E[\bbP_n]{\abs{Y_n(z)}^2} < \infty
+        \qquad \text{for every } K \Subset \Omega.
     \]
-    Integrating against $2s\,\d s/\eps^2$ and using that the disk centered at $z$ lies in $K^\eps$ proves
-    \[
-        \sup_{z\in K}|f(z)|^2
-        \le\frac1{\pi\eps^2}\int_{K^\eps}|f(u)|^2\,\d A(u),
-        \qquad f\in\operatorname{Hol}(\Omega),
-    \]
-    where $A$ is planar Lebesgue measure.
-    Tonelli's theorem and \Cref{cor:fixed-truncation-moments} give
-    \begin{equation}\label{eq:holomorphic-supremum-bound}
-        \sup_{n\ge n_0}\E[\bbP_n]{\sup_{z\in K}|Y_n(z)|^2}<\infty
-    \end{equation}
-    for a fixed sufficiently large $n_0$.
-    For any $\eta>0$, Markov's inequality allows us to choose $M_j<\infty$ with
-    \[
-        \sup_{n\ge n_0}\bbP_n\ab(\sup_{z\in K_j}|Y_n(z)|>M_j)
-        \le\eta2^{-j}.
-    \]
-    We verify compactness of the family
-    \[
-        \mathcal H=\set{f\in\operatorname{Hol}(\Omega):
-                      \sup_{K_j}|f|\le M_j\text{ for all }j\ge1}.
-    \]
-    Put $\rho_j=h(1-1/(j+1))$ and $s_j=(\rho_{j+1}-\rho_j)/2>0$.
-    For $z\in K_j$, the circle of radius $s_j$ centered at $z$ lies in $K_{j+1}$, so Cauchy's derivative formula gives
-    \[
-        \sup_{z\in K_j}|f'(z)|\le\frac{M_{j+1}}{s_j},
-        \qquad f\in\mathcal H.
-    \]
-    Thus $\mathcal H$ is uniformly bounded and equicontinuous on each disk $K_j$.
-    Arzel\`a--Ascoli and a diagonal extraction give, from any sequence in $\mathcal H$, a subsequence converging uniformly on every $K_j$.
-    Its limit is holomorphic by Cauchy's integral formula and retains all the defining bounds, hence belongs to $\mathcal H$.
-    Therefore $\mathcal H$ is sequentially compact, and so compact in the metric $d_{\rm hol}$.
-    The union bound shows that $\mathcal H$ carries probability at least $1-\eta$ under every law of $Y_n$, $n\ge n_0$.
-    This proves tightness.
+    Thus \Cref{cor:prelim-holomorphic-tightness}, proved using \Cref{lem:prelim-area-mean,thm:prelim-montel}, gives tightness of the laws of $Y_n$ in $\Hol(\Omega)$.
 
-    By Prokhorov's theorem \cite[Theorem~5.1]{Billingsley1999}, any subsequence has a further subsequence converging in distribution to a random $V\in\operatorname{Hol}(\Omega)$.
-    Evaluation at any finite list of points is continuous in this topology.
-    Hence \Cref{lem:SSC-real-joint-limit} implies
+    By Prokhorov's theorem \cite[Theorem~5.1]{Billingsley99}, every subsequence has a further subsequence converging in distribution to a random $V \in \Hol(\Omega)$.
+    Since point evaluations are continuous in the locally uniform topology, \Cref{lem:SSC-real-joint-limit} gives
     \[
-        (V(x_1),\ldots,V(x_k))\stackrel{\mathrm d}{=}
-        (W(x_1),\ldots,W(x_k))
-        \qquad(x_1,\ldots,x_k\in I).
+        \ab(V(x_1), \ldots, V(x_k)) \stackrel{\mathrm{d}}{=} \ab(W(x_1), \ldots, W(x_k))
+        \qquad \text{for every finite list } x_1, \ldots, x_k \in I.
     \]
-    We spell out why these joint real evaluations determine the entire probability law, rather than only individual marginal laws.
-    Set $x_m=t+h/(m+2)$.
-    For any $f\in\operatorname{Hol}(\Omega)$, its Taylor coefficients $c_j(f)=f^{(j)}(t)/j!$ are recovered recursively from the countable evaluations at $t,x_1,x_2,\ldots$ by
-    \[
-        c_0(f)=f(t),\qquad
-        c_j(f)=\lim_{m\to\infty}
-            \frac{f(x_m)-\sum_{k=0}^{j-1}c_k(f)(x_m-t)^k}
-                 {(x_m-t)^j}\quad(j\ge1).
-    \]
-    Thus each coefficient is a measurable function of that evaluation sequence.
-    Cylinder sets generate the Borel sigma-field of the countable product of evaluation spaces.
-    The equality of all finite real-evaluation laws therefore gives equality of the sequence laws, and then equality of all finite coefficient-vector laws for $V$ and $W$.
-    Their Taylor polynomials consequently have the same laws for every degree.
-    Since Taylor polynomials converge locally uniformly on the disk $\Omega$, testing against bounded continuous functions on $\operatorname{Hol}(\Omega)$ and applying bounded convergence gives $\Law(V)=\Law(W)$.
-    Every subsequential limit has this law; tightness therefore proves $Y_n\dlimit W$ in $\operatorname{Hol}(\Omega)$.
 
-    Finally, $Y_n=P_G$ as functions on $\Omega$ whenever $\calE_n$ occurs.
-    For a bounded continuous functional $F$ on $\operatorname{Hol}(\Omega)$,
+    Set $x_m = t + h/(m + 2)$ for $m \ge 1$.
+    Since $x_m \to t \in \Omega$, the identity theorem in \Cref{thm:prelim-holomorphic-limits} shows that the values at these points determine each $f \in \Hol(\Omega)$.
+    To see that the reconstruction is measurable, use the Taylor expansion at $t$ to write
     \[
-        \abs{\E[\bbP_n]{F(P_G)}-\E[\bbP_n]{F(Y_n)}}
-        \le2\normsup F\,\bbP_n(\calE_n^c)\longrightarrow0
+        c_0(f) = f(t), \qquad
+        c_j(f) = \lim_{m \to \infty} \frac{f(x_m) - \sum_{k = 0}^{j - 1} c_k(f)(x_m - t)^k}{(x_m - t)^j},
+        \qquad j \ge 1,
     \]
-    by \Cref{cor:truncation-event-typical}.
-    This proves the same functional limit for $P_G$.
+    where $c_j(f) = f^{(j)}(t)/j!$.
+    Thus each $c_j(f)$ depends measurably on $(f(t), f(x_1), f(x_2), \ldots)$.
+    Since cylinder sets generate the product Borel $\sigma$-field, these sequences have the same law for $V$ and $W$.
+    Their Taylor polynomials therefore have the same law at each degree.
+    By \Cref{thm:prelim-cauchy}, the Taylor polynomials converge locally uniformly on the disk $\Omega$.
+    Applying bounded convergence to any bounded continuous functional on $\Hol(\Omega)$ gives $\Law(V) = \Law(W)$.
+    Tightness and uniqueness of the subsequential limit now yield $Y_n \dlimit W$ in $\Hol(\Omega)$.
+
+    Finally, $Y_n = P_G$ on $\calE_n$. For every bounded continuous functional $F$ on $\Hol(\Omega)$, \Cref{cor:truncation-event-typical} gives
+    \[
+        \abs{\E[\bbP_n]{F(P_G)} - \E[\bbP_n]{F(Y_n)}} \le 2\normsup{F} \bbP_n\ab(\calE_n^c) \longrightarrow 0.
+    \]
+    Thus $P_G \dlimit W$ in $\Hol(\Omega)$ as well.
 \end{proof}
 
 \subsection{Minimum modulus and local zero-freeness}
+To prove the joint assertion in \Cref{thm:local-zero-freeness}, we apply the minimum modulus criterion to the truncated polynomial $Y_n$, which vanishes identically whenever $\calE_n$ fails.
 
 \begin{proof}[Proof of \Cref{thm:local-zero-freeness}]
-    The assertion $\bbP_n(\calE_n)\to1$ is \Cref{cor:truncation-event-typical}.
-    Fix $0<h'<h$ and let $K=\set{z:|z-t|\le h'}$.
-    For continuous functions on $K$,
+    The first assertion follows from \Cref{cor:truncation-event-typical}.
+    Fix $0 < h' < h$ and set $K = \overline{D(t, h')} \Subset \Omega$.
+    By \Cref{lem:holomorphic-cycle-convergence}, $Y_n \dlimit W$ in $\Hol(\Omega)$, and by \Cref{lem:analytic-cycle-limit}, $W$ is almost surely nowhere zero on $\Omega$.
+    Applying \Cref{lem:prelim-minimum-modulus} to $Y_n$ on $K$ gives
     \[
-        \abs{\min_{z\in K}|f(z)|-\min_{z\in K}|g(z)|}
-        \le\sup_{z\in K}|f(z)-g(z)|.
+        \bbP_n\ab(Y_n(z) \ne 0 \text{ for every } z \in K) \longrightarrow 1.
     \]
-    Thus the minimum-modulus map is continuous on $\operatorname{Hol}(\Omega)$.
-    By \Cref{lem:holomorphic-cycle-convergence},
+    Since $Y_n = P_G \id{\calE_n}$ and $K$ is nonempty, this event is exactly
     \[
-        \min_{z\in K}|Y_n(z)|\dlimit\min_{z\in K}|W(z)|.
+        \calE_n \cap \set{P_G(z) \ne 0 \text{ for every } z \in K},
     \]
-    The limiting minimum is strictly positive almost surely, since $W$ is continuous and nowhere zero on the compact set $K$.
-    The continuous mapping theorem and the closed-set form of Portmanteau \cite[Theorems~2.7 and~2.1]{Billingsley1999} give
-    \[
-        \limsup_{n\to\infty}\bbP_n\ab(\min_{z\in K}|Y_n(z)|=0)
-        \le\bbP_{\rm cyc}\ab(\min_{z\in K}|W(z)|=0)=0.
-    \]
-    On $\calE_n^c$, $Y_n$ is identically zero; on $\calE_n$, it equals $P_G$.
-    Consequently
-    \[
-        \set{\min_{z\in K}|Y_n(z)|>0}
-        =\calE_n\cap\set{P_G(z)\ne0\text{ for every }z\in K},
-    \]
-    which proves the claimed joint high-probability event.
+    which proves the second assertion.
 \end{proof}
 
-\begin{remark}[Scope of the conclusion]
-    The high-probability conclusions above follow from the finite-temperature, strict-subcondensation inputs proved in the preceding sections.
-    They apply to each fixed compact disk inside $\Omega$; the proof does not assert simultaneous zero-freeness on all of the open domain, nor an exponential finite-$n$ bound for $\bbP_n(\calE_n^c)$.
-    In particular, the exponential weighted errors from \Cref{sec:local-moment} are not converted into an exponential unweighted probability estimate.
-    The zero-temperature endpoint is treated in \Cref{sec:proper-coloring}; the condensation boundary requires a separate argument.
+\begin{remark}[Normalization of the cycle limit] \label{rem:cycle-normalization}
+    Fix $0 \le w < 1$ and $0 < d < d_\cond(q,w)$, with $q \ge 3$ at the endpoint $w=0$ of \Cref{sec:proper-coloring}.
+    Write $m=\abs{E(G)}$ and define
+    \[
+        U(t) = \lim_{L\to\infty}\prod_{\iota=3}^L
+        (1+\delta_\iota(t))^{C_\iota}\e^{-\mu_\iota\delta_\iota(t)}.
+    \]
+    By \Cref{lem:holomorphic-cycle-convergence} for $w>0$ and \Cref{lem:coloring-functional-limit} for $w=0$,
+    \[
+        \frac{Z_G(q,w)}{q^n\xi^m}=P_G(t)\dlimit a(t)U(t),\qquad
+        a(t)=(1-dt)^{-(q-1)/2}
+        \exp\ab(-\frac{d(q-1)t}{2}-\frac{d^2(q-1)t^2}{4}).
+    \]
+    Two preprints give the same compensated product $U(t)$ with an extra factor $\sqrt q$.
+    For $w=\e^{-\beta}>0$, \cite[Theorem~1.3]{COEJKK18} (\href{https://arxiv.org/abs/1704.01043v1}{arXiv:1704.01043v1}) centers with $(n+1/2)\log q$.
+    Exponentiating yields $\sqrt q\,a(t)U(t)$ for the limit of $P_G(t)$.
+    At $w=0$, \cite[Theorem~1.3]{CKM20} (\href{https://arxiv.org/abs/1802.09311v1}{arXiv:1802.09311v1}) includes $\sqrt q$ explicitly in the limit for $Z_G(q,0)/(q^n(1-1/q)^m)$.
+
+    Our first-moment calculation in \Cref{lem:Erdos-Renyi-local-moments,lem:coloring-endpoint-moments} gives $\E{P_G(t)}\to a(t)$.
+    Since $P_G(t)\ge0$, any distributional limit $X$ satisfies $\E{X}\le a(t)$ by truncation.
+    The finite products defining $U(t)$ have mean one and second moments $\exp(S_L(t))$ uniformly bounded in $L$ since $dt^2<1$.
+    Thus $\E{U(t)}=1$ by uniform integrability, ruling out $\sqrt q\,a(t)U(t)$, whose mean exceeds $a(t)$.
 \end{remark}

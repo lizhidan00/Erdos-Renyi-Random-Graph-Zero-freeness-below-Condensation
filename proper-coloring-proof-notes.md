@@ -70,6 +70,8 @@ A common weighted edge-count tail controls both lost masses outside `M<=C_e n`. 
 
 ## The comparison that reaches zero temperature
 
+At `t = s_epsilon`, Section 5 gives `L_t = (q-1)/((q-1)epsilon) = 1/epsilon`. Its condition `2 L_t h <= 1` forces `h <= epsilon/2`, whereas the endpoint is at distance `epsilon` from the center. This explains why Section 7.3 compares weights on a disk centered at the endpoint itself.
+
 For `|z-t_*|<=epsilon`, the diagonal edge factor obeys
 
 `|K_z(a,a)| <= K_{s_epsilon}(a,a)`.
@@ -82,21 +84,25 @@ Hence the single and pair configuration comparisons cost only `exp(2epsilon M)` 
 
 `4epsilon<=1`, `4epsilon C_e <= gamma_epsilon/2`.
 
-This is possible because `epsilon (1+log(1/epsilon))^6 -> 0`. The generic positive-anchor derivative bound would instead lose a factor `1/k_-`, so it would not establish an endpoint neighborhood; the separate diagonal/off-diagonal comparison is essential.
+This is possible because `epsilon (1+log(1/epsilon))^6 -> 0`.
 
 The resulting estimates control expected suprema of the absolute first and pair truncation errors over the entire endpoint disk. They transfer all needed moments and give local second absolute-moment bounds for the truncated random polynomial.
 
 ## Analytic limit and absence of circularity
 
-Small-subgraph conditioning is applied only at real `x` in `(t_*,t_*+epsilon)`, where every graph has `P_G(x)>0`. At one such fixed point, strict positivity of the compensated Poisson cycle limit and the exact identity `E_n^c={Y_n(x)=0}` yield original-law typicality.
+In Lemma 7.7, small-subgraph conditioning is applied at real `x` in `(t_*,t_*+epsilon)`. Conditioning on the same cycle counts at all these points gives joint limits with the same Poisson variables. We let `n` tend to infinity first and then let the cycle cutoff `L` tend to infinity.
 
-Area averages and the compactness proof in the preceding section give analytic tightness. Joint real evaluations identify the limit using `x_m=t_*+epsilon/(m+2)`:
+At `x_0=t_*+epsilon/2`, every graph has `P_G(x_0)>0`. The identity `(E_n^*)^c={Y_n^*(x_0)=0}` and strict positivity of `W_*(x_0)` give typicality under the original graph law.
 
-`c_0(f)=lim_m f(x_m)`, followed by the recursive divided differences for all higher Taylor coefficients at `t_*`.
+The second moment bound in Proposition 7.6 gives tightness by Corollary 2.6. At `x_m=t_*+epsilon/(m+2)`, continuity recovers `c_0(f)=lim_m f(x_m)`. The recursion in the proof of Lemma 6.6 then recovers the higher Taylor coefficients at `t_*`.
 
 These are measurable functions of the countable evaluation sequence. Taylor polynomials reconstruct the function throughout the centered disk. Thus the entire probability law is identified without having first established a real Gibbs law or an SSC theorem at `t_*` itself.
 
-For `q>=3`, both `d|t_*|^2<1` and `(q-1)|t_*|^3<1`. The compensated logarithmic cycle series therefore converges absolutely uniformly on a neighborhood of the endpoint. Its exponential is nowhere zero. The minimum modulus on a fixed smaller disk gives the required high-probability event. At `q=2`, odd-cycle factors vanish, which explains the restriction.
+For `q>=3`, both `d|t_*|^2<1` and `(q-1)|t_*|^3<1`. The compensated logarithmic cycle series therefore converges absolutely uniformly on a neighborhood of the endpoint. Its exponential is nowhere zero. At `q=2`, odd-cycle factors vanish, which explains the restriction.
+
+In Theorem 7.1, Lemma 2.8 applies to the truncated polynomial from Lemma 7.7 on the closed disk of radius `h_* = epsilon/2` centered at `t_*`. Its nonvanishing is equivalent to the joint event that `E_n^*` holds and `P_G` has no zero on this disk. Evaluating at the center gives colorability.
+
+The same event also gives nonvanishing for complex activities. The bound `|zeta| <= (q-1)/2` keeps the normalization factor nonzero and gives `|t(zeta)-t_*| <= 2q|zeta|/(q-1)^2`. The second bound `|zeta| <= h_*(q-1)^2/(2q)` places every image point in the closed disk.
 
 ## Corrections to directly used earlier formulas
 
@@ -126,3 +132,7 @@ Three separate read-only reviews checked the threshold and variational margin, t
 - Before-edit snapshots, the build report, extracted PDF text, and page renders are retained in `tmp/proper-coloring-20261206/`.
 
 Compilation and rendering check the document artifacts; the mathematical reviews recorded above separately check the endpoint argument and its explicit dependence on the preceding results.
+
+## Edge averaging at the coloring endpoint (2026-12-18)
+
+For fixed vertex types, the two replicas use the same edge indicator. Averaging the weight $1+Q_{u,v}$ over this indicator gives $1+(d/n)Q_{u,v}$, which equals $1-d/n$ when the edge weight vanishes. Lemma 7.3 now defines the logarithm of the product by summing the individual logarithms normalized at $1$. The uniform $O(n^{-3})$ remainder for each pair gives $O(n^{-1})$ after summation. Prescribing an edge replaces its averaged factor by $(d/n)K_x(a,b)$, so a vanishing edge weight never appears in a denominator.

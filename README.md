@@ -1,8 +1,8 @@
 # Erdos-Renyi Random Graph - Zero-freeness below Condensation
 
-Research manuscript: **Zero-freeness and FPTAS for Potts Antiferromagnets on Sparse Erdős–Rényi Random Graphs up to Condensation**, by Zhidan Li, Ke Shi, and Kuan Yang.
+**Zero-freeness and Approximate Counting for Potts Antiferromagnets on Sparse Erdős–Rényi Random Graphs under Condensation**, by Zhidan Li, Shuai Shao, Ke Shi, and Kuan Yang.
 
-The manuscript studies local zero-freeness and deterministic approximate counting for sparse random graphs, using local moments, small-subgraph conditioning, and fixed-graph truncation. It also treats the proper-coloring endpoint and Ising and Viana–Bray applications.
+The manuscript proves zero-freeness and deterministic approximate counting below condensation on sparse Erdős–Rényi random graphs. Strictly above condensation, every fixed neighborhood of the interpolation interval contains a zero with high probability. The paper also treats the proper-coloring endpoint and applications to the Ising and Viana–Bray models.
 
 ## Files
 

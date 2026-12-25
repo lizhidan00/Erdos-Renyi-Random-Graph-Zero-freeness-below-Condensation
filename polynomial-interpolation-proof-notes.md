@@ -1,5 +1,13 @@
 # Polynomial interpolation proof revision — 2026-12-06
 
+## Section 8 exposition
+
+The opening explains how the zero-free neighborhood of `[t,0]` reduces approximation of `P_G(t)` to computing the first logarithmic coefficients at zero. Section 8.1 controls the number of connected vertex sets for all sizes on one event. Section 8.2 proves the disk at zero for the full polynomial and covers the rest of the segment by the local results of Sections 6 and 7. Only the latter part uses the strict condensation assumption.
+
+Section 8.3 defines the logarithm on a slightly larger open disk before estimating its Taylor remainder. Section 8.4 accounts separately for the two approximation errors and for the two early exits. Membership in the zero-free event is used only in the proof of accuracy. The algorithm tests the number of enumerated sets and the size of the rational exponent directly.
+
+The revised section keeps the original labels used in Section 9. The existing exact coefficient and enumeration tests passed again on 1,188 graph cases covering 5,988 coefficient degrees. These finite checks cover the algebra and enumeration, with the probability bounds proved separately in the manuscript.
+
 ## Result and scope
 
 Completed `section/polynomial-interpolation.tex` with a proof of the deterministic approximation theorem in the introduction. The fixed parameters are integer q ≥ 2, d > 0 and rational w in [0,1], with q ≥ 3 for proper colorings, under the strict assumption d < d_cond(q,w). The introduction previously included the threshold boundary; it now states the strict inequality required by the existing local zero-freeness theorems.

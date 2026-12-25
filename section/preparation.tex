@@ -1,43 +1,39 @@
 \section{Preparations and Setup} \label{sec:preparation}
 
-Before the very beginning of our analysis, we make some preparations in this section for clearness and simplicity of this work.
+We first introduce the notation and preliminary results used in our analysis.
 
-\subsection{Notations and preliminaries}
-Let $\mathbb C$ be all complex numbers, $\mathbb R$ be all real numbers, $\mathbb R_{> 0}$ be all positive real numbers and $\mathbb N$ be all natural numbers.
+\subsection{Notation and preliminaries}
+Let $\mathbb C$, $\mathbb R$, $\mathbb R_{> 0}$ and $\mathbb N$ denote the sets of complex numbers, real numbers, positive real numbers and natural numbers, respectively.
 For a natural number $n \in \mathbb N$, denote by $[n]$ the set $\set{1, \ldots, n}$.
-We use $\e$ to denote the natural logarithm base and $\log_a$ the denote the logarithm function with base $a > 0$.
-When $a = \e$, we simply use $\log$ to denote the natural logarithm function.
+We use $\e$ to denote the base of the natural logarithm and $\log_a$ to denote the logarithm to base $a > 0$, $a \ne 1$.
+When $a = \e$, we simply write $\log$.
 
 \subsubsection*{Linear algebra}
-We put some notations for linear algebra here.
-Given a vector $\vecx \in \mathbb R^d$, we use $\vecx_i$ or $\vecx(i)$ to denote the value at the $i$-th coordinate of $\vecx$.
-Similarly, for a matrix $A \in \mathbb R^{d \times d}$, we use $A_{a, b}$ or $A(a, b)$ to extract the value at the coordinate $(a, b)$ in $A$.
-Let $\vecx^\top$ and $A^\top$ be the transpose of $\vecx$ and $A$ respectively.
-We use $\one_d$ to denote the all-one vector of dimension $d$ and $\bfI_d$ to denote the $d$-dimensional identity matrix.
-Then the context is clear, we drop the script.
+Given a vector $\vecx \in \mathbb R^d$, we use $\vecx_i$ or $\vecx(i)$ to denote its $i$-th coordinate.
+Similarly, for a matrix $A \in \mathbb R^{d \times d}$, we use $A_{a, b}$ or $A(a, b)$ to denote its $(a, b)$-th entry.
+Let $\vecx^\top$ and $A^\top$ be the transposes of $\vecx$ and $A$, respectively.
+We use $\one_d$ to denote the all-ones vector of dimension $d$ and $\bfI_d$ to denote the $d \times d$ identity matrix.
+When the dimension is clear from the context, we omit the subscript.
 
-We also introduce \emph{norms}.
-For a vector $\vecx \in \mathbb R^d$, define the $p$-norm of $\vecx$ by
+For $\vecx \in \mathbb R^d$ and $1 \le p < \infty$, define the $p$-norm of $\vecx$ by
 \[
-    \norm{\vecx}_p \defeq \ab(\sum_{i = 1}^d \vecx_i^p)^{1/p}.
+    \norm{\vecx}_p \defeq \ab(\sum_{i = 1}^d \abs{\vecx_i}^p)^{1/p}.
 \]
 For a matrix $A \in \mathbb R^{d \times d}$, the \emph{Frobenius norm} of $A$ is defined as
 \[
-    \normF{A} \defeq \sqrt{\sum_{a = 1}^n \sum_{b = 1}^n A_{a, b}^2}.
+    \normF{A} \defeq \sqrt{\sum_{a = 1}^d \sum_{b = 1}^d A_{a, b}^2}.
 \]
 
 \subsubsection*{Probability theory}
-We use standard notations in probability theory.
-The Dirac notation $\delta_{\vecx}$ is used to denote the point-mass probability measure at $\vecx$.
+We use $\delta_{\vecx}$ to denote the point mass at $\vecx$.
 For a random variable $X$, we use $\Law(X)$ to denote its law.
-Given a probability measure $\mu$ over the state space $\Omega$, for an event $\calE$, we view it as a subset of $\Omega$ and use $\overline \calE = \Omega \setminus \calE$ to denote its complement.
+For an event $\calE$ in a sample space $\Omega$, we use $\calE^c$ to denote its complement $\Omega \setminus \calE$.
 The indicator function of $\calE$ is denoted by $\id{\calE}$.
 
-For two probability measures $\mu$ and $\nu$ over the same space $\Omega$, we say $\mu$ is \emph{absolutely continuous} with respect to $\nu$ if almost surely, the Radon-Nikodym derivative $\frac{\d\mu}{\d\nu}$ is well defined.
-For convenience, we also view $\frac{\d\mu}{\d\nu}$ as the density function.
+For two probability measures $\mu$ and $\nu$ on the same measurable space, we say that $\mu$ is \emph{absolutely continuous} with respect to $\nu$, written $\mu \ll \nu$, if $\nu(\calE) = 0$ implies $\mu(\calE) = 0$ for every event $\calE$.
+In this case, the Radon--Nikodym derivative $\d\mu/\d\nu$ is the density of $\mu$ with respect to $\nu$.
 
-To explore the concentration of random variables, the Freedman's inequality for martingales \cite{Freedman75} is employed.
-Here we introduce the following form by Tropp \cite{Tropp11}.
+We use Freedman's inequality for martingales \cite{Freedman75} in the following form \cite{Tropp11}.
 \begin{lemma}[Freedman's inequality] \label{lem:Freedman-inequality}
     Let $\set{(Z_i, \calF_i)}$ be a martingale with bounded increments, that is to say,
     \[
@@ -54,29 +50,188 @@ Here we introduce the following form by Tropp \cite{Tropp11}.
 \end{lemma}
 
 \subsubsection*{Information theory}
-For two probability measure on $\Omega$, the \emph{Kullback--Leibler divergence} between $\mu$ and $\nu$ is defined as
+For two probability measures $\mu$ and $\nu$ on $\Omega$ with $\mu \ll \nu$, the \emph{Kullback--Leibler divergence} of $\mu$ from $\nu$ is defined by
 \[
-    \KL{\mu}{\nu} \defeq \int_\Omega \log \frac{\d\mu(x)}{\d\nu(x)} \d\mu(x).
+    \KL{\mu}{\nu} \defeq \int_\Omega \log\ab(\frac{\d\mu}{\d\nu}(x)) \d\mu(x).
 \]
-Another important quantity is the \emph{mutual information}.
+If $\mu \not\ll \nu$, we set $\KL{\mu}{\nu} = +\infty$.
 Let $(X, Y)$ be a pair of random variables over the space $\Omega_X \times \Omega_Y$.
-The mutual information is defined as
+Their \emph{mutual information} is defined by
 \[
     \sfI(X; Y) = \KL{\Law(X, Y)}{\Law(X) \otimes \Law(Y)}.
 \]
 
-\subsection{Set parameters and reformulation}
-For analysis, we set related parameters:
+\subsubsection*{Complex analysis}
+We record the complex-analytic tools used for the functional limits in \Cref{sec:zero-freeness,sec:proper-coloring} and the logarithmic interpolation in \Cref{sec:polynomial-interpolation}.
+A \emph{domain} $U \subset \mathbb C$ is a nonempty connected open set, and $\Hol(U)$ denotes the space of holomorphic functions on $U$.
+For $r > 0$, write $D(c, r)=\set{z \in \mathbb C\;:\;\abs{z - c} < r}$ for the open disk of radius $r$ centered at $c$.
+We write $K \Subset U$ when $K$ is a compact subset of $U$.
+\emph{Locally uniform convergence} means uniform convergence on every $K \Subset U$.
+
+We first state Cauchy's integral formula for a disk.
+See \cite[Chapter 2, Theorems 4.1 and 4.4 and Corollaries 4.2--4.3]{SS03} for details.
+\begin{theorem}[Cauchy's formula and estimates] \label{thm:prelim-cauchy}
+    Let $f \in \Hol(U)$ and $\overline{D(c, R)} \subset U$.
+    For every integer $m \ge 0$ and $z \in D(c, R)$,
+    \[
+        f^{(m)}(z) = \frac{m!}{2 \pi \i} \int_{\abs{\zeta - c} = R} \frac{f(\zeta)}{(\zeta - z)^{m + 1}} \d\zeta
+    \]
+    where the circle is oriented counterclockwise.
+    In particular,
+    \[
+        \abs{f^{(m)}(c)} \le \frac{m!}{R^m} \max_{\abs{\zeta - c} = R} \abs{f(\zeta)}.
+    \]
+    If $f$ is holomorphic on $D(c,R)$, then $f(z) = \sum_{m \ge 0} f^{(m)}(c)(z - c)^m/m!$ with uniform convergence on every closed disk $\overline{D(c, r)}, r < R$.
+\end{theorem}
+
+Next, we recall two facts about locally uniform limits and uniqueness of holomorphic functions.
+\begin{theorem}[Locally uniform limits and uniqueness] \label{thm:prelim-holomorphic-limits}
+    Let $U$ be a domain.
+    \begin{itemize}
+        \item If $f_n \in \Hol(U)$ converges locally uniformly to $f$, then $f \in \Hol(U)$ and for every fixed $m \ge 0$, $f_n^{(m)} \to f^{(m)}$ locally uniformly.
+        In particular, a series $\sum_j g_j$ of holomorphic functions defines a holomorphic function if
+        \[
+            \forall K \Subset U, \quad \sum_j \sup_K \abs{g_j} < \infty.
+        \]
+        
+        \item If $f, g \in \Hol(U)$ agree on a set having an accumulation point in $U$, then $f = g$ on $U$.
+    \end{itemize}
+\end{theorem}
+The first part concerns locally uniform convergence of holomorphic functions and their derivatives \cite[Chapter 2, Theorems 5.2--5.3]{SS03}.
+The second part is the identity theorem \cite[Chapter 2, Theorem 4.8 and Corollary 4.9]{SS03}.
+An immediate consequence of \Cref{thm:prelim-holomorphic-limits} is that point evaluations and Taylor coefficients are continuous functionals on $\Hol(U)$ in the locally uniform topology.
+For random holomorphic functions, identifying the law from joint distributions of point evaluations also requires a measurable reconstruction argument.
+We give that argument in \Cref{lem:holomorphic-cycle-convergence}.
+
+The following technical lemma bounds the area mean of a holomorphic function.
+\begin{lemma} \label{lem:prelim-area-mean}
+    Let $f \in \Hol(U)$ and $\overline{D(z, r)} \subset U$, and let $A$ denote planar Lebesgue measure.
+    Then
+    \[
+        \abs{f(z)}^2 \le \frac{1}{\pi r^2} \int_{D(z, r)}\abs{f(u)}^2 \d A(u).
+    \]
+    Consequently, if $K \Subset U, \eps > 0$ and its closed $\eps$-neighborhood $K^\eps \defeq \set{u \;:\; \dist(u, K) \le \eps}$ is contained in $U$, then
+    \begin{equation} \label{eq:prelim-area-supremum}
+        \sup_{z \in K} \abs{f(z)}^2 \le \frac{1}{\pi \eps^2} \int_{K^\eps} \abs{f(u)}^2 \d A(u).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Expand $f(z + u) = \sum_{j \ge 0} b_j u^j$.
+    Orthogonality on circles gives that
+    \[
+        \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z + s \e^{\i\theta})}^2 \d\theta = \sum_{j \ge 0} \abs{b_j}^2 s^{2j} \ge \abs{b_0}^2 = \abs{f(z)}^2.
+    \]
+    Integrating against $2s \d{s}/r^2$ for $0 < s < r$ proves the first inequality.
+    The second inequality is the $p = 2$ case of \cite[Lemma 2.6]{Shirai12}.
+    In fact, for each $z \in K$, the disk $D(z, \eps)$ lies entirely in $K^\eps$ and therefore \eqref{eq:prelim-area-supremum} holds immediately.
+\end{proof}
+
+Now we equip $\Hol(U)$ with the locally uniform topology and its Borel $\sigma$-field.
+Choose nonempty compact sets $K_j \Subset U$ with $K_j \subset \mathrm{int} K_{j + 1}$ and $\bigcup_j K_j = U$.
+Such a sequence is a \emph{compact exhaustion} and every compact subset of $U$ is contained in some $K_j$.
+A compatible complete metric is
+\[
+    d_U(f, g) = \sum_{j \ge 1}2^{-j} \min\set{1, \sup_{z \in K_j}\abs{f(z) - g(z)}}.
+\]
+This space is separable and hence Polish \cite[Section 2]{Shirai12}.
+Here a random holomorphic function means a measurable random element of this space.
+
+We use Montel's theorem in the following form \cite[Chapter 8, Theorem 3.3]{SS03}.
+\begin{theorem}[Montel's theorem]\label{thm:prelim-montel}
+    A family $\calF \subset \Hol(U)$ satisfying
+    \[
+        \forall K \Subset U, \quad \sup_{f \in \calF} \sup_{z \in K} \abs{f(z)} < \infty
+    \]
+    is relatively compact in the locally uniform topology: every sequence in $\calF$ has a subsequence converging locally uniformly to a holomorphic function.
+    If $\mathcal F$ is additionally closed in this topology, then it is compact.
+\end{theorem}
+
+The following corollary gives a tightness criterion in $\Hol(U)$ in terms of local second moments.
+We include the proof for completeness. See also \cite[Proposition 2.5]{Shirai12}.
+\begin{corollary}[Tightness from local second moments] \label{cor:prelim-holomorphic-tightness}
+    Let $F_n$ be random holomorphic functions on $U$, possibly defined on different probability spaces. Their laws are tight in $\Hol(U)$ provided that for every $K \Subset U$,
+    \[
+        \sup_n \sup_{z \in K} \E{\abs{F_n(z)}^2} < \infty.
+    \]
+\end{corollary}
+\begin{proof}
+    \Cref{lem:prelim-area-mean} together with Tonelli's theorem implies $B_j \defeq \sup_n\E{\sup_{K_j} \abs{F_n}^2} < \infty$ on each member of a compact exhaustion.
+    Given $\eta > 0$, choose $M_j > 0$ with $B_j/M_j^2 \le \eta 2^{-j}$.
+    By \Cref{thm:prelim-montel}, the closed set
+    \[
+        \calH_\eta = \set{f \in \Hol(U) \;:\; \sup_{K_j} \abs{f} \le M_j \text{ for every } j \ge 1}
+    \]
+    is compact.
+    By Markov's inequality and then the union bound, $\Pr{F_n \notin \calH_\eta} \le \eta$ for every $n$, which leads to tightness.
+\end{proof}
+
+We next recall the existence of a holomorphic logarithm \cite[Chapter 3, Theorem 6.2]{SS03}.
+\begin{theorem}[A normalized holomorphic logarithm] \label{thm:prelim-holomorphic-log}
+    Let $U$ be a simply connected domain and $f \in \Hol(U)$ be nowhere zero.
+    Given $c \in U$ and $b \in \mathbb C$ with $\e^b = f(c)$, there is a unique $\ell \in \Hol(U)$ such that $\e^{\ell(z)} = f(z)$ on $U$ and $\ell(c) = b$.
+    Moreover,
+    \[
+        \ell(z) = b + \int_c^z \frac{f'(u)}{f(u)} \d{u},
+    \]
+    where the integral along a piecewise smooth path in $U$ is independent of the chosen path.
+\end{theorem}
+
+We use the branch of $\log v$ on $\Re v > 0$ which is real for $v > 0$ and define powers using that branch when needed.
+In particular, the branch of $\log(1 + u)$ vanishing at $u = 0$ satisfies
+\begin{equation} \label{eq:prelim-log-remainder}
+    \forall \abs{u} \le \kappa < 1, \quad \log(1 + u) = \sum_{j \ge 1} \frac{(-1)^{j + 1} u^j}{j}, \qquad \abs{\log(1 + u) - u} \le \frac{\abs{u}^2}{2(1 - \kappa)}.
+\end{equation}
+The remainder bound follows by summing the absolute values of the terms of degree at least two. For a polynomial $Q$ with $Q(0) = 1$ and no zeros on a disk centered at zero, the theorem fixes the analytic branch
+$\log Q(0) = 0$ used in \Cref{lem:interpolation-log-tail}.
+The formal power series $\log Q$ used for coefficient computations is defined from $Q(0) = 1$ alone; on a zero-free disk it is the Taylor series of this analytic branch.
+
+Lastly we investigate the minimum modulus on a compact set for holomorphic functions.
+\begin{lemma}[Minimum modulus on a compact set] \label{lem:prelim-minimum-modulus}
+    For a nonempty $K \Subset U$, define
+    \[
+        m_K(f) \defeq \min_{z \in K} \abs{f(z)}.
+    \]
+    For any continuous $f, g$ on $K$,
+    \[
+        \abs{m_K(f) - m_K(g)} \le \sup_{z \in K} \abs{f(z) - g(z)}.
+    \]
+    In particular, $m_K$ is continuous on $\Hol(U)$ and $m_K(f) > 0$ whenever $f$ has no zero on $K$.
+    If $F_n \dlimit F$ in $\Hol(U)$ and $F$ is almost surely nowhere zero on $U$, then for every fixed nonempty $K \Subset U$,
+    \[
+        \Pr{F_n(z) \ne 0 \text{ for every } z \in K} \longrightarrow 1.
+    \]
+\end{lemma}
+\begin{proof}
+    Set $\delta = \sup_{z \in K} \abs{f(z) - g(z)}$.
+    By the triangle inequality, for every $z \in K$,
+    \begin{align*}
+        \abs{f(z)} \ge \abs{g(z)} - \delta \ge m_K(g) - \delta.
+    \end{align*}
+    Therefore $m_K(f) - m_K(g) \ge -\delta$. Interchanging $f$ and $g$ gives the Lipschitz bound.
+    Compactness gives a positive minimum for the modulus of a nonvanishing function.
+    By the continuous mapping theorem \cite[Theorem 2.7]{Billingsley99},
+    \[
+        m_K(F_n) \dlimit m_K(F).
+    \]
+    By \cite[Theorem 2.1]{Billingsley99}, the closed-set form of Portmanteau gives
+    \[
+        \limsup_{n \to \infty} \Pr{m_K(F_n) = 0} \le \Pr{m_K(F) = 0} = 0.
+    \]
+    This proves the lemma since $m_K(F_n) = 0$ if and only if $F_n$ has a zero in $K$.
+\end{proof}
+
+\subsection{Parameters and reformulation}
+For the analysis, we set
 \[
     t \defeq -\frac{1 - w}{q - (1 - w)}, \qquad \xi \defeq \frac{q - (1 - w)}{q}, \qquad K_z(a, b) \defeq 1 + z(q \id{a = b} - 1).
 \]
-To analyze the behavior of $\calZ_G(q, w)$, we introduce the following polynomial:
+To analyze $Z_G(q, w)$, we introduce the polynomial
 \[
     P_G(z) \defeq q^{-\abs V} \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} K_z(\sigma(u), \sigma(v)).
 \]
-Therefore, the corresponding Gibbs distribution is defined as
+When $P_G(t) > 0$, the corresponding Gibbs distribution is given by
 \[
-    \forall \sigma \in [q]^V, \quad \mu(\sigma) = \mu_{G, t}(\sigma) \defeq \frac{q^{-\abs V} \prod_{\set{u, v} \in E} K_z(\sigma(u), \sigma(v))}{P_G(z)}.
+    \forall \sigma \in [q]^V, \quad \mu(\sigma) = \mu_{G, t}(\sigma) \defeq \frac{q^{-\abs V} \prod_{\set{u, v} \in E} K_t(\sigma(u), \sigma(v))}{P_G(t)}.
 \]
 \begin{proposition} \label{prop:partition-function-reformulation}
     For the polynomial $P_G(z)$, it holds that $\deg(P_G) \le \abs E$, $P_G(0) = 1$ and
@@ -85,11 +240,11 @@ Therefore, the corresponding Gibbs distribution is defined as
     \]
 \end{proposition}
 \begin{proof}
-    It is trivial to see by definition, $P_G$ is a polynomial of $z$ with degree at most $\abs E$ and $P_G(0) = 1$.
+    By definition, $P_G$ is a polynomial in $z$ of degree at most $\abs E$ and $P_G(0) = 1$.
     To show the identity, direct calculation gives that
     \[
     \begin{aligned}
-        q^{\abs V} \xi^{\abs E} P_G(t) &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \xi K_z(\sigma(u), \sigma(v)) \\
+        q^{\abs V} \xi^{\abs E} P_G(t) &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \xi K_t(\sigma(u), \sigma(v)) \\
         &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \frac{q - (1 - w)}{q} \ab(1 - \frac{1 - w}{q - (1 - w)} \ab(q \id{\sigma(u) = \sigma(v)} - 1)) \\
         &= \sum_{\sigma \in [q]^V} \prod_{\set{u, v} \in E} \ab(1 - (1 - w) \id{\sigma(u) = \sigma(v)}) \\
         &= \sum_{\sigma \in [q]^V} w^{H_G(\sigma)}
@@ -98,7 +253,7 @@ Therefore, the corresponding Gibbs distribution is defined as
     by the identity $1 - (1 - w) \id{\calE} = w^{\id{\calE}}$.
 \end{proof}
 
-\subsubsection*{Notification}
-We put here the assumption that throughout \Cref{sec:statistical-physics-benchmark} to \Cref{sec:zero-freeness}, we only consider $w \in (0, 1)$.
-The case $w = 1$ is trivial: the algorithm only needs to output the exact quantity $Z_G(q, 1) = q^{\abs V}$.
-For the proper-coloring model (the case $w = 0$), we handle it in \Cref{sec:proper-coloring}.
+\subsubsection*{Standing assumption}
+From \Cref{sec:statistical-physics-benchmark} through \Cref{sec:zero-freeness}, we assume that $0 < w < 1$.
+When $w = 1$, the algorithm simply outputs $Z_G(q, 1) = q^{\abs V}$.
+We handle proper colorings ($w = 0$) in \Cref{sec:proper-coloring}.

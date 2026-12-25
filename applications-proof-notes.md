@@ -1,5 +1,13 @@
 # Ising and Viana–Bray applications — 2026-12-06
 
+## Section 9 revision
+
+The introduction links the two-state specialization and independent edge signs to Section 8. The proof of Lemma 9.3 uses `lambda(z)` for the Ising moment bound so that `Lambda` retains its earlier meaning in the Bethe functional. Lemma 9.4 explains how the joint law of Taylor coefficients at zero determines evaluations on a connected domain by expanding successively along a path.
+
+For each fixed degree, the cycle products identify the analytic limits. When the degree grows with the requested accuracy, Lemma 9.5 computes the coefficients by enumerating connected sets of the underlying graph. Both algorithms use the same three interpolation steps, with tolerance `epsilon` for Ising and `epsilon/2` for Viana–Bray. The Viana–Bray normalization and argument use the same rational approximation to the exponential.
+
+The exact diagnostics below were rerun on all 761 signed graphs. The 4,566 coefficient checks, 9,132 denominator checks and 3,805 normalization checks passed.
+
 ## Deliverable and scope
 
 Added `section/applications.tex` as an Applications section after polynomial interpolation, and added a short introduction paragraph pointing to it. The section includes model definitions, a two-part theorem, direct complex second moments, analytic cycle limits, and deterministic counting proofs.

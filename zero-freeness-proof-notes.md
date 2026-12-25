@@ -99,3 +99,29 @@ Separate read-only reviews checked the full SSC and typicality argument, the com
 ### Verification of the self-contained revision
 
 The new analytic derivations were independently reviewed without a blocking issue. The root TeX Live build succeeded after explicitly regenerating the bibliography and replacing the stale root `.bbl` file. The final PDF has 44 pages (535879 bytes). Text extraction confirms that the removed manuscript citation and description are absent from the compiled PDF. Pages 37–44 were rendered and visually inspected, including the expanded proofs and bibliography. The final log has no undefined references or citations and no new box warnings; the pre-existing 4.80713pt warning in the statistical-physics section remains. The root PDF and SyncTeX were synchronized with the verified build. The local-moment source is byte-for-byte unchanged from the revision snapshot.
+
+## Conditional means given short-cycle counts (2026-12-12)
+
+In Lemma 6.4, fixing the counts $c$ specifies an atom $A_{n,c}=\{X_n^{(L)}=c\}$ of the conditioning sigma-algebra whenever the event is nonempty. The weighted graph law has density $Y_n(x)/b_n(x)$, so $b_n(x)r_{n,x}(c)$ is the expectation of $Y_n(x)$ restricted to $A_{n,c}$. Dividing by the original probability $p_n(c)>0$ gives the conditional mean in (51).
+
+For fixed $L$ and $c$, the singleton indicator is bounded and continuous on the discrete count space. The two weak limits in Lemma 6.3 therefore give convergence of the two point probabilities. Since $p(c)>0$, the ratio is defined for all sufficiently large $n$. The revised proof combines the duplicate displays and uses the weighted Poisson factor $e^{-\lambda_\iota(x)}$. Dividing it by $e^{-\mu_\iota}$ produces the compensating exponential in $W_L(x)$.
+
+The root manuscript compiled with all citations and cross-references resolved. The rendered proof on pages 44–45 matched the independently compiled copy.
+
+## Closed neighborhoods in Lemma 6.6 (2026-12-13)
+
+The proof now defines $K^\varepsilon$ using $\operatorname{dist}(u,K)\le\varepsilon$, as in the area-mean lemma. For a nonempty compact $K\subset\Omega$, choosing $\varepsilon$ smaller than the distance from $K$ to the boundary of $\Omega$ keeps $K^\varepsilon$ compactly contained in $\Omega$. For every $z\in K$, the inequality $\operatorname{dist}(u,K)\le |u-z|$ puts the entire closed disk $\overline{D(z,\varepsilon)}$ in $K^\varepsilon$. This gives a single region of integration for all centers $z\in K$.
+
+## Opening of Section 6.4 (2026-12-17)
+
+For each fixed closed disk $K$ inside $\Omega$, the distance from the origin to $Y_n(K)$ equals $m_K(Y_n)$. It is positive exactly on the joint event in Theorem 6.1 for the corresponding disk. The introduction connects this observation to Lemma 6.6 and the almost sure positivity of $m_K(W)$. The proof and theorem statement are unchanged.
+
+## Tightness in Lemma 6.6 (2026-12-18)
+
+Taking $z'=\overline z$ in the uniform limit in Corollary 5.6 verifies the second-moment hypothesis of Corollary 2.6 for the tail of the sequence. The area estimate and compactness argument are already in the preliminaries. The proofs of Lemmas 7.7, 8.3 and 9.4 now cite the same tightness criterion where they previously referred to those steps in Lemma 6.6.
+
+The identity theorem gives uniqueness for each function. The proof retains the measurable recovery of the Taylor coefficients from countably many real evaluations to identify the law of every subsequential limit.
+
+## Direct application of Lemma 2.8 in Section 6.4 (2026-12-18)
+
+Lemma 6.6 gives convergence in distribution in $\operatorname{Hol}(\Omega)$ and Lemma 6.2 gives almost sure nonvanishing of $W$. Lemma 2.8 therefore applies to $Y_n$ on each fixed closed disk $K=\overline{D(t,h')}$ with $0<h'<h$. Since $K$ is nonempty, nonvanishing of $Y_n$ on $K$ is exactly the joint event in Theorem 6.1. The minimum modulus and weak convergence estimates are proved in Lemma 2.8.
